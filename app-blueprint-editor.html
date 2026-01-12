@@ -876,6 +876,180 @@
       font-weight: 500;
       margin-left: 8px;
     }
+
+    /* Template Selector Styles */
+    .template-selector-container {
+      margin-top: 16px;
+    }
+
+    .template-category-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .template-category-tab {
+      padding: 8px 16px;
+      border: 1px solid #d1d5db;
+      background: white;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .template-category-tab:hover {
+      background: #f9fafb;
+      border-color: #667eea;
+    }
+
+    .template-category-tab.active {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+
+    .template-cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+      min-height: 200px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .template-card {
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .template-card:hover {
+      border-color: #667eea;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .template-card.selected {
+      border-color: #10b981;
+      background: #f0fdf4;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+    }
+
+    .template-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .template-card-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .template-card.selected .template-card-name::after {
+      content: " ✓";
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    .template-card-description {
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .template-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .template-card-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .template-selector-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .template-selected-info {
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .template-selector-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-template-clear {
+      padding: 8px 16px;
+      border: 1px solid #d1d5db;
+      background: white;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-template-clear:hover {
+      background: #f9fafb;
+      border-color: #9ca3af;
+    }
+
+    .btn-template-add {
+      padding: 8px 16px;
+      border: none;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-template-add:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-template-add:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
   </style>
 </head>
 <body>
@@ -1617,6 +1791,49 @@
                 <span class="chip-enhanced blue">Stabilized</span>
                 <span class="chip-enhanced purple">Brand</span>
                 <button class="chip-add-enhanced">+ Add label</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Template Selector -->
+          <div class="editor-section-enhanced">
+            <h4 class="editor-section-title-enhanced">Add Templates to Blueprint</h4>
+
+            <div class="best-practice-note">
+              <div class="best-practice-note-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="14" height="14">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Template Library
+              </div>
+              <div class="best-practice-note-text">Select pre-built templates for campaigns, ad groups, ads, and other components. You can select multiple templates and add them to your blueprint in one click.</div>
+            </div>
+
+            <div class="template-selector-container">
+              <!-- Category Tabs -->
+              <div class="template-category-tabs">
+                <button class="template-category-tab active" data-template-category="campaign">Campaign Templates</button>
+                <button class="template-category-tab" data-template-category="adgroup">Ad Group Templates</button>
+                <button class="template-category-tab" data-template-category="keyword">Keyword Templates</button>
+                <button class="template-category-tab" data-template-category="ad">Ad Templates</button>
+                <button class="template-category-tab" data-template-category="extension">Extension Templates</button>
+                <button class="template-category-tab" data-template-category="audience">Audience Templates</button>
+              </div>
+
+              <!-- Template Cards Area -->
+              <div class="template-cards-container" id="templateCardsContainer">
+                <!-- Templates will be loaded here via JavaScript -->
+              </div>
+
+              <!-- Selected Templates Footer -->
+              <div class="template-selector-footer">
+                <div class="template-selected-info" id="templateSelectedInfo">
+                  <span id="templateSelectedCount">0 templates selected</span>
+                </div>
+                <div class="template-selector-actions">
+                  <button class="btn-template-clear" id="clearTemplateSelection">Clear Selection</button>
+                  <button class="btn-template-add" id="addTemplatesToBlueprint" disabled>Add to Blueprint</button>
+                </div>
               </div>
             </div>
           </div>
@@ -2491,6 +2708,147 @@
         }
 
         closeModal();
+      });
+
+      // ========================================
+      // Template Selector Functionality
+      // ========================================
+      const templateCategoryTabs = document.querySelectorAll('.template-category-tab');
+      const templateCardsContainer = document.getElementById('templateCardsContainer');
+      const templateSelectedCount = document.getElementById('templateSelectedCount');
+      const clearTemplateSelectionBtn = document.getElementById('clearTemplateSelection');
+      const addTemplatesToBlueprintBtn = document.getElementById('addTemplatesToBlueprint');
+
+      let selectedTemplates = [];
+      let currentTemplateCategory = 'campaign';
+
+      // Use the same template data from the snippet modal
+      const templateData = snippetTemplates;
+
+      // Load templates on page load
+      loadTemplateCards('campaign');
+
+      // Handle category tab clicks
+      templateCategoryTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          templateCategoryTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          const category = tab.getAttribute('data-template-category');
+          currentTemplateCategory = category;
+          loadTemplateCards(category);
+        });
+      });
+
+      // Load template cards for a category
+      function loadTemplateCards(category) {
+        const templates = templateData[category] || [];
+        templateCardsContainer.innerHTML = '';
+
+        if (templates.length === 0) {
+          templateCardsContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #9ca3af;">No templates available in this category.</div>';
+          return;
+        }
+
+        templates.forEach(template => {
+          const card = document.createElement('div');
+          card.className = 'template-card';
+          card.setAttribute('data-template-id', template.id);
+
+          if (selectedTemplates.includes(template.id)) {
+            card.classList.add('selected');
+          }
+
+          card.innerHTML = `
+            <div class="template-card-header">
+              <div class="template-card-name">${template.name}</div>
+            </div>
+            <div class="template-card-description">${template.description}</div>
+            <div class="template-card-meta">
+              <div class="template-card-meta-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="12" height="12">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+                ${template.includes}
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', () => toggleTemplateSelection(template.id));
+          templateCardsContainer.appendChild(card);
+        });
+      }
+
+      // Toggle template selection
+      function toggleTemplateSelection(templateId) {
+        const index = selectedTemplates.indexOf(templateId);
+
+        if (index > -1) {
+          selectedTemplates.splice(index, 1);
+        } else {
+          selectedTemplates.push(templateId);
+        }
+
+        updateTemplateUI();
+      }
+
+      // Update UI after selection changes
+      function updateTemplateUI() {
+        // Update card styles
+        const cards = templateCardsContainer.querySelectorAll('.template-card');
+        cards.forEach(card => {
+          const templateId = card.getAttribute('data-template-id');
+          if (selectedTemplates.includes(templateId)) {
+            card.classList.add('selected');
+          } else {
+            card.classList.remove('selected');
+          }
+        });
+
+        // Update count
+        const count = selectedTemplates.length;
+        templateSelectedCount.textContent = `${count} template${count !== 1 ? 's' : ''} selected`;
+        addTemplatesToBlueprintBtn.disabled = count === 0;
+      }
+
+      // Clear selection
+      clearTemplateSelectionBtn.addEventListener('click', () => {
+        selectedTemplates = [];
+        updateTemplateUI();
+      });
+
+      // Add templates to blueprint
+      addTemplatesToBlueprintBtn.addEventListener('click', () => {
+        if (selectedTemplates.length === 0) return;
+
+        // Get template names for display
+        const templateNames = selectedTemplates.map(id => {
+          for (let category in templateData) {
+            const template = templateData[category].find(t => t.id === id);
+            if (template) return template.name;
+          }
+          return id;
+        });
+
+        alert(`Adding ${selectedTemplates.length} template(s) to blueprint:\n\n${templateNames.join('\n')}\n\nTemplates have been added successfully!`);
+
+        // Show success indication
+        const campaignsHeader = document.querySelector('.tree-node-header.selected');
+        if (campaignsHeader) {
+          const existingBadge = campaignsHeader.querySelector('.using-snippet-badge');
+          if (!existingBadge) {
+            const badge = document.createElement('span');
+            badge.className = 'using-snippet-badge';
+            badge.textContent = `${selectedTemplates.length} templates`;
+            campaignsHeader.appendChild(badge);
+          } else {
+            const currentCount = parseInt(existingBadge.textContent.match(/\d+/)[0] || 0);
+            existingBadge.textContent = `${currentCount + selectedTemplates.length} templates`;
+          }
+        }
+
+        // Clear selection after adding
+        selectedTemplates = [];
+        updateTemplateUI();
       });
     });
   </script>
