@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture - Blueprint Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        <span>Blueprint</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="architecture.html" class="nav-link active">Architecture</a>
+        <a href="workflow.html" class="nav-link">Workflow</a>
+        <a href="building.html" class="nav-link">Building</a>
+        <a href="tags.html" class="nav-link">Tags</a>
+        <a href="logic.html" class="nav-link">Logic</a>
+        <a href="launch.html" class="nav-link">Launch</a>
+      </nav>
+
+      <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout-docs">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">On This Page</div>
+        <nav class="sidebar-nav">
+          <a href="#core-objects" class="sidebar-link active">Core Objects</a>
+          <a href="#hierarchy" class="sidebar-link">Object Hierarchy</a>
+          <a href="#governance" class="sidebar-link">Governance Layer</a>
+          <a href="#tags" class="sidebar-link">Tags (Data Engine)</a>
+          <a href="#filters" class="sidebar-link">Data Filters</a>
+          <a href="#valid-when" class="sidebar-link">Valid When & Flags</a>
+          <a href="#subscriptions" class="sidebar-link">Launch & Subscriptions</a>
+          <a href="#locked-fields" class="sidebar-link">Locked Fields</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Related Pages</div>
+        <nav class="sidebar-nav">
+          <a href="workflow.html" class="sidebar-link">Workflow</a>
+          <a href="building.html" class="sidebar-link">Building Blueprints</a>
+          <a href="tags.html" class="sidebar-link">Tags & Data</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <span>Architecture</span>
+      </nav>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Blueprint Architecture</h1>
+        <p class="page-description">
+          Understand how Blueprints are structured and the components that make them
+          powerful, scalable, and adaptable across your portfolio.
+        </p>
+      </div>
+
+      <!-- Core Objects Section -->
+      <section id="core-objects" class="mb-8">
+        <h2 class="mb-4">Core Google Ads Objects</h2>
+        <p class="mb-6">
+          Blueprints function like a templating engine that outputs a standard Google Ads structure.
+          This mirrors Google Ads' real structure so you can scale cleanly and still diagnose
+          performance at the right level.
+        </p>
+
+        <div class="callout callout-info">
+          <div class="callout-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Key Concept
+          </div>
+          <div class="callout-content">
+            A Blueprint generates: <strong>Campaigns → Ad Groups → Ads/Creatives</strong>.
+            Each level can be customized with data, rules, and conditional logic.
+          </div>
+        </div>
+      </section>
+
+      <!-- Hierarchy Diagram -->
+      <section id="hierarchy" class="mb-8">
+        <h2 class="mb-4">Object Hierarchy</h2>
+
+        <div class="card" style="background-color: var(--color-neutral-50);">
+          <div class="hierarchy">
+            <div class="hierarchy-level">
+              <div class="hierarchy-box level-1">Blueprint</div>
+              <div class="hierarchy-connector"></div>
+            </div>
+
+            <div class="hierarchy-level">
+              <div class="hierarchy-box level-2">Campaigns</div>
+              <div class="hierarchy-connector"></div>
+            </div>
+
+            <div class="hierarchy-branches">
+              <div class="hierarchy-level">
+                <div class="hierarchy-box level-3">Ad Groups</div>
+                <div class="hierarchy-connector"></div>
+                <div class="hierarchy-box level-4">Ads / Creatives</div>
+              </div>
+              <div class="hierarchy-level">
+                <div class="hierarchy-box level-3">Ad Groups</div>
+                <div class="hierarchy-connector"></div>
+                <div class="hierarchy-box level-4">Ads / Creatives</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-tip mt-6">
+          <div class="callout-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+            Multifamily Example
+          </div>
+          <div class="callout-content">
+            <strong>Campaign:</strong> <code>MF | Search | NonBrand | [city]</code><br>
+            <strong>Ad Group:</strong> "Apartments in [neighborhood]"<br>
+            <strong>Ad:</strong> RSA that references "[property_name]" + routes to the best landing page
+          </div>
+        </div>
+      </section>
+
+      <!-- Governance Layer -->
+      <section id="governance" class="mb-8">
+        <h2 class="mb-4">Governance & Customization Layer</h2>
+        <p class="mb-6">
+          These are the "control knobs" that make one Blueprint work across many properties.
+          They let you standardize the strategy while still handling exceptions.
+        </p>
+
+        <div class="accordion" data-single-open="true">
+          <div class="accordion-item active" id="tags">
+            <button class="accordion-trigger" aria-expanded="true">
+              <span>Tags (Data Engine)</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p>Tags let you insert structured data into campaign/creative fields so you can build many campaigns at once. One Blueprint becomes property-specific automatically.</p>
+              <div class="mt-4">
+                <strong>Example:</strong>
+                <pre><code>Tour [property_name] in [neighborhood]
+→ "Tour Juniper Apartments in South End"</code></pre>
+              </div>
+              <a href="tags.html" class="btn btn-secondary btn-sm mt-4">Learn more about Tags →</a>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="filters">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Blueprint Data Filters</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p>Data Filters control which data is used for specific Blueprint elements. They prevent over-generation and keep ads relevant.</p>
+              <div class="mt-4">
+                <strong>Example:</strong> Only generate a "Pet Friendly Apartments" ad group if <code>[pet_friendly]=true</code>.
+              </div>
+              <a href="filters.html" class="btn btn-secondary btn-sm mt-4">Learn more about Filters →</a>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="valid-when">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Valid When + Feature Flags</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p><strong>Valid When</strong> acts like an "if statement" for campaigns, ad groups, and ads. <strong>Feature Flags</strong> give precise control over elements, enabling optional modules.</p>
+              <div class="mt-4">
+                <strong>Example flags:</strong>
+                <ul style="list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem;">
+                  <li><code>FF_SPECIALS</code> → turn on "specials" copy only for owners who allow it</li>
+                  <li><code>FF_REMARKETING</code> → enable remarketing only for properties with enough traffic</li>
+                </ul>
+              </div>
+              <a href="logic.html" class="btn btn-secondary btn-sm mt-4">Learn more about Logic →</a>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="subscriptions">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Launch + Subscriptions</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p>A subscription means an account is connected to a Blueprint and receives data/updates from it. Launch is where you stage, review, and publish live campaigns.</p>
+              <div class="mt-4">
+                <strong>Example:</strong> Your stabilized Blueprint is subscribed by all "stabilized conventional" properties, while lease-ups subscribe to a different Blueprint.
+              </div>
+              <a href="launch.html" class="btn btn-secondary btn-sm mt-4">Learn more about Launch →</a>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="locked-fields">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Locked Fields + Reverse Sync</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p><strong>Locked Fields:</strong> If you manually change settings, those fields become locked and the Blueprint won't overwrite them.</p>
+              <p class="mt-2"><strong>Reverse Sync:</strong> Pulls updates made directly in partner platforms back into the system.</p>
+              <div class="mt-4">
+                <strong>Example:</strong> A high-performing downtown asset needs a higher brand budget—lock budget fields so future republish doesn't revert it.
+              </div>
+              <a href="governance.html" class="btn btn-secondary btn-sm mt-4">Learn more about Governance →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Use Cases -->
+      <section class="mb-8">
+        <h2 class="mb-4">Same Blueprint, Different Use Cases</h2>
+        <p class="mb-6">
+          The governance layer lets you standardize the strategy while handling exceptions.
+          One stabilized Blueprint can work for vastly different properties.
+        </p>
+
+        <div class="grid grid-cols-3 gap-4">
+          <div class="card">
+            <h4 class="card-title">Urban Mid-Rise</h4>
+            <p class="card-description">
+              Tight geo targeting, "downtown" copy, walkability focus
+            </p>
+            <span class="badge badge-primary mt-4">Geo: 3 mile radius</span>
+          </div>
+
+          <div class="card">
+            <h4 class="card-title">Suburban Garden-Style</h4>
+            <p class="card-description">
+              Wider radius, "near shopping" copy, family amenities
+            </p>
+            <span class="badge badge-success mt-4">Geo: 15 mile radius</span>
+          </div>
+
+          <div class="card">
+            <h4 class="card-title">Owner Restrictions</h4>
+            <p class="card-description">
+              Forbids specials—feature flag keeps promo ads off automatically
+            </p>
+            <span class="badge badge-warning mt-4">FF_SPECIALS: off</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next Steps -->
+      <section class="mt-8 pt-8" style="border-top: 1px solid var(--color-neutral-200);">
+        <h3 class="mb-4">Next Steps</h3>
+        <div class="nav-cards" style="grid-template-columns: repeat(2, 1fr);">
+          <a href="workflow.html" class="nav-card">
+            <div class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <div class="nav-card-title">Workflow</div>
+              <div class="nav-card-desc">Learn the end-to-end process</div>
+            </div>
+          </a>
+          <a href="building.html" class="nav-card">
+            <div class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <div class="nav-card-title">Building Blueprints</div>
+              <div class="nav-card-desc">Start creating your templates</div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

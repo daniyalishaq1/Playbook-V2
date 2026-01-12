@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tags & Data - Blueprint Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        <span>Blueprint</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="architecture.html" class="nav-link">Architecture</a>
+        <a href="workflow.html" class="nav-link">Workflow</a>
+        <a href="building.html" class="nav-link">Building</a>
+        <a href="tags.html" class="nav-link active">Tags</a>
+        <a href="logic.html" class="nav-link">Logic</a>
+        <a href="launch.html" class="nav-link">Launch</a>
+      </nav>
+
+      <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout-docs">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">On This Page</div>
+        <nav class="sidebar-nav">
+          <a href="#what-are-tags" class="sidebar-link active">What Are Tags</a>
+          <a href="#tag-types" class="sidebar-link">Tag Types</a>
+          <a href="#nested-tags" class="sidebar-link">Nested Tags</a>
+          <a href="#fall-throughs" class="sidebar-link">Fall-throughs</a>
+          <a href="#tag-tester" class="sidebar-link">Tag Tester</a>
+          <a href="#weather-api" class="sidebar-link">Weather API Tags</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Related Pages</div>
+        <nav class="sidebar-nav">
+          <a href="building.html" class="sidebar-link">Building Blueprints</a>
+          <a href="filters.html" class="sidebar-link">Data Filters</a>
+          <a href="logic.html" class="sidebar-link">Conditional Logic</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <span>Tags & Data</span>
+      </nav>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Tags & Data</h1>
+        <p class="page-description">
+          Tags are the data engine that makes Blueprints dynamic. They let you insert
+          structured data into campaign and creative fields so you can build many
+          campaigns at once.
+        </p>
+      </div>
+
+      <!-- What Are Tags -->
+      <section id="what-are-tags" class="mb-8">
+        <h2 class="mb-4">What Tags Do</h2>
+        <p class="mb-6">
+          Tags let you insert structured data into campaign/creative fields so you can
+          build many campaigns at once. One Blueprint becomes property-specific automatically.
+        </p>
+
+        <!-- Before/After Visualization -->
+        <div class="card" style="background-color: var(--color-neutral-50);">
+          <h4 class="mb-4">Tag Transformation Example</h4>
+
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <label class="text-sm font-medium text-muted mb-2" style="display: block;">Template (with tags):</label>
+              <div class="card" style="padding: var(--spacing-4); background: var(--color-white); font-family: var(--font-family-mono); font-size: var(--font-size-sm);">
+                Tour <span style="background: var(--color-primary-100); padding: 2px 6px; border-radius: 4px; color: var(--color-primary-dark);">[property_name]</span> in <span style="background: var(--color-primary-100); padding: 2px 6px; border-radius: 4px; color: var(--color-primary-dark);">[neighborhood]</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-sm font-medium text-muted mb-2" style="display: block;">Output (resolved):</label>
+              <div class="card" style="padding: var(--spacing-4); background: var(--color-white); font-family: var(--font-family-mono); font-size: var(--font-size-sm);">
+                Tour <span style="background: var(--color-success-light); padding: 2px 6px; border-radius: 4px; color: var(--color-success);">Juniper Apartments</span> in <span style="background: var(--color-success-light); padding: 2px 6px; border-radius: 4px; color: var(--color-success);">South End</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4" style="border-top: 1px solid var(--color-neutral-200);">
+            <div class="flex items-center gap-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="var(--color-primary)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+              <span class="text-sm">
+                <strong>This happens automatically</strong> when you launch — each property gets
+                its own customized ads based on its data.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tag Types -->
+      <section id="tag-types" class="mb-8">
+        <h2 class="mb-4">Tag Types</h2>
+        <p class="mb-6">
+          Blueprint tags can be created with different types to handle various data structures.
+          Use the right type for your data needs.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="badge badge-primary">Text</span>
+            </div>
+            <h4 style="font-size: var(--font-size-base);">Text Tags</h4>
+            <p class="text-sm text-muted mt-2 mb-3">
+              Simple text values for single data points.
+            </p>
+            <code style="font-size: var(--font-size-xs);">[property_name], [property_phone], [city]</code>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="badge badge-success">CSV/TSV</span>
+            </div>
+            <h4 style="font-size: var(--font-size-base);">CSV/TSV Tags</h4>
+            <p class="text-sm text-muted mt-2 mb-3">
+              Tabular data for lists and structured content.
+            </p>
+            <code style="font-size: var(--font-size-xs);">[inventory.unit_type], [amenities.list]</code>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="badge badge-warning">JSON</span>
+            </div>
+            <h4 style="font-size: var(--font-size-base);">JSON Tags</h4>
+            <p class="text-sm text-muted mt-2 mb-3">
+              Complex nested data structures and objects.
+            </p>
+            <code style="font-size: var(--font-size-xs);">[property.address.street], [pricing.1br.min]</code>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="badge" style="background-color: var(--color-secondary-light); background-color: #F3E8FF; color: var(--color-secondary);">Alias</span>
+            </div>
+            <h4 style="font-size: var(--font-size-base);">Alias Tags</h4>
+            <p class="text-sm text-muted mt-2 mb-3">
+              References to other tags for organization.
+            </p>
+            <code style="font-size: var(--font-size-xs);">[main_phone] → [property_phone]</code>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="badge badge-error">Flags</span>
+            </div>
+            <h4 style="font-size: var(--font-size-base);">Flag Tags</h4>
+            <p class="text-sm text-muted mt-2 mb-3">
+              Boolean values for feature toggles.
+            </p>
+            <code style="font-size: var(--font-size-xs);">[pet_friendly], [specials_allowed]</code>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="badge">Folder</span>
+            </div>
+            <h4 style="font-size: var(--font-size-base);">Folder Tags</h4>
+            <p class="text-sm text-muted mt-2 mb-3">
+              Organizational containers for related tags.
+            </p>
+            <code style="font-size: var(--font-size-xs);">[property.], [pricing.], [location.]</code>
+          </div>
+
+          <div class="card" style="grid-column: span 2;">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="badge badge-info">Google Sheets</span>
+            </div>
+            <h4 style="font-size: var(--font-size-base);">Google Sheets Tags</h4>
+            <p class="text-sm text-muted mt-2 mb-3">
+              Live data from Google Sheets for dynamic content that updates automatically.
+            </p>
+            <code style="font-size: var(--font-size-xs);">[gsheet.neighborhoods], [gsheet.keywords_by_market]</code>
+            <div class="callout callout-info mt-4" style="margin-bottom: 0;">
+              <div class="callout-content">
+                <strong>Use case:</strong> List of neighborhoods per market, used to generate keyword themes
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nested Tags -->
+      <section id="nested-tags" class="mb-8">
+        <h2 class="mb-4">Nested Tags & Relationships</h2>
+        <p class="mb-6">
+          Tags can reference other tags, creating powerful relationships.
+          This lets you build smarter templates without duplicating data.
+        </p>
+
+        <div class="card" style="background-color: var(--color-neutral-50);">
+          <h4 class="mb-4">Nested Tag Example</h4>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex items-start gap-4">
+              <div class="badge badge-primary" style="min-width: 100px;">Base Tag</div>
+              <div class="card" style="flex: 1; padding: var(--spacing-3); background: var(--color-white);">
+                <code>[city]</code> = "Charlotte"
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="badge badge-success" style="min-width: 100px;">Market Table</div>
+              <div class="card" style="flex: 1; padding: var(--spacing-3); background: var(--color-white);">
+                <code>[market_table]</code> = Lookup table by city
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="badge badge-warning" style="min-width: 100px;">Derived Tag</div>
+              <div class="card" style="flex: 1; padding: var(--spacing-3); background: var(--color-white);">
+                <code>[geo_targets]</code> = derived from <code>[city]</code> + <code>[market_table]</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-tip mt-6" style="margin-bottom: 0;">
+            <div class="callout-title">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+              </svg>
+              Understanding Relationships
+            </div>
+            <div class="callout-content">
+              Understanding tag relationships is essential for debugging and maintaining complex Blueprints.
+              When a tag doesn't resolve, check its dependencies first.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fall-throughs -->
+      <section id="fall-throughs" class="mb-8">
+        <h2 class="mb-4">Fall-throughs</h2>
+        <p class="mb-6">
+          If a tag has no data, you can specify alternate outputs using <code>::</code>.
+          You can chain multiple fall-throughs for resilient templates.
+        </p>
+
+        <div class="card">
+          <h4 class="mb-4">Fall-through Syntax</h4>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tag</th>
+                  <th>Behavior</th>
+                  <th>Example Output</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>[neighborhood::city]</code></td>
+                  <td>If neighborhood is empty, use city</td>
+                  <td>"South End" or "Charlotte"</td>
+                </tr>
+                <tr>
+                  <td><code>[special_offer::default_cta]</code></td>
+                  <td>If no special, use default CTA</td>
+                  <td>"$500 Off!" or "Schedule a Tour"</td>
+                </tr>
+                <tr>
+                  <td><code>[neighborhood::city::state]</code></td>
+                  <td>Chain multiple fallbacks</td>
+                  <td>"South End" or "Charlotte" or "NC"</td>
+                </tr>
+                <tr>
+                  <td><code>[pet_policy::"Pet Friendly"]</code></td>
+                  <td>Fall back to literal text</td>
+                  <td>Policy text or "Pet Friendly"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-warning mt-6" style="margin-bottom: 0;">
+            <div class="callout-title">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+              </svg>
+              Why This Matters
+            </div>
+            <div class="callout-content">
+              Properties may have missing data. Fall-throughs ensure your ads don't look broken
+              or show unresolved brackets to users.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tag Tester -->
+      <section id="tag-tester" class="mb-8">
+        <h2 class="mb-4">Tag Tester</h2>
+        <p class="mb-6">
+          Tag Tester lets you review and debug tag outputs for specific accounts on a Blueprint.
+          Use it to prevent "why did this property generate weird ads?" moments.
+        </p>
+
+        <!-- Tag Tester UI Mockup -->
+        <div class="card" style="background-color: var(--color-neutral-50);">
+          <div class="flex items-center justify-between mb-4">
+            <h4 style="margin: 0;">Tag Tester</h4>
+            <span class="badge badge-primary">Debug Mode</span>
+          </div>
+
+          <div class="mb-4">
+            <label class="text-sm font-medium text-muted mb-2" style="display: block;">Select Account:</label>
+            <div class="card" style="padding: var(--spacing-3); background: var(--color-white); display: flex; justify-content: space-between; align-items: center;">
+              <span>Juniper Apartments - Charlotte</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tag</th>
+                  <th>Value</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>[property_name]</code></td>
+                  <td>Juniper Apartments</td>
+                  <td><span class="status status-success"><span class="status-dot"></span> Resolved</span></td>
+                </tr>
+                <tr>
+                  <td><code>[neighborhood]</code></td>
+                  <td>South End</td>
+                  <td><span class="status status-success"><span class="status-dot"></span> Resolved</span></td>
+                </tr>
+                <tr>
+                  <td><code>[tour_url]</code></td>
+                  <td>https://juniper.com/tour</td>
+                  <td><span class="status status-success"><span class="status-dot"></span> Resolved</span></td>
+                </tr>
+                <tr>
+                  <td><code>[special_offer]</code></td>
+                  <td><em style="color: var(--color-neutral-400);">Empty</em></td>
+                  <td><span class="status status-warning"><span class="status-dot"></span> Using fallback</span></td>
+                </tr>
+                <tr>
+                  <td><code>[pet_policy]</code></td>
+                  <td><em style="color: var(--color-error);">Missing</em></td>
+                  <td><span class="status status-error"><span class="status-dot"></span> Unresolved</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout callout-success mt-6">
+          <div class="callout-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Pro Tip
+          </div>
+          <div class="callout-content">
+            Test <code>[tour_url]</code> for 10 properties and find 2 are blank — fix before launch
+            instead of discovering broken links after money is spent.
+          </div>
+        </div>
+      </section>
+
+      <!-- Weather API Tags -->
+      <section id="weather-api" class="mb-8">
+        <h2 class="mb-4">Weather API Tags</h2>
+        <p class="mb-6">
+          Weather API tags use forecasted weather data, refreshed daily at 5 a.m. EST
+          and powered by OpenWeather. Turn weather into an activation rule.
+        </p>
+
+        <div class="card">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="card-icon" style="margin: 0;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 style="margin: 0;">Weather-Based Activation</h4>
+              <p class="text-sm text-muted">Use with Valid When for conditional creative</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div class="card" style="padding: var(--spacing-4); background: var(--color-neutral-50);">
+              <code class="text-sm">[weather.temperature]</code>
+              <p class="text-sm text-muted mt-2">Current forecasted temperature</p>
+            </div>
+            <div class="card" style="padding: var(--spacing-4); background: var(--color-neutral-50);">
+              <code class="text-sm">[weather.condition]</code>
+              <p class="text-sm text-muted mt-2">sunny, cloudy, rainy, snowy</p>
+            </div>
+          </div>
+
+          <div class="callout callout-tip" style="margin-bottom: 0;">
+            <div class="callout-title">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+            Multifamily Example
+          </div>
+          <div class="callout-content">
+            In Phoenix, enable "Beat the heat — tour today" creative only when
+            <code>[weather.temperature] > 100</code>. Use with Valid When conditions.
+          </div>
+        </div>
+      </section>
+
+      <!-- Common Tag Patterns -->
+      <section class="mb-8">
+        <h2 class="mb-4">Common Tag Patterns</h2>
+
+        <div class="accordion" data-single-open="true">
+          <div class="accordion-item active">
+            <button class="accordion-trigger" aria-expanded="true">
+              <span>RSA Headlines</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <pre><code>Tour [property_name] Today
+[bedroom_types] in [neighborhood]
+Apartments Starting at [starting_price]
+Schedule a Tour | [city]
+[property_name] | [city], [state]</code></pre>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>RSA Descriptions</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <pre><code>Discover [property_name] in [city]. [amenity_highlight]. Schedule your tour today!
+[bedroom_types] starting at [starting_price]. [pet_policy::Pet-friendly community] with [top_amenity].
+Now leasing [bedroom_types] in [neighborhood::city]. Call [property_phone] or schedule online.</code></pre>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Sitelinks</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <pre><code>View Floor Plans → [floorplans_url]
+Photo Gallery → [gallery_url]
+Schedule a Tour → [tour_url]
+See Amenities → [amenities_url]
+Apply Now → [apply_url]</code></pre>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Campaign Naming</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <pre><code>MF | Search | Brand | [property_code]
+MF | Search | NonBrand | [city] | [property_code]
+MF | Display | Remarketing | [property_code]
+MF | PMax | [property_code]</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next Steps -->
+      <section class="mt-8 pt-8" style="border-top: 1px solid var(--color-neutral-200);">
+        <h3 class="mb-4">Next Steps</h3>
+        <div class="nav-cards" style="grid-template-columns: repeat(2, 1fr);">
+          <a href="filters.html" class="nav-card">
+            <div class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <div class="nav-card-title">Data Filters</div>
+              <div class="nav-card-desc">Control what data generates campaigns</div>
+            </div>
+          </a>
+          <a href="logic.html" class="nav-card">
+            <div class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <div class="nav-card-title">Conditional Logic</div>
+              <div class="nav-card-desc">Add if/then rules with Valid When</div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

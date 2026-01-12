@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snippets Library - HELIX</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">H</div>
+          <span>HELIX</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Blueprints</div>
+          <a href="app-blueprints.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>All Blueprints</span>
+          </a>
+          <a href="app-snippets.html" class="nav-item active">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+            </svg>
+            <span>Snippets Library</span>
+          </a>
+          <a href="app-tags.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+            </svg>
+            <span>Tags & Data</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Accounts</div>
+          <a href="app-accounts.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+            <span>All Accounts</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Launch</div>
+          <a href="app-launch.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            <span>Stage & Review</span>
+            <span class="badge badge-warning badge-sm">5</span>
+          </a>
+          <a href="app-launch-status.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>Launch Status</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Optimize</div>
+          <a href="app-republish.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span>Republish Center</span>
+          </a>
+          <a href="app-trials.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+            <span>Trials</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Reporting</div>
+          <a href="app-reporting.html" class="nav-item">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span>Blueprint Performance</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-menu">
+          <div class="user-avatar">PM</div>
+          <div class="user-info">
+            <div class="user-name">Portfolio Manager</div>
+            <div class="user-role">Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+
+      <!-- Quick Navigation Bar -->
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.2);">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <span style="color: white; font-weight: 600; font-size: 14px;">Quick Links:</span>
+          <a href="app-blueprints.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Blueprints</a>
+          <a href="app-blueprint-detail.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Detail View</a>
+          <a href="app-blueprint-editor.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Editor</a>
+          <a href="app-launch.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Launch</a>
+          <a href="app-trials.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Trials</a>
+          <a href="app-reporting.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Reporting</a>
+        </div>
+        <a href="index.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">📖 Docs</a>
+      </div>
+
+      <div class="app-topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Snippets Library</h1>
+          <span class="page-subtitle">Reusable campaign and ad group templates</span>
+        </div>
+        <div class="topbar-right">
+          <input type="text" placeholder="Search snippets..." class="form-input" style="width: 240px; padding: 6px 12px; font-size: 14px;">
+          <button class="btn btn-primary btn-sm">Create Snippet</button>
+        </div>
+      </div>
+
+      <div class="content-area">
+
+        <!-- Filter Pills -->
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap;">
+          <span style="font-size: 0.875rem; font-weight: 600; color: var(--color-neutral-700);">Categories:</span>
+          <button class="chip chip-blue" style="cursor: pointer; border: 2px solid var(--color-primary);">All (18)</button>
+          <button class="chip chip-sm" style="cursor: pointer; background: white; border: 1px solid var(--color-neutral-200);">Campaign (6)</button>
+          <button class="chip chip-sm" style="cursor: pointer; background: white; border: 1px solid var(--color-neutral-200);">Ad Group (8)</button>
+          <button class="chip chip-sm" style="cursor: pointer; background: white; border: 1px solid var(--color-neutral-200);">Ad Copy (4)</button>
+        </div>
+
+        <!-- Snippet Cards Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem;">
+
+          <!-- Campaign Snippet 1 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-blue chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Campaign</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Brand Search - Stabilized</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">Core branded search campaign for stabilized properties with exact/phrase match strategy</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem;">
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Budget:</strong> [property_budget_brand]</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Match Types:</strong> Exact, Phrase</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700);"><strong>Target:</strong> Search Network</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 68 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Campaign Snippet 2 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-blue chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Campaign</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Generic Search - Competitive</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">Broad generic keywords targeting competitive amenities and unit types</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem;">
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Budget:</strong> [property_budget_generic]</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Match Types:</strong> Broad, Phrase</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700);"><strong>Geo:</strong> [geo_mode] targeting</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 54 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Campaign Snippet 3 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-blue chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Campaign</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Competitor Conquesting</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">Aggressive competitor targeting with custom messaging and geo constraints</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem;">
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Budget:</strong> [property_budget_competitor]</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Match Types:</strong> Exact, Phrase</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700);"><strong>Special:</strong> Competitor keywords</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 42 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Ad Group Snippet 1 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-green chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Ad Group</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Brand Core - Exact Match</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">Exact match property name variations with high bids</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem;">
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Keywords:</strong> 8-12 variations</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Bid:</strong> $4.50 CPC</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700);"><strong>Ads:</strong> 3 RSAs included</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 72 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Ad Group Snippet 2 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-green chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Ad Group</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">1 Bedroom Apartments</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">Generic keywords for 1BR units with location modifiers</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem;">
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Keywords:</strong> 20-25 variations</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Bid:</strong> $2.80 CPC</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700);"><strong>Ads:</strong> 3 RSAs included</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 58 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Ad Group Snippet 3 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-green chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Ad Group</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Pet Friendly Apartments</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">Amenity-focused keywords emphasizing pet policies</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem;">
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Keywords:</strong> 15-18 variations</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Bid:</strong> $3.20 CPC</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700);"><strong>Ads:</strong> 3 RSAs included</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 61 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Ad Copy Snippet 1 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-purple chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Ad Copy</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Brand RSA - Standard</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">Responsive search ad for branded campaigns with tour CTA</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem; font-family: monospace; font-size: 0.75rem;">
+              <div style="color: var(--color-neutral-700); margin-bottom: 6px;"><strong>H1:</strong> [property_name] | Luxury Apartments</div>
+              <div style="color: var(--color-neutral-700); margin-bottom: 6px;"><strong>H2:</strong> Schedule a Tour Today</div>
+              <div style="color: var(--color-neutral-700); margin-bottom: 6px;"><strong>Desc:</strong> Premium living with modern amenities. Virtual tours available.</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 76 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Ad Copy Snippet 2 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-purple chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Ad Copy</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Specials Promo RSA</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">RSA highlighting current move-in specials and limited-time offers</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem; font-family: monospace; font-size: 0.75rem;">
+              <div style="color: var(--color-neutral-700); margin-bottom: 6px;"><strong>H1:</strong> [property_name] | Move-In Special</div>
+              <div style="color: var(--color-neutral-700); margin-bottom: 6px;"><strong>H2:</strong> Limited Time Offer - Save Now</div>
+              <div style="color: var(--color-neutral-700); margin-bottom: 6px;"><strong>Desc:</strong> Special pricing on select units. Contact us today!</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 38 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Ad Group Snippet 4 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-green chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Ad Group</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Luxury Apartments</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">High-value keywords targeting luxury apartment seekers</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem;">
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Keywords:</strong> 22-28 variations</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Bid:</strong> $3.50 CPC</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700);"><strong>Ads:</strong> 3 RSAs included</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 45 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Campaign Snippet 4 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-blue chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Campaign</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Performance Max - Tour Gen</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">PMax campaign optimized for tour conversions with asset groups</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem;">
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Budget:</strong> [property_budget_pmax]</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Goal:</strong> Maximize conversions</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700);"><strong>Assets:</strong> 3 asset groups</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 31 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Ad Group Snippet 5 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-green chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Ad Group</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Downtown Apartments</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">Location-specific keywords for urban/downtown properties</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem;">
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Keywords:</strong> 18-22 variations</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700); margin-bottom: 8px;"><strong>Bid:</strong> $3.10 CPC</div>
+              <div style="font-size: 0.813rem; color: var(--color-neutral-700);"><strong>Ads:</strong> 3 RSAs included</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 52 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <!-- Ad Copy Snippet 3 -->
+          <div class="card" style="cursor: pointer; transition: all 0.2s; border: 1px solid var(--color-neutral-200);" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.12)'" onmouseout="this.style.boxShadow=''">
+            <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 1rem;">
+              <div>
+                <span class="chip chip-purple chip-sm" style="margin-bottom: 0.5rem; display: inline-block;">Ad Copy</span>
+                <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900); margin-bottom: 0.5rem;">Amenity Focus RSA</h3>
+                <p style="font-size: 0.875rem; color: var(--color-neutral-600);">RSA emphasizing property amenities and lifestyle benefits</p>
+              </div>
+            </div>
+            <div style="background: var(--color-neutral-50); padding: 12px; border-radius: 6px; margin-bottom: 1rem; font-family: monospace; font-size: 0.75rem;">
+              <div style="color: var(--color-neutral-700); margin-bottom: 6px;"><strong>H1:</strong> Premium Amenities at [property_name]</div>
+              <div style="color: var(--color-neutral-700); margin-bottom: 6px;"><strong>H2:</strong> Pool | Gym | Pet Park & More</div>
+              <div style="color: var(--color-neutral-700); margin-bottom: 6px;"><strong>Desc:</strong> Live your best life with resort-style amenities.</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.813rem; color: var(--color-neutral-500);">Used in 64 Blueprints</span>
+              </div>
+              <button class="btn btn-secondary btn-sm">View Details</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div style="margin-top: 2rem; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 0.875rem; color: var(--color-neutral-600);">Showing 12 of 18 snippets</span>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-secondary btn-sm" disabled>Previous</button>
+            <button class="btn btn-secondary btn-sm">Next</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

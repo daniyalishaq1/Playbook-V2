@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Filters - Blueprint Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        <span>Blueprint</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="architecture.html" class="nav-link">Architecture</a>
+        <a href="workflow.html" class="nav-link">Workflow</a>
+        <a href="building.html" class="nav-link">Building</a>
+        <a href="tags.html" class="nav-link">Tags</a>
+        <a href="logic.html" class="nav-link">Logic</a>
+        <a href="launch.html" class="nav-link">Launch</a>
+      </nav>
+
+      <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout-docs">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">On This Page</div>
+        <nav class="sidebar-nav">
+          <a href="#what-are-filters" class="sidebar-link active">What Are Filters</a>
+          <a href="#and-logic" class="sidebar-link">AND Logic</a>
+          <a href="#filter-builder" class="sidebar-link">Filter Builder</a>
+          <a href="#examples" class="sidebar-link">Examples</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Related Pages</div>
+        <nav class="sidebar-nav">
+          <a href="tags.html" class="sidebar-link">Tags & Data</a>
+          <a href="logic.html" class="sidebar-link">Conditional Logic</a>
+          <a href="building.html" class="sidebar-link">Building Blueprints</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <span>Data Filters</span>
+      </nav>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Blueprint Data Filters</h1>
+        <p class="page-description">
+          Data Filters let you control which data is used for specific Blueprint elements.
+          They prevent over-generation and keep ads relevant to each property's actual offerings.
+        </p>
+      </div>
+
+      <!-- What Are Filters -->
+      <section id="what-are-filters" class="mb-8">
+        <h2 class="mb-4">What Data Filters Do</h2>
+        <p class="mb-6">
+          Data Filters control which data generates campaigns, ad groups, or ads.
+          They act as a funnel — only data that passes through the filter creates output.
+        </p>
+
+        <!-- Funnel Visualization -->
+        <div class="card" style="background-color: var(--color-neutral-50);">
+          <h4 class="mb-6 text-center">Filter Funnel Concept</h4>
+
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-4);">
+            <!-- All Data -->
+            <div style="width: 300px; padding: var(--spacing-4); background: var(--color-primary-100); border-radius: var(--radius-lg); text-align: center;">
+              <strong>All Property Data</strong>
+              <p class="text-sm text-muted mt-1">50 unit types, 10 amenities, 5 neighborhoods</p>
+            </div>
+
+            <!-- Arrow -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="var(--color-neutral-400)">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+
+            <!-- Filter -->
+            <div style="width: 240px; padding: var(--spacing-4); background: var(--color-warning-light); border: 2px dashed var(--color-warning); border-radius: var(--radius-lg); text-align: center;">
+              <strong>Data Filter</strong>
+              <p class="text-sm mt-1"><code>[unit_type] = "1BR"</code></p>
+            </div>
+
+            <!-- Arrow -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="var(--color-neutral-400)">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+
+            <!-- Filtered Output -->
+            <div style="width: 180px; padding: var(--spacing-4); background: var(--color-success-light); border-radius: var(--radius-lg); text-align: center;">
+              <strong>Filtered Output</strong>
+              <p class="text-sm text-muted mt-1">Only 1BR unit data</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info mt-6">
+          <div class="callout-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Key Benefit
+          </div>
+          <div class="callout-content">
+            Only generate a "Pet Friendly Apartments" ad group if <code>[pet_friendly]=true</code>.
+            Properties without pet policies won't have irrelevant ad groups.
+          </div>
+        </div>
+      </section>
+
+      <!-- AND Logic -->
+      <section id="and-logic" class="mb-8">
+        <h2 class="mb-4">AND Logic in Filters</h2>
+        <p class="mb-6">
+          Data Filters use AND logic — multiple filter lines must all be true for data to pass.
+          This lets you build precise segmentation rules without creating multiple Blueprints.
+        </p>
+
+        <div class="card">
+          <h4 class="mb-4">AND Logic Chain</h4>
+
+          <div style="display: flex; flex-direction: column; gap: var(--spacing-3);">
+            <div class="flex items-center gap-4">
+              <div class="card" style="flex: 1; padding: var(--spacing-3); background: var(--color-neutral-50);">
+                <code>[unit_type] = "1BR"</code>
+              </div>
+              <span class="badge badge-primary">AND</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="card" style="flex: 1; padding: var(--spacing-3); background: var(--color-neutral-50);">
+                <code>[availability] > 0</code>
+              </div>
+              <span class="badge badge-primary">AND</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="card" style="flex: 1; padding: var(--spacing-3); background: var(--color-neutral-50);">
+                <code>[price] < 2000</code>
+              </div>
+              <span class="badge badge-success">=</span>
+            </div>
+            <div class="card" style="padding: var(--spacing-3); background: var(--color-success-light); border: 1px solid var(--color-success);">
+              <strong>Result:</strong> Only generates ads for available 1BR units under $2000
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-tip mt-6">
+          <div class="callout-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+            Stabilized Example
+          </div>
+          <div class="callout-content">
+            Filter: <code>[unit_type]=1BR</code> AND <code>[availability]>0</code><br>
+            → Only generate "1BR" ad group when it's actually relevant.
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Builder -->
+      <section id="filter-builder" class="mb-8">
+        <h2 class="mb-4">Filter Builder Interface</h2>
+        <p class="mb-6">
+          Build filters by selecting a Blueprint element, opening the Data Filter panel,
+          and adding conditions. Each new line acts as an AND statement.
+        </p>
+
+        <!-- Filter Builder UI Mockup -->
+        <div class="card" style="background-color: var(--color-neutral-50);">
+          <div class="flex items-center justify-between mb-4">
+            <h4 style="margin: 0;">Data Filter Builder</h4>
+            <span class="badge">Ad Group: 1BR Apartments</span>
+          </div>
+
+          <div style="background: var(--color-white); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-lg); padding: var(--spacing-4);">
+            <!-- Filter Row 1 -->
+            <div class="flex items-center gap-3 mb-3">
+              <div class="card" style="flex: 1; padding: var(--spacing-2) var(--spacing-3); background: var(--color-neutral-50);">
+                <span class="text-sm text-muted">Tag Path</span>
+                <div><code>[inventory.unit_type]</code></div>
+              </div>
+              <div class="card" style="width: 100px; padding: var(--spacing-2) var(--spacing-3); background: var(--color-neutral-50);">
+                <span class="text-sm text-muted">Operator</span>
+                <div><code>=</code></div>
+              </div>
+              <div class="card" style="flex: 1; padding: var(--spacing-2) var(--spacing-3); background: var(--color-neutral-50);">
+                <span class="text-sm text-muted">Value</span>
+                <div><code>"1BR"</code></div>
+              </div>
+              <button class="btn btn-ghost btn-sm" style="color: var(--color-error);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="text-center mb-3">
+              <span class="badge badge-primary">AND</span>
+            </div>
+
+            <!-- Filter Row 2 -->
+            <div class="flex items-center gap-3 mb-4">
+              <div class="card" style="flex: 1; padding: var(--spacing-2) var(--spacing-3); background: var(--color-neutral-50);">
+                <span class="text-sm text-muted">Tag Path</span>
+                <div><code>[inventory.available]</code></div>
+              </div>
+              <div class="card" style="width: 100px; padding: var(--spacing-2) var(--spacing-3); background: var(--color-neutral-50);">
+                <span class="text-sm text-muted">Operator</span>
+                <div><code>></code></div>
+              </div>
+              <div class="card" style="flex: 1; padding: var(--spacing-2) var(--spacing-3); background: var(--color-neutral-50);">
+                <span class="text-sm text-muted">Value</span>
+                <div><code>0</code></div>
+              </div>
+              <button class="btn btn-ghost btn-sm" style="color: var(--color-error);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <button class="btn btn-secondary btn-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+              </svg>
+              Add Condition
+            </button>
+          </div>
+
+          <div class="mt-4 pt-4" style="border-top: 1px solid var(--color-neutral-200);">
+            <div class="flex items-center gap-2">
+              <span class="status status-success">
+                <span class="status-dot"></span>
+                Valid
+              </span>
+              <span class="text-sm text-muted">— Filter will apply to 3 data rows</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Operators -->
+      <section class="mb-8">
+        <h2 class="mb-4">Available Operators</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Operator</th>
+                <th>Description</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>=</code></td>
+                <td>Equals</td>
+                <td><code>[unit_type] = "1BR"</code></td>
+              </tr>
+              <tr>
+                <td><code>!=</code></td>
+                <td>Not equals</td>
+                <td><code>[status] != "sold"</code></td>
+              </tr>
+              <tr>
+                <td><code>></code></td>
+                <td>Greater than</td>
+                <td><code>[availability] > 0</code></td>
+              </tr>
+              <tr>
+                <td><code><</code></td>
+                <td>Less than</td>
+                <td><code>[price] < 2000</code></td>
+              </tr>
+              <tr>
+                <td><code>>=</code></td>
+                <td>Greater than or equal</td>
+                <td><code>[sqft] >= 800</code></td>
+              </tr>
+              <tr>
+                <td><code><=</code></td>
+                <td>Less than or equal</td>
+                <td><code>[bedrooms] <= 3</code></td>
+              </tr>
+              <tr>
+                <td><code>contains</code></td>
+                <td>String contains</td>
+                <td><code>[amenities] contains "pool"</code></td>
+              </tr>
+              <tr>
+                <td><code>is empty</code></td>
+                <td>Value is empty/null</td>
+                <td><code>[special_offer] is empty</code></td>
+              </tr>
+              <tr>
+                <td><code>is not empty</code></td>
+                <td>Value exists</td>
+                <td><code>[tour_url] is not empty</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Examples -->
+      <section id="examples" class="mb-8">
+        <h2 class="mb-4">Common Filter Patterns</h2>
+
+        <div class="accordion" data-single-open="true">
+          <div class="accordion-item active">
+            <button class="accordion-trigger" aria-expanded="true">
+              <span>Unit Type Segmentation</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p><strong>Goal:</strong> Create separate ad groups for each unit type</p>
+              <div class="grid grid-cols-3 gap-3 mt-4">
+                <div class="card" style="padding: var(--spacing-3);">
+                  <strong class="text-sm">1BR Ad Group</strong>
+                  <code class="text-xs mt-2" style="display: block;">[unit_type] = "1BR"</code>
+                </div>
+                <div class="card" style="padding: var(--spacing-3);">
+                  <strong class="text-sm">2BR Ad Group</strong>
+                  <code class="text-xs mt-2" style="display: block;">[unit_type] = "2BR"</code>
+                </div>
+                <div class="card" style="padding: var(--spacing-3);">
+                  <strong class="text-sm">3BR Ad Group</strong>
+                  <code class="text-xs mt-2" style="display: block;">[unit_type] = "3BR"</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Price Range Targeting</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p><strong>Goal:</strong> Target different audiences based on price points</p>
+              <div class="grid grid-cols-2 gap-3 mt-4">
+                <div class="card" style="padding: var(--spacing-3);">
+                  <strong class="text-sm">Affordable Apartments</strong>
+                  <code class="text-xs mt-2" style="display: block;">[price] < 1500</code>
+                </div>
+                <div class="card" style="padding: var(--spacing-3);">
+                  <strong class="text-sm">Luxury Apartments</strong>
+                  <code class="text-xs mt-2" style="display: block;">[price] >= 2500</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Availability-Based Ads</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p><strong>Goal:</strong> Only advertise units that are actually available</p>
+              <pre class="mt-4"><code>Filter for all unit-specific ad groups:
+[availability] > 0
+
+Filter for "Move-In Ready" messaging:
+[availability] > 0
+[move_in_date] <= 30</code></pre>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Amenity-Based Keywords</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p><strong>Goal:</strong> Generate keywords based on actual amenities</p>
+              <div class="grid grid-cols-2 gap-3 mt-4">
+                <div class="card" style="padding: var(--spacing-3);">
+                  <strong class="text-sm">Pool Keywords</strong>
+                  <code class="text-xs mt-2" style="display: block;">[has_pool] = true</code>
+                </div>
+                <div class="card" style="padding: var(--spacing-3);">
+                  <strong class="text-sm">Gym Keywords</strong>
+                  <code class="text-xs mt-2" style="display: block;">[has_gym] = true</code>
+                </div>
+                <div class="card" style="padding: var(--spacing-3);">
+                  <strong class="text-sm">Parking Keywords</strong>
+                  <code class="text-xs mt-2" style="display: block;">[has_garage] = true</code>
+                </div>
+                <div class="card" style="padding: var(--spacing-3);">
+                  <strong class="text-sm">Pet Keywords</strong>
+                  <code class="text-xs mt-2" style="display: block;">[pet_friendly] = true</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Neighborhood Campaigns</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <p><strong>Goal:</strong> Generate location-based campaigns from neighborhood data</p>
+              <pre class="mt-4"><code>Data source: [neighborhoods] (Google Sheet with rows)
+
+Filter on neighborhood ad group:
+[neighborhoods.name] is not empty
+[neighborhoods.search_volume] > 100</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters vs Valid When -->
+      <section class="mb-8">
+        <h2 class="mb-4">Filters vs Valid When</h2>
+        <p class="mb-6">
+          Both control what gets generated, but they work differently.
+        </p>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div class="card">
+            <h4 class="card-title">Data Filters</h4>
+            <p class="card-description mb-4">
+              Control which <strong>rows of data</strong> generate output.
+            </p>
+            <ul style="list-style: disc; padding-left: 1.25rem; font-size: var(--font-size-sm); color: var(--color-neutral-600);">
+              <li>Works on feed/list data</li>
+              <li>Generates multiple outputs from filtered data</li>
+              <li>Best for inventory-based generation</li>
+            </ul>
+            <div class="callout callout-info mt-4" style="margin-bottom: 0;">
+              <div class="callout-content text-sm">
+                "Only create ads for 1BR units that are available"
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 class="card-title">Valid When</h4>
+            <p class="card-description mb-4">
+              Control whether an <strong>element is enabled</strong> or not.
+            </p>
+            <ul style="list-style: disc; padding-left: 1.25rem; font-size: var(--font-size-sm); color: var(--color-neutral-600);">
+              <li>Works on single values/flags</li>
+              <li>Binary: enabled or disabled</li>
+              <li>Best for feature toggles</li>
+            </ul>
+            <div class="callout callout-tip mt-4" style="margin-bottom: 0;">
+              <div class="callout-content text-sm">
+                "Only enable specials ads if owner allows"
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next Steps -->
+      <section class="mt-8 pt-8" style="border-top: 1px solid var(--color-neutral-200);">
+        <h3 class="mb-4">Next Steps</h3>
+        <div class="nav-cards" style="grid-template-columns: repeat(2, 1fr);">
+          <a href="logic.html" class="nav-card">
+            <div class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <div class="nav-card-title">Conditional Logic</div>
+              <div class="nav-card-desc">Valid When & Feature Flags</div>
+            </div>
+          </a>
+          <a href="governance.html" class="nav-card">
+            <div class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <div class="nav-card-title">Governance</div>
+              <div class="nav-card-desc">Subscriptions, locks, and sync</div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Launch & Monitor - Blueprint Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        <span>Blueprint</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="architecture.html" class="nav-link">Architecture</a>
+        <a href="workflow.html" class="nav-link">Workflow</a>
+        <a href="building.html" class="nav-link">Building</a>
+        <a href="tags.html" class="nav-link">Tags</a>
+        <a href="logic.html" class="nav-link">Logic</a>
+        <a href="launch.html" class="nav-link active">Launch</a>
+      </nav>
+
+      <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout-docs">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">On This Page</div>
+        <nav class="sidebar-nav">
+          <a href="#launch-area" class="sidebar-link active">Launch Area</a>
+          <a href="#launch-review" class="sidebar-link">Launch Review</a>
+          <a href="#launch-status" class="sidebar-link">Launch Status</a>
+          <a href="#bulk-operations" class="sidebar-link">Bulk Operations</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Related Pages</div>
+        <nav class="sidebar-nav">
+          <a href="workflow.html" class="sidebar-link">Workflow</a>
+          <a href="governance.html" class="sidebar-link">Governance</a>
+          <a href="measurement.html" class="sidebar-link">Measurement</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <span>Launch & Monitor</span>
+      </nav>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Launch & Monitor</h1>
+        <p class="page-description">
+          Turn your Blueprint templates into live Google Ads campaigns. Stage accounts,
+          review for quality, launch safely, and monitor ongoing performance.
+        </p>
+      </div>
+
+      <!-- Launch Area -->
+      <section id="launch-area" class="mb-8">
+        <h2 class="mb-4">Launch Area</h2>
+        <p class="mb-6">
+          Launch is where you stage accounts, review campaigns, launch on a Blueprint,
+          and see pending/completed launches. It provides operational control and QA before spend goes live.
+        </p>
+
+        <!-- Launch Pipeline Mockup -->
+        <div class="card" style="background-color: var(--color-neutral-50);">
+          <h4 class="mb-4">Launch Pipeline</h4>
+
+          <div class="grid grid-cols-4 gap-4">
+            <!-- Staged -->
+            <div class="card" style="padding: var(--spacing-4);">
+              <div class="flex items-center justify-between mb-3">
+                <span class="badge">Staged</span>
+                <span class="text-sm font-medium">5</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div style="padding: var(--spacing-2); background: var(--color-white); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  Juniper Apartments
+                </div>
+                <div style="padding: var(--spacing-2); background: var(--color-white); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  The Oaks
+                </div>
+                <div style="padding: var(--spacing-2); background: var(--color-white); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  + 3 more
+                </div>
+              </div>
+            </div>
+
+            <!-- In Review -->
+            <div class="card" style="padding: var(--spacing-4);">
+              <div class="flex items-center justify-between mb-3">
+                <span class="badge badge-warning">In Review</span>
+                <span class="text-sm font-medium">2</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div style="padding: var(--spacing-2); background: var(--color-warning-light); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  Skyline Tower
+                </div>
+                <div style="padding: var(--spacing-2); background: var(--color-warning-light); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  Park Place
+                </div>
+              </div>
+            </div>
+
+            <!-- Ready -->
+            <div class="card" style="padding: var(--spacing-4);">
+              <div class="flex items-center justify-between mb-3">
+                <span class="badge badge-success">Ready</span>
+                <span class="text-sm font-medium">8</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div style="padding: var(--spacing-2); background: var(--color-success-light); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  Harbor View
+                </div>
+                <div style="padding: var(--spacing-2); background: var(--color-success-light); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  Riverside
+                </div>
+                <div style="padding: var(--spacing-2); background: var(--color-success-light); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  + 6 more
+                </div>
+              </div>
+            </div>
+
+            <!-- Launched -->
+            <div class="card" style="padding: var(--spacing-4);">
+              <div class="flex items-center justify-between mb-3">
+                <span class="badge badge-primary">Launched</span>
+                <span class="text-sm font-medium">42</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div style="padding: var(--spacing-2); background: var(--color-primary-50); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  Maple Grove
+                </div>
+                <div style="padding: var(--spacing-2); background: var(--color-primary-50); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  Cedar Ridge
+                </div>
+                <div style="padding: var(--spacing-2); background: var(--color-primary-50); border-radius: var(--radius-md); font-size: var(--font-size-xs);">
+                  + 40 more
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="mb-3 mt-6">Launch Process Steps:</h4>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-start gap-4">
+            <div class="badge badge-primary" style="min-width: 80px;">Step 1</div>
+            <div>
+              <strong>Stage Accounts</strong>
+              <p class="text-sm text-muted">Select which properties to launch or republish. Assign Blueprint and monthly budget.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="badge badge-primary" style="min-width: 80px;">Step 2</div>
+            <div>
+              <strong>Queue for Review</strong>
+              <p class="text-sm text-muted">Run "Stage and Review" to validate all settings and catch errors.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="badge badge-primary" style="min-width: 80px;">Step 3</div>
+            <div>
+              <strong>Review & Approve</strong>
+              <p class="text-sm text-muted">Fix any flagged issues, verify campaign details look correct.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="badge badge-success" style="min-width: 80px;">Step 4</div>
+            <div>
+              <strong>Launch</strong>
+              <p class="text-sm text-muted">Publish live campaigns to Google Ads. One account or bulk.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Launch Review -->
+      <section id="launch-review" class="mb-8">
+        <h2 class="mb-4">Launch Review</h2>
+        <p class="mb-6">
+          Launch Review verifies campaign configuration and surfaces issues like unresolved tags,
+          invalid URLs, and missing data. It catches things that would waste spend or break tracking.
+        </p>
+
+        <!-- Review Checklist UI -->
+        <div class="card">
+          <div class="flex items-center justify-between mb-4">
+            <h4 style="margin: 0;">Review Checklist: Juniper Apartments</h4>
+            <div class="flex items-center gap-2">
+              <span class="status status-warning"><span class="status-dot"></span> 2 Issues</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <!-- Passed Checks -->
+            <div class="flex items-center gap-3 p-3" style="background: var(--color-success-light); border-radius: var(--radius-md);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-sm"><strong>Campaign structure</strong> — All campaigns, ad groups, and ads valid</span>
+            </div>
+
+            <div class="flex items-center gap-3 p-3" style="background: var(--color-success-light); border-radius: var(--radius-md);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-sm"><strong>Property tags</strong> — [property_name], [city], [neighborhood] resolved</span>
+            </div>
+
+            <div class="flex items-center gap-3 p-3" style="background: var(--color-success-light); border-radius: var(--radius-md);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-sm"><strong>Budget</strong> — $2,500/month configured</span>
+            </div>
+
+            <!-- Warning -->
+            <div class="flex items-center gap-3 p-3" style="background: var(--color-warning-light); border-radius: var(--radius-md);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--color-warning)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+              </svg>
+              <span class="text-sm"><strong>Sitelink URL</strong> — /amenities page returns 301 redirect</span>
+              <button class="btn btn-ghost btn-sm" style="margin-left: auto;">Fix</button>
+            </div>
+
+            <!-- Error -->
+            <div class="flex items-center gap-3 p-3" style="background: var(--color-error-light); border-radius: var(--radius-md);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--color-error)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+              <span class="text-sm"><strong>Tour URL</strong> — [tour_url] tag is empty</span>
+              <button class="btn btn-ghost btn-sm" style="margin-left: auto;">Fix</button>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4" style="border-top: 1px solid var(--color-neutral-200);">
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-muted">Fix all issues before launching</span>
+              <button class="btn btn-primary" disabled>Launch (Fix issues first)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warning mt-6">
+          <div class="callout-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+            Don't Skip Review
+          </div>
+          <div class="callout-content">
+            Launch Review catches that a sitelink URL doesn't validate — so you fix it before
+            Google starts sending paid clicks to a broken page.
+          </div>
+        </div>
+      </section>
+
+      <!-- Launch Status -->
+      <section id="launch-status" class="mb-8">
+        <h2 class="mb-4">Launch Status</h2>
+        <p class="mb-6">
+          Launch Status provides insights into ongoing/completed launches, helps troubleshoot errors,
+          and track completion. Especially important for bulk rollouts.
+        </p>
+
+        <!-- Status Dashboard -->
+        <div class="card">
+          <div class="flex items-center justify-between mb-4">
+            <h4 style="margin: 0;">Launch Status Dashboard</h4>
+            <span class="text-sm text-muted">Last updated: 2 minutes ago</span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-4 mb-6">
+            <div class="card text-center" style="padding: var(--spacing-4);">
+              <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-success);">37</div>
+              <div class="text-sm text-muted">Completed</div>
+            </div>
+            <div class="card text-center" style="padding: var(--spacing-4);">
+              <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-primary);">0</div>
+              <div class="text-sm text-muted">In Progress</div>
+            </div>
+            <div class="card text-center" style="padding: var(--spacing-4);">
+              <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-error);">3</div>
+              <div class="text-sm text-muted">Failed</div>
+            </div>
+            <div class="card text-center" style="padding: var(--spacing-4);">
+              <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-neutral-500);">0</div>
+              <div class="text-sm text-muted">Pending</div>
+            </div>
+          </div>
+
+          <!-- Failed Items -->
+          <h5 class="mb-3">Failed Launches (Requires Attention)</h5>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Error</th>
+                  <th>Time</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sunset Terrace - Phoenix</td>
+                  <td><span class="text-sm" style="color: var(--color-error);">Missing timezone field</span></td>
+                  <td>10 min ago</td>
+                  <td><button class="btn btn-secondary btn-sm">Fix & Retry</button></td>
+                </tr>
+                <tr>
+                  <td>Mountain View - Denver</td>
+                  <td><span class="text-sm" style="color: var(--color-error);">Invalid address format</span></td>
+                  <td>15 min ago</td>
+                  <td><button class="btn btn-secondary btn-sm">Fix & Retry</button></td>
+                </tr>
+                <tr>
+                  <td>Lakeshore - Chicago</td>
+                  <td><span class="text-sm" style="color: var(--color-error);">API rate limit exceeded</span></td>
+                  <td>20 min ago</td>
+                  <td><button class="btn btn-secondary btn-sm">Retry</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout callout-info mt-6">
+          <div class="callout-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Troubleshooting Example
+          </div>
+          <div class="callout-content">
+            3 of 40 properties show "failed" due to missing timezone/address fields —
+            Launch Status surfaces that so you can correct it fast.
+          </div>
+        </div>
+      </section>
+
+      <!-- Bulk Operations -->
+      <section id="bulk-operations" class="mb-8">
+        <h2 class="mb-4">Bulk Operations</h2>
+        <p class="mb-6">
+          Launch supports bulk operations for efficient portfolio management.
+          Stage, review, and launch multiple accounts simultaneously.
+        </p>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div class="card">
+            <h4 class="card-title">Bulk Launch</h4>
+            <p class="card-description mb-4">
+              Stage 25+ stabilized properties, assign the Blueprint and monthly budget,
+              queue "Stage and Review," then launch all at once.
+            </p>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-sm">Select multiple accounts</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-sm">Batch budget assignment</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-sm">Parallel processing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 class="card-title">Bulk Republish</h4>
+            <p class="card-description mb-4">
+              Push Blueprint changes across all subscribed accounts at once.
+              Perfect for portfolio-wide optimizations.
+            </p>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-sm">One-click republish</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-sm">Respects locked fields</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-sm">Status tracking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-success mt-6">
+          <div class="callout-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Example
+          </div>
+          <div class="callout-content">
+            You republish 80 accounts after updating the stabilized Blueprint;
+            Launch Status shows which ones completed vs failed.
+          </div>
+        </div>
+      </section>
+
+      <!-- Next Steps -->
+      <section class="mt-8 pt-8" style="border-top: 1px solid var(--color-neutral-200);">
+        <h3 class="mb-4">Next Steps</h3>
+        <div class="nav-cards" style="grid-template-columns: repeat(2, 1fr);">
+          <a href="measurement.html" class="nav-card">
+            <div class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <div class="nav-card-title">Measurement</div>
+              <div class="nav-card-desc">Performance metrics and A/B testing</div>
+            </div>
+          </a>
+          <a href="governance.html" class="nav-card">
+            <div class="nav-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <div class="nav-card-title">Governance</div>
+              <div class="nav-card-desc">Manage subscriptions and exceptions</div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
