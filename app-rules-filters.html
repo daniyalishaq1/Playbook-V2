@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rules & Filters - HELIX Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Main Container */
+    .main-container {
+      display: flex;
+      height: calc(100vh - 120px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: white;
+      border-right: 1px solid #dadce0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid #dadce0;
+    }
+
+    .sidebar-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-subtitle {
+      font-size: 13px;
+      color: #5f6368;
+    }
+
+    .sidebar-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .rule-category {
+      margin-bottom: 24px;
+    }
+
+    .category-header {
+      font-size: 12px;
+      font-weight: 500;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .rule-item {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .rule-item:hover {
+      background: #f8f9fa;
+    }
+
+    .rule-item.active {
+      background: #e8f0fe;
+      border-color: #1a73e8;
+    }
+
+    .rule-item-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    .rule-item-desc {
+      font-size: 12px;
+      color: #5f6368;
+    }
+
+    .rule-item-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-active {
+      background: #1e8e3e;
+    }
+
+    .status-inactive {
+      background: #dadce0;
+    }
+
+    .status-text {
+      font-size: 12px;
+      color: #5f6368;
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid #dadce0;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .toolbar-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #dadce0;
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .toggle-slider {
+      background-color: #1a73e8;
+    }
+
+    input:checked + .toggle-slider:before {
+      transform: translateX(24px);
+    }
+
+    .toolbar-right {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Roboto', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #1a73e8;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1765cc;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .btn-outline {
+      background: white;
+      color: #1a73e8;
+      border: 1px solid #dadce0;
+    }
+
+    .btn-outline:hover {
+      background: #f8f9fa;
+      border-color: #1a73e8;
+    }
+
+    .btn-delete {
+      background: #ea4335;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: #d33426;
+    }
+
+    /* Rule Editor */
+    .rule-editor {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .editor-section {
+      background: white;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      background: white;
+      cursor: pointer;
+    }
+
+    .form-help {
+      font-size: 12px;
+      color: #5f6368;
+      margin-top: 4px;
+    }
+
+    /* Condition Builder */
+    .condition-group {
+      background: #f8f9fa;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .condition-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .condition-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .condition-remove {
+      color: #ea4335;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .condition-remove:hover {
+      opacity: 0.8;
+    }
+
+    .condition-row {
+      display: grid;
+      grid-template-columns: 1fr 140px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .operator-badge {
+      background: #e8f0fe;
+      color: #1a73e8;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Action Cards */
+    .action-card {
+      background: #f8f9fa;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .action-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .action-card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .action-type-badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      background: #e8f0fe;
+      color: #1a73e8;
+    }
+
+    .action-card-body {
+      font-size: 13px;
+      color: #5f6368;
+    }
+
+    /* Info Banner */
+    .info-banner {
+      background: #e8f0fe;
+      border: 1px solid #d2e3fc;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .info-banner-icon {
+      width: 20px;
+      height: 20px;
+      fill: #1a73e8;
+      flex-shrink: 0;
+    }
+
+    .info-banner-content {
+      flex: 1;
+    }
+
+    .info-banner-title {
+      font-weight: 500;
+      color: #1a73e8;
+      margin-bottom: 4px;
+    }
+
+    .info-banner-text {
+      font-size: 14px;
+      color: #174ea6;
+    }
+
+    /* Best Practice Card */
+    .best-practice {
+      background: #e6f4ea;
+      border: 1px solid #c6e1c6;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .best-practice-title {
+      font-weight: 500;
+      color: #1e8e3e;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .best-practice-list {
+      font-size: 13px;
+      color: #188038;
+      line-height: 1.8;
+      padding-left: 20px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .empty-state-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      fill: #dadce0;
+    }
+
+    .empty-state-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .empty-state-text {
+      font-size: 14px;
+      color: #5f6368;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <div class="user-avatar">JD</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item">Templates Library</a>
+      <a href="app-stage-review.html" class="nav-item">Stage & Review</a>
+      <a href="app-rules-filters.html" class="nav-item active">Rules & Filters</a>
+      <a href="app-launch-status.html" class="nav-item">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="nav-item">Manage Properties</a>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Rule Library</div>
+        <div class="sidebar-subtitle">8 active rules</div>
+      </div>
+
+      <div class="sidebar-content">
+        <div class="rule-category">
+          <div class="category-header">Budget Rules</div>
+
+          <div class="rule-item active" data-rule="budget-tier">
+            <div class="rule-item-name">Budget by Property Tier</div>
+            <div class="rule-item-desc">Adjust budgets based on property class</div>
+            <div class="rule-item-status">
+              <div class="status-indicator status-active"></div>
+              <div class="status-text">Active</div>
+            </div>
+          </div>
+
+          <div class="rule-item" data-rule="seasonal-budget">
+            <div class="rule-item-name">Seasonal Budget Boost</div>
+            <div class="rule-item-desc">Increase budget during peak season</div>
+            <div class="rule-item-status">
+              <div class="status-indicator status-active"></div>
+              <div class="status-text">Active</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-category">
+          <div class="category-header">Ad Copy Rules</div>
+
+          <div class="rule-item" data-rule="amenity-ads">
+            <div class="rule-item-name">Amenity-Based Headlines</div>
+            <div class="rule-item-desc">Add headlines for premium amenities</div>
+            <div class="rule-item-status">
+              <div class="status-indicator status-active"></div>
+              <div class="status-text">Active</div>
+            </div>
+          </div>
+
+          <div class="rule-item" data-rule="promo-callout">
+            <div class="rule-item-name">Promotional Callouts</div>
+            <div class="rule-item-desc">Add specials to ad extensions</div>
+            <div class="rule-item-status">
+              <div class="status-indicator status-inactive"></div>
+              <div class="status-text">Inactive</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-category">
+          <div class="category-header">Keyword Rules</div>
+
+          <div class="rule-item" data-rule="competitor-exclude">
+            <div class="rule-item-name">Competitor Exclusions</div>
+            <div class="rule-item-desc">Block competitor property names</div>
+            <div class="rule-item-status">
+              <div class="status-indicator status-active"></div>
+              <div class="status-text">Active</div>
+            </div>
+          </div>
+
+          <div class="rule-item" data-rule="radius-keywords">
+            <div class="rule-item-name">Radius Targeting</div>
+            <div class="rule-item-desc">Add nearby city keywords</div>
+            <div class="rule-item-status">
+              <div class="status-indicator status-active"></div>
+              <div class="status-text">Active</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-category">
+          <div class="category-header">Geo Rules</div>
+
+          <div class="rule-item" data-rule="metro-targeting">
+            <div class="rule-item-name">Metro Area Targeting</div>
+            <div class="rule-item-desc">Expand to metro region</div>
+            <div class="rule-item-status">
+              <div class="status-indicator status-active"></div>
+              <div class="status-text">Active</div>
+            </div>
+          </div>
+
+          <div class="rule-item" data-rule="exclude-distant">
+            <div class="rule-item-name">Exclude Distant Zips</div>
+            <div class="rule-item-desc">Remove locations 15+ miles away</div>
+            <div class="rule-item-status">
+              <div class="status-indicator status-active"></div>
+              <div class="status-text">Active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary" id="newRuleBtn" style="width: 100%;">+ Create New Rule</button>
+      </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="toolbar-title">Budget by Property Tier</div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked id="ruleActiveToggle">
+            <span class="toggle-slider"></span>
+          </label>
+          <span style="font-size: 14px; color: #5f6368;">Active</span>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-outline" id="duplicateBtn">Duplicate</button>
+          <button class="btn btn-delete" id="deleteBtn">Delete Rule</button>
+          <button class="btn btn-primary" id="saveBtn">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- Rule Editor -->
+      <div class="rule-editor">
+        <!-- Info Banner -->
+        <div class="info-banner">
+          <svg class="info-banner-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+          </svg>
+          <div class="info-banner-content">
+            <div class="info-banner-title">How Rules Work</div>
+            <div class="info-banner-text">Rules apply conditional logic to customize playbooks based on property data. When conditions match, the specified actions are automatically applied during launch. Rules execute in order from top to bottom.</div>
+          </div>
+        </div>
+
+        <!-- Basic Information -->
+        <div class="editor-section">
+          <div class="section-title">Basic Information</div>
+
+          <div class="form-group">
+            <label class="form-label">Rule Name</label>
+            <input type="text" class="form-input" value="Budget by Property Tier" id="ruleName">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input type="text" class="form-input" value="Automatically adjust daily budgets based on property classification (Standard, Luxury, Student, etc.)" id="ruleDesc">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Apply To</label>
+            <select class="form-select" id="applyTo">
+              <option value="all">All Properties</option>
+              <option value="selected">Selected Properties Only</option>
+              <option value="tag">Properties Matching Tag Values</option>
+            </select>
+            <div class="form-help">Choose which properties this rule applies to</div>
+          </div>
+        </div>
+
+        <!-- Conditions -->
+        <div class="editor-section">
+          <div class="section-title">Conditions</div>
+          <div class="form-help" style="margin-bottom: 16px;">Rule actions will execute when ALL conditions below are met</div>
+
+          <div class="condition-group">
+            <div class="condition-header">
+              <div class="condition-label">Condition 1</div>
+              <div class="condition-remove">Remove</div>
+            </div>
+            <div class="condition-row">
+              <select class="form-select">
+                <option value="property_type">Property Type</option>
+                <option value="city">City</option>
+                <option value="daily_budget">Daily Budget</option>
+                <option value="price_range">Price Range</option>
+                <option value="amenities">Amenities</option>
+              </select>
+              <select class="form-select">
+                <option value="equals">equals</option>
+                <option value="not_equals">not equals</option>
+                <option value="contains">contains</option>
+                <option value="not_contains">does not contain</option>
+                <option value="greater">greater than</option>
+                <option value="less">less than</option>
+              </select>
+              <input type="text" class="form-input" value="Standard" placeholder="Value">
+            </div>
+          </div>
+
+          <div class="condition-group">
+            <div class="condition-header">
+              <div class="condition-label">Condition 2</div>
+              <div class="condition-remove">Remove</div>
+            </div>
+            <div class="condition-row">
+              <select class="form-select">
+                <option value="daily_budget">Daily Budget</option>
+                <option value="property_type">Property Type</option>
+                <option value="city">City</option>
+                <option value="price_range">Price Range</option>
+              </select>
+              <select class="form-select">
+                <option value="greater">greater than</option>
+                <option value="equals">equals</option>
+                <option value="less">less than</option>
+              </select>
+              <input type="text" class="form-input" value="100" placeholder="Value">
+            </div>
+          </div>
+
+          <button class="btn btn-outline" id="addConditionBtn">+ Add Condition</button>
+        </div>
+
+        <!-- Actions -->
+        <div class="editor-section">
+          <div class="section-title">Actions</div>
+          <div class="form-help" style="margin-bottom: 16px;">When conditions are met, perform these actions</div>
+
+          <div class="action-card">
+            <div class="action-card-header">
+              <div class="action-card-title">Modify Daily Budget</div>
+              <div class="action-type-badge">BUDGET</div>
+            </div>
+            <div class="action-card-body">
+              <div class="form-group" style="margin-bottom: 12px;">
+                <label class="form-label">Operation</label>
+                <select class="form-select">
+                  <option value="set">Set to fixed amount</option>
+                  <option value="increase">Increase by percentage</option>
+                  <option value="decrease">Decrease by percentage</option>
+                  <option value="multiply">Multiply by factor</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Value</label>
+                <input type="text" class="form-input" value="150" placeholder="Enter amount">
+              </div>
+            </div>
+          </div>
+
+          <div class="action-card">
+            <div class="action-card-header">
+              <div class="action-card-title">Add Callout Extension</div>
+              <div class="action-type-badge">AD COPY</div>
+            </div>
+            <div class="action-card-body">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Callout Text</label>
+                <input type="text" class="form-input" value="Standard Luxury Finishes" placeholder="Enter callout">
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-outline" id="addActionBtn">+ Add Action</button>
+
+          <!-- Best Practice -->
+          <div class="best-practice">
+            <div class="best-practice-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e8e3e">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+              </svg>
+              Best Practices
+            </div>
+            <ul class="best-practice-list">
+              <li>Keep conditions simple and specific to avoid unintended matches</li>
+              <li>Test rules on a small property set before applying to all properties</li>
+              <li>Order rules from most specific to most general</li>
+              <li>Document complex rules with clear descriptions</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Execution Settings -->
+        <div class="editor-section">
+          <div class="section-title">Execution Settings</div>
+
+          <div class="form-group">
+            <label class="form-label">Execution Priority</label>
+            <select class="form-select">
+              <option value="1">1 - Highest (runs first)</option>
+              <option value="5" selected>5 - Normal</option>
+              <option value="10">10 - Lowest (runs last)</option>
+            </select>
+            <div class="form-help">Rules with higher priority execute first. Use this to control the order of rule execution.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">On Conflict</label>
+            <select class="form-select">
+              <option value="override">Override previous rule actions</option>
+              <option value="skip" selected>Skip this rule if conflict detected</option>
+              <option value="merge">Merge with previous actions</option>
+            </select>
+            <div class="form-help">How to handle conflicts when multiple rules modify the same field</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Validation</label>
+            <select class="form-select">
+              <option value="strict" selected>Strict - Fail if any error occurs</option>
+              <option value="warn">Warning - Log errors but continue</option>
+              <option value="skip">Skip - Ignore errors silently</option>
+            </select>
+            <div class="form-help">Validation level for rule execution</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Rule selection
+    document.querySelectorAll('.rule-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.rule-item').forEach(r => r.classList.remove('active'));
+        this.classList.add('active');
+
+        const ruleName = this.querySelector('.rule-item-name').textContent;
+        document.querySelector('.toolbar-title').textContent = ruleName;
+      });
+    });
+
+    // Toggle active state
+    document.getElementById('ruleActiveToggle').addEventListener('change', function() {
+      const statusText = this.closest('.toolbar-left').querySelector('span');
+      statusText.textContent = this.checked ? 'Active' : 'Inactive';
+      statusText.style.color = this.checked ? '#1e8e3e' : '#5f6368';
+    });
+
+    // Add condition
+    document.getElementById('addConditionBtn').addEventListener('click', function() {
+      const conditionCount = document.querySelectorAll('.condition-group').length + 1;
+      const conditionsSection = this.previousElementSibling;
+
+      const newCondition = document.createElement('div');
+      newCondition.className = 'condition-group';
+      newCondition.innerHTML = `
+        <div class="condition-header">
+          <div class="condition-label">Condition ${conditionCount}</div>
+          <div class="condition-remove">Remove</div>
+        </div>
+        <div class="condition-row">
+          <select class="form-select">
+            <option value="property_type">Property Type</option>
+            <option value="city">City</option>
+            <option value="daily_budget">Daily Budget</option>
+            <option value="price_range">Price Range</option>
+          </select>
+          <select class="form-select">
+            <option value="equals">equals</option>
+            <option value="not_equals">not equals</option>
+            <option value="contains">contains</option>
+          </select>
+          <input type="text" class="form-input" placeholder="Value">
+        </div>
+      `;
+
+      this.parentNode.insertBefore(newCondition, this);
+
+      // Add remove listener
+      newCondition.querySelector('.condition-remove').addEventListener('click', function() {
+        newCondition.remove();
+      });
+    });
+
+    // Remove condition
+    document.querySelectorAll('.condition-remove').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (confirm('Remove this condition?')) {
+          this.closest('.condition-group').remove();
+        }
+      });
+    });
+
+    // Add action
+    document.getElementById('addActionBtn').addEventListener('click', function() {
+      const newAction = document.createElement('div');
+      newAction.className = 'action-card';
+      newAction.innerHTML = `
+        <div class="action-card-header">
+          <div class="action-card-title">New Action</div>
+          <div class="action-type-badge">CUSTOM</div>
+        </div>
+        <div class="action-card-body">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label">Action Type</label>
+            <select class="form-select">
+              <option value="budget">Modify Budget</option>
+              <option value="keywords">Add Keywords</option>
+              <option value="ads">Modify Ad Copy</option>
+              <option value="extensions">Add Extensions</option>
+              <option value="targeting">Adjust Targeting</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label">Configuration</label>
+            <input type="text" class="form-input" placeholder="Enter configuration">
+          </div>
+        </div>
+      `;
+
+      this.parentNode.insertBefore(newAction, this);
+    });
+
+    // New rule button
+    document.getElementById('newRuleBtn').addEventListener('click', function() {
+      document.querySelector('.toolbar-title').textContent = 'New Rule';
+      document.getElementById('ruleName').value = '';
+      document.getElementById('ruleDesc').value = '';
+
+      // Clear conditions
+      const conditions = document.querySelectorAll('.condition-group');
+      conditions.forEach((c, i) => {
+        if (i > 0) c.remove();
+      });
+    });
+
+    // Duplicate rule
+    document.getElementById('duplicateBtn').addEventListener('click', function() {
+      alert('Rule duplicated successfully');
+    });
+
+    // Delete rule
+    document.getElementById('deleteBtn').addEventListener('click', function() {
+      if (confirm('Are you sure you want to delete this rule? This action cannot be undone.')) {
+        alert('Rule deleted');
+      }
+    });
+
+    // Save changes
+    document.getElementById('saveBtn').addEventListener('click', function() {
+      const ruleName = document.getElementById('ruleName').value;
+      if (ruleName) {
+        alert('Rule "' + ruleName + '" saved successfully');
+      } else {
+        alert('Please enter a rule name');
+      }
+    });
+  </script>
+</body>
+</html>

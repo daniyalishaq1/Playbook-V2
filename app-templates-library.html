@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Templates Library - HELIX Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Roboto', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .header-btn-primary {
+      background: #1a73e8;
+      color: white;
+    }
+
+    .header-btn-primary:hover {
+      background: #1765cc;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .header-btn-secondary {
+      background: #34a853;
+      color: white;
+    }
+
+    .header-btn-secondary:hover {
+      background: #2d8e47;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      color: white;
+      padding: 48px 24px;
+    }
+
+    .hero-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 8px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-value {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 36px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: #5f6368;
+      margin-top: 4px;
+    }
+
+    .subsection-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 16px;
+      margin-top: 32px;
+    }
+
+    /* Template Grid */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .template-item {
+      background: white;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .template-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-color: #1a73e8;
+    }
+
+    .template-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .template-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%);
+      color: #1a73e8;
+    }
+
+    .template-item-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    .template-item-type {
+      font-size: 11px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .template-item-desc {
+      font-size: 13px;
+      color: #5f6368;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .template-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .template-tag {
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 500;
+      background: #f1f3f4;
+      color: #5f6368;
+    }
+
+    /* Create Custom Template Card */
+    .template-item-create {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8eaed 100%);
+      border: 2px dashed #dadce0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      min-height: 180px;
+    }
+
+    .template-item-create:hover {
+      border-color: #1a73e8;
+      background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%);
+    }
+
+    .create-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .create-text {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #1a73e8;
+    }
+
+    /* Icon Colors */
+    .icon-blue { background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%); color: #1a73e8; }
+    .icon-green { background: linear-gradient(135deg, #e6f4ea 0%, #ceead6 100%); color: #1e8e3e; }
+    .icon-orange { background: linear-gradient(135deg, #fef7e0 0%, #feefc3 100%); color: #ea8600; }
+    .icon-purple { background: linear-gradient(135deg, #f3e8fd 0%, #e9d5ff 100%); color: #9334e6; }
+    .icon-red { background: linear-gradient(135deg, #fce8e6 0%, #fad2cf 100%); color: #c5221f; }
+    .icon-teal { background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); color: #00897b; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .template-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <div class="user-avatar">JD</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item active">Templates Library</a>
+      <a href="app-stage-review.html" class="nav-item">Stage & Review</a>
+      <a href="app-rules-filters.html" class="nav-item">Rules & Filters</a>
+      <a href="app-launch-status.html" class="nav-item">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="nav-item">Manage Properties</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-title">Templates Library</div>
+      <div class="hero-subtitle">Browse our comprehensive library of campaign, ad group, ad copy, keywords, and extensions templates. Build your campaigns faster with pre-configured templates.</div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-value">50+</div>
+          <div class="stat-label">Campaign Templates</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">30+</div>
+          <div class="stat-label">Ad Copy Templates</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">40+</div>
+          <div class="stat-label">Keyword Templates</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">25+</div>
+          <div class="stat-label">Extension Templates</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Campaign Templates Section -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Campaign Templates</div>
+          <div class="section-subtitle">Complete campaign structures ready to deploy</div>
+        </div>
+      </div>
+
+      <div class="subsection-title">Search Brand Campaigns</div>
+      <div class="template-grid">
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-blue">🎯</div>
+            <div>
+              <div class="template-item-title">Brand Protection - Standard</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Standard brand protection campaign with exact and phrase match brand keywords. Target IS 90%.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Brand</span>
+            <span class="template-tag">2 Ad Groups</span>
+            <span class="template-tag">Target IS</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-affordable'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-teal">🏘️</div>
+            <div>
+              <div class="template-item-title">Brand Protection - Affordable</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Brand protection for affordable housing properties with income-based messaging.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">LIHTC</span>
+            <span class="template-tag">Income-Based</span>
+            <span class="template-tag">Brand</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-lease-up'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-red">🚀</div>
+            <div>
+              <div class="template-item-title">Brand Protection - Lease-Up</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Aggressive brand campaign for lease-up with grand opening and urgency messaging.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Now Leasing</span>
+            <span class="template-tag">Grand Opening</span>
+            <span class="template-tag">Urgent</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-luxury'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-purple">👑</div>
+            <div>
+              <div class="template-item-title">Brand Protection - Luxury</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Premium brand protection with luxury positioning and high-end messaging.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Luxury</span>
+            <span class="template-tag">Premium</span>
+            <span class="template-tag">High-End</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-senior'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-teal">👴</div>
+            <div>
+              <div class="template-item-title">Brand Protection - Senior 55+</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Brand campaign for active adult communities with age-appropriate messaging.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">55+</span>
+            <span class="template-tag">Active Adult</span>
+            <span class="template-tag">Independent</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-student'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-green">🎓</div>
+            <div>
+              <div class="template-item-title">Brand Protection - Student</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Student housing brand protection with university-specific keywords and by-the-bed messaging.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Student</span>
+            <span class="template-tag">By-the-Bed</span>
+            <span class="template-tag">University</span>
+          </div>
+        </div>
+
+        <div class="template-item template-item-create" onclick="window.location.href='app-template-editor.html?type=custom-brand-campaign'">
+          <div class="create-icon">+</div>
+          <div class="create-text">Create Custom Template</div>
+        </div>
+      </div>
+
+      <div class="subsection-title">Search Non-Brand Campaigns</div>
+      <div class="template-grid">
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=nonbrand-core-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-blue">🔍</div>
+            <div>
+              <div class="template-item-title">Non-Brand Core - Standard</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Complete non-brand campaign with 10 ad groups covering generic, bedroom-specific, pet-friendly, and more.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">10 Ad Groups</span>
+            <span class="template-tag">High Volume</span>
+            <span class="template-tag">Max Conv</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=nonbrand-core-affordable'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-teal">🏘️</div>
+            <div>
+              <div class="template-item-title">Non-Brand Core - Affordable</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Income-based non-brand campaign with qualification messaging and affordable positioning.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Income-Based</span>
+            <span class="template-tag">Section 8</span>
+            <span class="template-tag">LIHTC</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=nonbrand-core-leaseup'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-red">🚀</div>
+            <div>
+              <div class="template-item-title">Non-Brand Core - Lease-Up</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Aggressive non-brand campaign for new properties with "now leasing" and grand opening focus.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">New Construction</span>
+            <span class="template-tag">Grand Opening</span>
+            <span class="template-tag">High Budget</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=nonbrand-core-luxury'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-purple">👑</div>
+            <div>
+              <div class="template-item-title">Non-Brand Core - Luxury</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Premium non-brand campaign targeting affluent demographics with luxury keywords and positioning.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Luxury</span>
+            <span class="template-tag">Penthouse</span>
+            <span class="template-tag">High-Rise</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=nonbrand-core-senior'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-teal">👴</div>
+            <div>
+              <div class="template-item-title">Non-Brand Core - Senior 55+</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Senior housing non-brand campaign with active adult, maintenance-free, and downsizing keywords.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">55+</span>
+            <span class="template-tag">Independent</span>
+            <span class="template-tag">Maintenance-Free</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=nonbrand-core-student'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-green">🎓</div>
+            <div>
+              <div class="template-item-title">Non-Brand Core - Student</div>
+              <div class="template-item-type">Search Campaign</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Student housing non-brand with university-specific, furnished, and roommate matching keywords.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">University</span>
+            <span class="template-tag">By-the-Bed</span>
+            <span class="template-tag">All-Inclusive</span>
+          </div>
+        </div>
+
+        <div class="template-item template-item-create" onclick="window.location.href='app-template-editor.html?type=custom-nonbrand-campaign'">
+          <div class="create-icon">+</div>
+          <div class="create-text">Create Custom Template</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Group Templates Section -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Ad Group Templates</div>
+          <div class="section-subtitle">Pre-configured ad groups with keywords and ad copy</div>
+        </div>
+      </div>
+
+      <div class="template-grid">
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=adgroup-brand-exact'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-blue">🎯</div>
+            <div>
+              <div class="template-item-title">Brand - Exact Match</div>
+              <div class="template-item-type">Ad Group Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Exact match brand keywords with direct response ad copy and full extensions.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Exact Match</span>
+            <span class="template-tag">2-3 RSAs</span>
+            <span class="template-tag">Full Extensions</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=adgroup-generic-intent'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-green">🔍</div>
+            <div>
+              <div class="template-item-title">Generic Intent - High Volume</div>
+              <div class="template-item-type">Ad Group Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">High-volume generic keywords like "apartments in [city]" with broad appeal ad copy.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Phrase Match</span>
+            <span class="template-tag">30% Budget</span>
+            <span class="template-tag">3-4 RSAs</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=adgroup-1bedroom'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-orange">🏠</div>
+            <div>
+              <div class="template-item-title">1 Bedroom - Standard</div>
+              <div class="template-item-type">Ad Group Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Complete 1BR ad group with bedroom-specific keywords, ad copy, and extensions.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">1BR Keywords</span>
+            <span class="template-tag">20% Budget</span>
+            <span class="template-tag">3 RSAs</span>
+          </div>
+        </div>
+
+        <div class="template-item template-item-create" onclick="window.location.href='app-template-editor.html?type=custom-adgroup'">
+          <div class="create-icon">+</div>
+          <div class="create-text">Create Custom Template</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Copy Templates Section -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Ad Copy Templates</div>
+          <div class="section-subtitle">RSA headlines and descriptions for different scenarios</div>
+        </div>
+      </div>
+
+      <div class="subsection-title">Brand Ad Copy</div>
+      <div class="template-grid">
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-blue">✍️</div>
+            <div>
+              <div class="template-item-title">Brand Ad Copy - Standard</div>
+              <div class="template-item-type">RSA Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">15 headlines + 4 descriptions for standard brand campaigns with property name emphasis.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">15 Headlines</span>
+            <span class="template-tag">4 Descriptions</span>
+            <span class="template-tag">Brand</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-affordable'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-teal">✍️</div>
+            <div>
+              <div class="template-item-title">Brand Ad Copy - Affordable</div>
+              <div class="template-item-type">RSA Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Income-based brand ad copy with qualification and application assistance messaging.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Income-Based</span>
+            <span class="template-tag">Qualification</span>
+            <span class="template-tag">LIHTC</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-lease-up'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-red">✍️</div>
+            <div>
+              <div class="template-item-title">Brand Ad Copy - Lease-Up</div>
+              <div class="template-item-type">RSA Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Urgent brand ad copy with "Now Leasing" and grand opening specials emphasis.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Urgency</span>
+            <span class="template-tag">Grand Opening</span>
+            <span class="template-tag">Specials</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-luxury'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-purple">✍️</div>
+            <div>
+              <div class="template-item-title">Brand Ad Copy - Luxury</div>
+              <div class="template-item-type">RSA Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Premium brand ad copy with elevated language and luxury positioning.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Premium</span>
+            <span class="template-tag">Elevated</span>
+            <span class="template-tag">Sophisticated</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-senior'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-teal">✍️</div>
+            <div>
+              <div class="template-item-title">Brand Ad Copy - Senior 55+</div>
+              <div class="template-item-type">RSA Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Active adult brand ad copy with maintenance-free and social community messaging.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">55+</span>
+            <span class="template-tag">Active Adult</span>
+            <span class="template-tag">Carefree</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=brand-protection-student'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-green">✍️</div>
+            <div>
+              <div class="template-item-title">Brand Ad Copy - Student</div>
+              <div class="template-item-type">RSA Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Student housing brand ad copy with by-the-bed, furnished, and all-inclusive messaging.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Student</span>
+            <span class="template-tag">By-the-Bed</span>
+            <span class="template-tag">Furnished</span>
+          </div>
+        </div>
+
+        <div class="template-item template-item-create" onclick="window.location.href='app-template-editor.html?type=custom-brand-adcopy'">
+          <div class="create-icon">+</div>
+          <div class="create-text">Create Custom Template</div>
+        </div>
+      </div>
+
+      <div class="subsection-title">Non-Brand Ad Copy</div>
+      <div class="template-grid">
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=nonbrand-core-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-blue">✍️</div>
+            <div>
+              <div class="template-item-title">Non-Brand Generic - Standard</div>
+              <div class="template-item-type">RSA Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Generic non-brand ad copy with value, amenity, and location focus variations.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Generic</span>
+            <span class="template-tag">High Volume</span>
+            <span class="template-tag">4 RSAs</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=nonbrand-core-luxury'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-purple">✍️</div>
+            <div>
+              <div class="template-item-title">Non-Brand Generic - Luxury</div>
+              <div class="template-item-type">RSA Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Premium non-brand ad copy with luxury keywords and high-end positioning.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Luxury</span>
+            <span class="template-tag">Premium</span>
+            <span class="template-tag">Upscale</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=adgroup-1bedroom'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-orange">✍️</div>
+            <div>
+              <div class="template-item-title">1 Bedroom Ad Copy - Standard</div>
+              <div class="template-item-type">RSA Template</div>
+            </div>
+          </div>
+          <div class="template-item-desc">1BR-specific headlines and descriptions with size and pricing emphasis.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">1BR</span>
+            <span class="template-tag">Singles/Couples</span>
+            <span class="template-tag">15 Headlines</span>
+          </div>
+        </div>
+
+        <div class="template-item template-item-create" onclick="window.location.href='app-template-editor.html?type=custom-nonbrand-adcopy'">
+          <div class="create-icon">+</div>
+          <div class="create-text">Create Custom Template</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keywords Templates Section -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Keywords Templates</div>
+          <div class="section-subtitle">Pre-built keyword lists for different targeting strategies</div>
+        </div>
+      </div>
+
+      <div class="template-grid">
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=keywords-1bedroom-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-orange">🔑</div>
+            <div>
+              <div class="template-item-title">1 Bedroom Keywords - Standard</div>
+              <div class="template-item-type">Keyword List</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Comprehensive 1BR keyword list with core, location, availability, and amenity variations.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Phrase Match</span>
+            <span class="template-tag">50+ Keywords</span>
+            <span class="template-tag">1BR</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=keywords-2bedroom-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-orange">🔑</div>
+            <div>
+              <div class="template-item-title">2 Bedroom Keywords - Standard</div>
+              <div class="template-item-type">Keyword List</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Complete 2BR keyword list with family-oriented and roommate-focused variations.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Phrase Match</span>
+            <span class="template-tag">60+ Keywords</span>
+            <span class="template-tag">2BR</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=keywords-3bedroom-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-orange">🔑</div>
+            <div>
+              <div class="template-item-title">3 Bedroom Keywords - Standard</div>
+              <div class="template-item-type">Keyword List</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Family-focused 3BR keyword list with large apartment and space-related terms.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Phrase Match</span>
+            <span class="template-tag">40+ Keywords</span>
+            <span class="template-tag">3BR</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=keywords-studio-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-orange">🔑</div>
+            <div>
+              <div class="template-item-title">Studio Keywords - Standard</div>
+              <div class="template-item-type">Keyword List</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Studio and efficiency keywords with critical negatives to exclude art/music studios.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Phrase Match</span>
+            <span class="template-tag">30+ Keywords</span>
+            <span class="template-tag">Critical Negatives</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=keywords-generic-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-blue">🔑</div>
+            <div>
+              <div class="template-item-title">Generic Intent - Standard</div>
+              <div class="template-item-type">Keyword List</div>
+            </div>
+          </div>
+          <div class="template-item-desc">High-volume generic keywords covering neighborhoods, landmarks, and zip codes.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">High Volume</span>
+            <span class="template-tag">80+ Keywords</span>
+            <span class="template-tag">Broad Appeal</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=keywords-generic-luxury'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-purple">🔑</div>
+            <div>
+              <div class="template-item-title">Generic Intent - Luxury</div>
+              <div class="template-item-type">Keyword List</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Premium keyword list with luxury, upscale, high-end, and penthouse terms.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Luxury</span>
+            <span class="template-tag">50+ Keywords</span>
+            <span class="template-tag">High-End</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=keywords-pet-friendly'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-green">🔑</div>
+            <div>
+              <div class="template-item-title">Pet-Friendly Keywords - Standard</div>
+              <div class="template-item-type">Keyword List</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Pet-friendly keywords with breed restrictions, multiple pets, and amenity variations.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Pet-Friendly</span>
+            <span class="template-tag">Dog/Cat</span>
+            <span class="template-tag">High Intent</span>
+          </div>
+        </div>
+
+        <div class="template-item template-item-create" onclick="window.location.href='app-template-editor.html?type=custom-keywords'">
+          <div class="create-icon">+</div>
+          <div class="create-text">Create Custom Template</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Negative Keywords Templates Section -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Negative Keywords Templates</div>
+          <div class="section-subtitle">Pre-built negative keyword lists to reduce wasted spend</div>
+        </div>
+      </div>
+
+      <div class="template-grid">
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=negatives-campaign-level'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-red">🚫</div>
+            <div>
+              <div class="template-item-title">Campaign-Level Negatives</div>
+              <div class="template-item-type">Negative List</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Universal negative keywords for all campaigns: for sale, jobs, hotels, roommate, etc.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">100+ Negatives</span>
+            <span class="template-tag">Universal</span>
+            <span class="template-tag">Essential</span>
+          </div>
+        </div>
+
+        <div class="template-item template-item-create" onclick="window.location.href='app-template-editor.html?type=custom-negatives'">
+          <div class="create-icon">+</div>
+          <div class="create-text">Create Custom Template</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extensions Templates Section -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Extensions Templates</div>
+          <div class="section-subtitle">Pre-configured ad extensions for enhanced visibility</div>
+        </div>
+      </div>
+
+      <div class="subsection-title">Brand Extensions</div>
+      <div class="template-grid">
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=extensions-brand-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-blue">🔗</div>
+            <div>
+              <div class="template-item-title">Brand Extensions - Standard</div>
+              <div class="template-item-type">Extensions Set</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Complete extension set: 6 sitelinks, 10 callouts, structured snippets, call, location, price.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Full Set</span>
+            <span class="template-tag">6 Sitelinks</span>
+            <span class="template-tag">10 Callouts</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=extensions-brand-luxury'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-purple">🔗</div>
+            <div>
+              <div class="template-item-title">Brand Extensions - Luxury</div>
+              <div class="template-item-type">Extensions Set</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Premium extensions: Private tour, penthouse collection, concierge, amenity gallery, etc.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Premium</span>
+            <span class="template-tag">Luxury</span>
+            <span class="template-tag">Exclusive</span>
+          </div>
+        </div>
+
+        <div class="template-item template-item-create" onclick="window.location.href='app-template-editor.html?type=custom-brand-extensions'">
+          <div class="create-icon">+</div>
+          <div class="create-text">Create Custom Template</div>
+        </div>
+      </div>
+
+      <div class="subsection-title">Non-Brand Extensions</div>
+      <div class="template-grid">
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=extensions-nonbrand-standard'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-blue">🔗</div>
+            <div>
+              <div class="template-item-title">Non-Brand Extensions - Standard</div>
+              <div class="template-item-type">Extensions Set</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Generic extensions: Floor plans, virtual tour, availability, schedule tour, amenities, specials.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Generic</span>
+            <span class="template-tag">6 Sitelinks</span>
+            <span class="template-tag">10 Callouts</span>
+          </div>
+        </div>
+
+        <div class="template-item" onclick="window.location.href='app-template-editor.html?type=extensions-nonbrand-luxury'">
+          <div class="template-item-header">
+            <div class="template-item-icon icon-purple">🔗</div>
+            <div>
+              <div class="template-item-title">Non-Brand Extensions - Luxury</div>
+              <div class="template-item-type">Extensions Set</div>
+            </div>
+          </div>
+          <div class="template-item-desc">Premium non-brand extensions with luxury positioning and high-end callouts.</div>
+          <div class="template-item-tags">
+            <span class="template-tag">Luxury</span>
+            <span class="template-tag">Premium</span>
+            <span class="template-tag">Upscale</span>
+          </div>
+        </div>
+
+        <div class="template-item template-item-create" onclick="window.location.href='app-template-editor.html?type=custom-nonbrand-extensions'">
+          <div class="create-icon">+</div>
+          <div class="create-text">Create Custom Template</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Template item hover effects
+    document.querySelectorAll('.template-item').forEach(item => {
+      item.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-3px)';
+      });
+      item.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template Editor - HELIX Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Roboto', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .header-btn-primary {
+      background: #1a73e8;
+      color: white;
+    }
+
+    .header-btn-primary:hover {
+      background: #1765cc;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .header-btn-secondary {
+      background: white;
+      color: #1a73e8;
+      border: 1px solid #dadce0;
+    }
+
+    .header-btn-secondary:hover {
+      background: #f8f9fa;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .template-header {
+      background: white;
+      border: 1px solid #dadce0;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .template-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .template-type {
+      font-size: 14px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .template-description {
+      font-size: 16px;
+      color: #5f6368;
+      line-height: 1.6;
+    }
+
+    /* Section Styles */
+    .section {
+      background: white;
+      border: 1px solid #dadce0;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e8eaed;
+    }
+
+    .subsection-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: #202124;
+      margin: 24px 0 16px 0;
+    }
+
+    .field-group {
+      margin-bottom: 24px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .field-sublabel {
+      font-size: 12px;
+      color: #5f6368;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+    }
+
+    .field-textarea {
+      min-height: 120px;
+      font-family: 'Roboto Mono', monospace;
+      resize: vertical;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .keyword-list {
+      background: #f8f9fa;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .keyword-item {
+      padding: 8px 12px;
+      background: white;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .headline-item, .description-item {
+      padding: 12px;
+      background: #f8f9fa;
+      border-left: 3px solid #1a73e8;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .description-item {
+      border-left-color: #34a853;
+      line-height: 1.6;
+    }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      background: #e8f0fe;
+      color: #1a73e8;
+      display: inline-block;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-green { background: #e6f4ea; color: #1e8e3e; }
+    .badge-orange { background: #fef7e0; color: #ea8600; }
+    .badge-red { background: #fce8e6; color: #c5221f; }
+
+    .extension-group {
+      margin-bottom: 20px;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .extension-title {
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .extension-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #e8eaed;
+    }
+
+    .extension-item:last-child {
+      border-bottom: none;
+    }
+
+    .code-block {
+      background: #f8f9fa;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .info-box {
+      background: #e8f0fe;
+      border-left: 4px solid #1a73e8;
+      padding: 16px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .info-box-title {
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #1a73e8;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #1a73e8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <a href="#" class="header-btn header-btn-secondary" onclick="saveTemplate(event)">
+          <span>💾 Save Template</span>
+        </a>
+        <a href="#" class="header-btn header-btn-primary" onclick="applyTemplate(event)">
+          <span>✓ Apply to Campaign</span>
+        </a>
+        <div class="user-avatar">JD</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item active">Templates Library</a>
+      <a href="app-knowledge-graph.html" class="nav-item">Manage Properties</a>
+      <a href="app-stage-review.html" class="nav-item">Stage & Review</a>
+      <a href="app-launch-status.html" class="nav-item">Launch Status</a>
+      <a href="app-rules-filters.html" class="nav-item">Rules & Filters</a>
+      <a href="app-playbook-editor.html" class="nav-item">Playbook Editor</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <a href="app-templates-library.html" class="back-link">
+      ← Back to Templates Library
+    </a>
+
+    <div id="templateContent">
+      <!-- Content will be loaded dynamically by JavaScript -->
+    </div>
+  </div>
+
+  <script>
+    // Template Data Store
+    const TEMPLATES = {
+      // CAMPAIGN TEMPLATES - BRAND
+      'brand-protection-standard': {
+        title: 'Brand Protection Campaign - Standard',
+        type: 'Search Campaign Template',
+        description: 'Standard brand protection campaign with exact and phrase match brand keywords.',
+        campaignName: 'Search | Brand Protection - [Property Name]',
+        campaignSettings: {
+          type: 'Search',
+          networks: 'Search only (exclude Partners)',
+          budget: '$15-40/day',
+          bidding: 'Target Impression Share 90%',
+          location: 'Absolute top of results',
+          geo: '15-25 mile radius'
+        },
+        adGroups: [
+          {
+            name: 'Brand Exact',
+            keywords: [
+              '[property name]',
+              '[property name] apartments',
+              '[property name] [city]',
+              '[property name] leasing',
+              '[property name] reviews',
+              '[property name] phone number',
+              '[property name] floor plans',
+              '[property name] contact',
+              '[property name] availability',
+              '[property name] address'
+            ],
+            matchType: 'Exact Match',
+            adCopy: {
+              headlines: [
+                '[Property Name] Apartments',
+                '[Property Name] | Official Site',
+                'Welcome to [Property Name]',
+                'Tour [Property Name] Today',
+                'Apply Online in Minutes',
+                'Schedule Your Personal Tour',
+                'Call Now to Reserve Your Home',
+                'Move In Ready - Tour Today',
+                'See Why Residents Love Us',
+                'Visit Us Today - Call Now',
+                '[Amenity] + [Amenity] + More',
+                'Pet-Friendly [Property Name]',
+                '[Neighborhood] Living at Its Best',
+                'Your New Home Awaits',
+                '[City] Living at [Property Name]'
+              ],
+              descriptions: [
+                'Welcome to [Property Name], [City]\'s premier apartment community. Schedule your personal tour today and discover [amenity], [amenity], and more. Call or apply online now!',
+                'Experience resort-style living with [amenity], [amenity], and [amenity]. [X] floor plans available. Pet-friendly. Schedule your tour today!',
+                'Perfectly located in [neighborhood] near [landmark]. Minutes from [employer/university]. Enjoy [lifestyle benefit] and [lifestyle benefit]. Tour today!',
+                'Special offers available for a limited time! Move-in ready apartments, flexible lease terms, and unbeatable amenities. Call now to learn more!'
+              ]
+            }
+          },
+          {
+            name: 'Brand Phrase',
+            keywords: [
+              '"property name apartments"',
+              '"property name leasing office"',
+              '"apartments at property name"',
+              '"property name [city]"'
+            ],
+            matchType: 'Phrase Match',
+            note: 'Same ad copy and extensions as Brand Exact'
+          }
+        ],
+        extensions: {
+          sitelinks: [
+            { text: 'Floor Plans', url: '/floor-plans' },
+            { text: 'Virtual Tour', url: '/virtual-tour' },
+            { text: 'Apply Online', url: '/apply' },
+            { text: 'Contact Us', url: '/contact' },
+            { text: 'Schedule Tour', url: '/schedule-tour' },
+            { text: 'Special Offers', url: '/specials' }
+          ],
+          callouts: [
+            '24-Hour Maintenance',
+            'Pet-Friendly Community',
+            'Resort-Style Pool',
+            '24-Hour Fitness Center',
+            'Online Rent Payments',
+            'In-Unit Washer/Dryer',
+            'Covered Parking Available',
+            'Package Receiving',
+            'Playground & Dog Park',
+            'Professional On-Site Management'
+          ],
+          structuredSnippets: [
+            { header: 'Amenities', values: ['Pool', 'Fitness Center', 'Dog Park', 'Clubhouse', 'Business Center'] },
+            { header: 'Floor Plans', values: ['Studio', '1 Bedroom', '2 Bedroom', '3 Bedroom'] },
+            { header: 'Features', values: ['Hardwood Floors', 'Granite Counters', 'Stainless Appliances'] }
+          ],
+          call: {
+            phone: '[Leasing Office Number]',
+            hours: 'Mon-Fri 9am-6pm, Sat 10am-5pm, Sun 12pm-5pm'
+          },
+          location: '[Property Address]'
+        },
+        negativeKeywords: [
+          '-for sale',
+          '-jobs',
+          '-careers',
+          '-foreclosure',
+          '-auction'
+        ]
+      },
+
+      'brand-protection-affordable': {
+        title: 'Brand Protection Campaign - Affordable Housing',
+        type: 'Search Campaign Template',
+        description: 'Brand protection for affordable housing properties with income-based messaging.',
+        campaignName: 'Search | Brand Protection - [Property Name]',
+        campaignSettings: {
+          type: 'Search',
+          networks: 'Search only',
+          budget: '$10-30/day',
+          bidding: 'Target Impression Share 90%',
+          location: 'Absolute top of results',
+          geo: '15-25 mile radius'
+        },
+        adGroups: [
+          {
+            name: 'Brand Exact',
+            keywords: [
+              '[property name]',
+              '[property name] apartments',
+              '[property name] affordable housing',
+              '[property name] [city]',
+              '[property name] income based',
+              '[property name] application',
+              '[property name] qualify',
+              '[property name] income limits',
+              '[property name] contact',
+              '[property name] phone number'
+            ],
+            matchType: 'Exact Match'
+          },
+          {
+            name: 'Brand Phrase',
+            keywords: [
+              '"property name affordable housing"',
+              '"property name income based"',
+              '"property name qualification"',
+              '"affordable apartments property name"'
+            ],
+            matchType: 'Phrase Match'
+          }
+        ],
+        extensions: {
+          sitelinks: [
+            { text: 'Check Qualification', url: '/qualify' },
+            { text: 'Apply Online', url: '/apply' },
+            { text: 'Income Limits', url: '/income-limits' },
+            { text: 'Floor Plans', url: '/floor-plans' },
+            { text: 'Contact', url: '/contact' },
+            { text: 'FAQ', url: '/faq' }
+          ],
+          callouts: [
+            'Income-Based Rent',
+            'Quality Housing',
+            'Application Assistance',
+            'Pet-Friendly',
+            'On-Site Management',
+            'Playground'
+          ]
+        },
+        negativeKeywords: [
+          '-for sale',
+          '-jobs',
+          '-luxury',
+          '-upscale'
+        ]
+      },
+
+      'brand-protection-lease-up': {
+        title: 'Brand Protection Campaign - Lease-Up',
+        type: 'Search Campaign Template',
+        description: 'Aggressive brand campaign for lease-up with grand opening and urgency messaging.',
+        campaignName: 'Search | Brand Protection - [Property Name]',
+        campaignSettings: {
+          type: 'Search',
+          networks: 'Search only',
+          budget: '$25-60/day',
+          bidding: 'Target Impression Share 95%',
+          location: 'Absolute top of results',
+          geo: '15-30 mile radius'
+        },
+        adGroups: [
+          {
+            name: 'Brand Exact',
+            keywords: [
+              '[property name]',
+              '[property name] apartments',
+              '[property name] [city]',
+              '[property name] now leasing',
+              '[property name] grand opening',
+              '[property name] leasing',
+              '[property name] availability',
+              '[property name] floor plans',
+              '[property name] specials',
+              '[property name] move in'
+            ],
+            matchType: 'Exact Match'
+          },
+          {
+            name: 'Brand Phrase',
+            keywords: [
+              '"property name now leasing"',
+              '"property name grand opening"',
+              '"property name new apartments"',
+              '"new property name"'
+            ],
+            matchType: 'Phrase Match'
+          }
+        ],
+        extensions: {
+          sitelinks: [
+            { text: 'Grand Opening Specials', url: '/specials' },
+            { text: 'Floor Plans', url: '/floor-plans' },
+            { text: 'Virtual Tour', url: '/virtual-tour' },
+            { text: 'Reserve Now', url: '/reserve' },
+            { text: 'Schedule Tour', url: '/schedule-tour' },
+            { text: 'Contact', url: '/contact' }
+          ],
+          callouts: [
+            'Now Leasing',
+            'Brand New',
+            'Grand Opening Specials',
+            'Move-In Ready',
+            'Model Available',
+            'First Residents'
+          ],
+          promotionExtension: 'Grand Opening Specials'
+        },
+        negativeKeywords: [
+          '-for sale',
+          '-jobs'
+        ]
+      },
+
+      'brand-protection-luxury': {
+        title: 'Brand Protection Campaign - Luxury',
+        type: 'Search Campaign Template',
+        description: 'Premium brand protection with luxury positioning and high-end messaging.',
+        campaignName: 'Search | Brand Protection - [Property Name]',
+        campaignSettings: {
+          type: 'Search',
+          networks: 'Search only',
+          budget: '$25-60/day',
+          bidding: 'Target Impression Share 95%',
+          location: 'Absolute top of results',
+          geo: '20-30 mile radius'
+        },
+        adGroups: [
+          {
+            name: 'Brand Exact',
+            keywords: [
+              '[property name]',
+              '[property name] apartments',
+              '[property name] [city]',
+              '[property name] residences',
+              '[property name] luxury apartments',
+              '[property name] penthouse',
+              '[property name] leasing',
+              '[property name] reviews',
+              '[property name] concierge',
+              '[property name] contact'
+            ],
+            matchType: 'Exact Match'
+          },
+          {
+            name: 'Brand Phrase',
+            keywords: [
+              '"property name luxury apartments"',
+              '"property name residences"',
+              '"property name high rise"',
+              '"property name penthouse"'
+            ],
+            matchType: 'Phrase Match'
+          }
+        ],
+        extensions: {
+          sitelinks: [
+            { text: 'Private Tour', url: '/schedule-tour' },
+            { text: 'Penthouse Collection', url: '/penthouses' },
+            { text: 'Amenity Gallery', url: '/amenities' },
+            { text: 'Residency Application', url: '/apply' },
+            { text: 'Concierge', url: '/concierge' },
+            { text: 'Contact', url: '/contact' }
+          ],
+          callouts: [
+            '24/7 Concierge',
+            'Valet Parking',
+            'Rooftop Lounge',
+            'Premium Finishes',
+            'Doorman Service',
+            'Skyline Views'
+          ]
+        },
+        negativeKeywords: [
+          '-for sale',
+          '-jobs',
+          '-cheap',
+          '-affordable',
+          '-budget'
+        ]
+      },
+
+      'brand-protection-senior': {
+        title: 'Brand Protection Campaign - Senior Housing 55+',
+        type: 'Search Campaign Template',
+        description: 'Brand campaign for active adult communities with age-appropriate messaging.',
+        campaignName: 'Search | Brand Protection - [Property Name]',
+        campaignSettings: {
+          type: 'Search',
+          networks: 'Search only',
+          budget: '$15-35/day',
+          bidding: 'Target Impression Share 90%',
+          location: 'Absolute top of results',
+          geo: '25-35 mile radius'
+        },
+        adGroups: [
+          {
+            name: 'Brand Exact',
+            keywords: [
+              '[property name]',
+              '[property name] senior living',
+              '[property name] 55+',
+              '[property name] apartments',
+              '[property name] active adult',
+              '[property name] [city]',
+              '[property name] independent living',
+              '[property name] phone number',
+              '[property name] tours',
+              '[property name] availability'
+            ],
+            matchType: 'Exact Match'
+          },
+          {
+            name: 'Brand Phrase',
+            keywords: [
+              '"property name senior living"',
+              '"property name 55+"',
+              '"property name active adult"',
+              '"property name retirement"'
+            ],
+            matchType: 'Phrase Match'
+          }
+        ],
+        extensions: {
+          sitelinks: [
+            { text: 'Schedule Tour', url: '/schedule-tour' },
+            { text: 'Floor Plans', url: '/floor-plans' },
+            { text: 'Amenities', url: '/amenities' },
+            { text: 'Activities Calendar', url: '/activities' },
+            { text: 'Contact', url: '/contact' },
+            { text: 'Learn More', url: '/about' }
+          ],
+          callouts: [
+            '55+ Community',
+            'Maintenance-Free',
+            'Active Lifestyle',
+            'Social Activities',
+            'Pet-Friendly',
+            'On-Site Management'
+          ]
+        },
+        negativeKeywords: [
+          '-for sale',
+          '-jobs',
+          '-assisted living',
+          '-nursing home',
+          '-memory care'
+        ]
+      },
+
+      'brand-protection-student': {
+        title: 'Brand Protection Campaign - Student Housing',
+        type: 'Search Campaign Template',
+        description: 'Student housing brand protection with university-specific keywords and by-the-bed messaging.',
+        campaignName: 'Search | Brand Protection - [Property Name]',
+        campaignSettings: {
+          type: 'Search',
+          networks: 'Search only',
+          budget: '$20-50/day',
+          bidding: 'Target Impression Share 90%',
+          location: 'Absolute top of results',
+          geo: '5-10 mile radius (proximity to campus)'
+        },
+        adGroups: [
+          {
+            name: 'Brand Exact',
+            keywords: [
+              '[property name]',
+              '[property name] student housing',
+              '[property name] [university]',
+              '[property name] apartments',
+              '[property name] [city]',
+              '[property name] leasing',
+              '[property name] by the bed',
+              '[property name] floor plans',
+              '[property name] roommate matching',
+              '[property name] apply'
+            ],
+            matchType: 'Exact Match'
+          },
+          {
+            name: 'Brand Phrase',
+            keywords: [
+              '"property name student housing"',
+              '"property name [university]"',
+              '"property name off campus"',
+              '"apartments at property name"'
+            ],
+            matchType: 'Phrase Match'
+          }
+        ],
+        extensions: {
+          sitelinks: [
+            { text: 'Floor Plans', url: '/floor-plans' },
+            { text: 'Virtual Tour', url: '/virtual-tour' },
+            { text: 'Roommate Matching', url: '/roommate-matching' },
+            { text: 'Apply for Fall', url: '/apply' },
+            { text: 'Shuttle Schedule', url: '/shuttle' },
+            { text: 'Contact', url: '/contact' }
+          ],
+          callouts: [
+            'Individual Leases',
+            'Fully Furnished',
+            'All-Inclusive',
+            'Roommate Matching',
+            'Shuttle to Campus',
+            'Study Rooms'
+          ]
+        },
+        negativeKeywords: [
+          '-for sale',
+          '-jobs',
+          '-senior',
+          '-family'
+        ]
+      },
+
+      // NON-BRAND CAMPAIGNS
+      'nonbrand-core-standard': {
+        title: 'Non-Brand Core Campaign - Standard',
+        type: 'Search Campaign Template',
+        description: 'Complete non-brand campaign with 10 ad groups covering generic, bedroom-specific, pet-friendly, and more.',
+        campaignName: 'Search | Non-Brand Core - [City/Market]',
+        campaignSettings: {
+          type: 'Search',
+          networks: 'Search only',
+          budget: '$50-135/day',
+          bidding: 'Maximize Conversions (Target CPA $250 after 30 conversions)',
+          geo: '15 mile radius',
+          deviceAdjustments: 'Mobile +10%, Desktop baseline, Tablet -10%',
+          scheduleAdjustments: 'Mon-Fri 5-10pm +20%, Sat-Sun 10am-8pm +15%, Daily 1-6am -30%'
+        },
+        adGroups: [
+          {
+            name: 'Generic Intent',
+            budgetAllocation: '30%',
+            keywords: [
+              '"apartments for rent in [city]"',
+              '"apartments in [city]"',
+              '"[city] apartments"',
+              '"apartments [city]"',
+              '"apartment rentals [city]"',
+              '"[city] apartment homes"',
+              '"apartments near me"',
+              '"apartments nearby"',
+              '"apartments available now [city]"',
+              '"move in ready apartments [city]"'
+            ],
+            matchType: 'Phrase Match',
+            adCopy: {
+              headlines: [
+                'Apartments in [City]',
+                '[City] Apartments for Rent',
+                '[Neighborhood] Apartments',
+                'Apartments from $[Starting Price]',
+                'Move-In Specials Available',
+                'Best Value in [City]',
+                'Pool + Gym + Pet Park',
+                'Resort-Style Amenities',
+                'Pet-Friendly Community',
+                'In-Unit Washer/Dryer',
+                'Tour Today - Call Now',
+                'Schedule Your Tour Today',
+                'Near [Landmark]',
+                'Your New Home in [City]',
+                'Available Now'
+              ],
+              descriptions: [
+                'Discover your new home in [City]. Choose from studio, 1, 2 & 3 bedroom apartments with modern kitchens, resort-style pool, fitness center, and pet-friendly community. Tour today!',
+                'Perfectly located in [neighborhood] near [landmark], [employer], and [shopping]. Easy commute, great amenities, pet-friendly. Check availability and schedule your tour today!',
+                'Move-in ready apartments available now! Flexible lease terms, online applications, same-day tours. Call or apply online to reserve your new home in [City] today!',
+                'Limited-time move-in specials! $[X] off first month. Multiple floor plans, great amenities. Call now to learn more and schedule your tour!'
+              ]
+            }
+          },
+          {
+            name: '1 Bedroom',
+            budgetAllocation: '20%',
+            keywords: [
+              '"1 bedroom apartments [city]"',
+              '"one bedroom apartments [city]"',
+              '"1 bedroom [city]"',
+              '"1br apartments [city]"',
+              '"1 bedroom for rent [city]"',
+              '"1 bedroom 1 bathroom [city]"',
+              '"1 bed 1 bath [city]"',
+              '"pet friendly 1 bedroom [city]"'
+            ],
+            matchType: 'Phrase Match'
+          },
+          {
+            name: '2 Bedroom',
+            budgetAllocation: '20%',
+            keywords: [
+              '"2 bedroom apartments [city]"',
+              '"two bedroom apartments [city]"',
+              '"2 bedroom [city]"',
+              '"2br apartments [city]"',
+              '"2 bedroom for rent [city]"',
+              '"2 bedroom 2 bathroom [city]"',
+              '"family apartments [city]"',
+              '"pet friendly 2 bedroom [city]"'
+            ],
+            matchType: 'Phrase Match'
+          },
+          {
+            name: 'Pet-Friendly',
+            budgetAllocation: '10%',
+            keywords: [
+              '"pet friendly apartments [city]"',
+              '"dog friendly apartments [city]"',
+              '"apartments that allow pets [city]"',
+              '"no breed restrictions apartments [city]"',
+              '"large dog friendly apartments [city]"',
+              '"apartments with dog park [city]"'
+            ],
+            matchType: 'Phrase Match'
+          }
+        ],
+        extensions: {
+          sitelinks: [
+            { text: 'View Floor Plans', url: '/floor-plans' },
+            { text: 'Virtual Tour', url: '/virtual-tour' },
+            { text: 'Check Availability', url: '/availability' },
+            { text: 'Schedule Tour', url: '/schedule-tour' },
+            { text: 'See Amenities', url: '/amenities' },
+            { text: 'Special Offers', url: '/specials' }
+          ],
+          callouts: [
+            'Resort-Style Pool',
+            '24-Hour Fitness',
+            'Pet-Friendly',
+            'In-Unit W/D',
+            'Online Payments',
+            '24-Hour Maintenance'
+          ]
+        },
+        negativeKeywords: [
+          '-for sale',
+          '-houses',
+          '-condos',
+          '-rooms',
+          '-cheap',
+          '-free',
+          '-section 8',
+          '-jobs',
+          '-hotel',
+          '-motel',
+          '-sublet',
+          '-roommate',
+          '-shared'
+        ]
+      },
+
+      // AD GROUP TEMPLATES
+      'adgroup-brand-exact': {
+        title: 'Ad Group: Brand - Exact Match - Standard',
+        type: 'Ad Group Template',
+        description: 'Exact match brand keywords with direct response ad copy and full extensions.',
+        adGroupName: 'Brand - Exact Match',
+        settings: {
+          matchType: 'Exact Match Only',
+          bidding: 'Inherited from campaign (Target Impression Share 90%)',
+          defaultMaxCPC: '$2.00-$4.00'
+        },
+        keywords: [
+          '[property name]',
+          '[property name] apartments',
+          '[property name] [city]',
+          '[property name] apartment homes',
+          '[property name] leasing',
+          '[property name] floor plans',
+          '[property name] availability',
+          '[property name] pricing',
+          '[property name] reviews',
+          '[property name] phone number',
+          '[property name] contact',
+          '[property name] apply'
+        ],
+        adCopy: {
+          headlines: [
+            '[Property Name] Apartments',
+            '[Property Name] | Official Site',
+            'Welcome to [Property Name]',
+            'Tour [Property Name] Today',
+            'Apply Online in Minutes',
+            'Schedule Your Personal Tour',
+            'Call Now to Reserve Your Home',
+            'Move In Ready - Tour Today',
+            'See Why Residents Love Us',
+            'Visit Us Today - Call Now',
+            '[Amenity] + [Amenity] + More',
+            'Pet-Friendly [Property Name]',
+            '[Neighborhood] Living at Its Best',
+            'Your New Home Awaits',
+            '[City] Living at [Property Name]'
+          ],
+          descriptions: [
+            'Welcome to [Property Name], [City]\'s premier apartment community. Schedule your personal tour today and discover [amenity], [amenity], and more. Call or apply online now!',
+            'Experience resort-style living with [amenity], [amenity], and [amenity]. [X] floor plans available. Pet-friendly. Schedule your tour today!',
+            'Perfectly located in [neighborhood] near [landmark]. Minutes from [employer/university]. Enjoy [lifestyle benefit] and [lifestyle benefit]. Tour today!',
+            'Special offers available for a limited time! Move-in ready apartments, flexible lease terms, and unbeatable amenities. Call now to learn more!'
+          ]
+        },
+        extensions: {
+          sitelinks: [
+            { text: 'Floor Plans', url: '/floor-plans', desc: 'View all available floor plans and layouts' },
+            { text: 'Virtual Tour', url: '/virtual-tour', desc: 'Take a 3D virtual tour of our community' },
+            { text: 'Apply Online', url: '/apply', desc: 'Complete your application online today' },
+            { text: 'Contact Us', url: '/contact', desc: 'Call or email us for more information' },
+            { text: 'Schedule Tour', url: '/schedule-tour', desc: 'Book your in-person tour today' },
+            { text: 'Special Offers', url: '/specials', desc: 'View current move-in specials' }
+          ],
+          callouts: [
+            '24-Hour Maintenance',
+            'Pet-Friendly Community',
+            'Resort-Style Pool',
+            '24-Hour Fitness Center',
+            'Online Rent Payments',
+            'In-Unit Washer/Dryer',
+            'Covered Parking Available',
+            'Package Receiving',
+            'Playground & Dog Park',
+            'Professional On-Site Management'
+          ],
+          structuredSnippets: [
+            { header: 'Amenities', values: ['Pool', 'Fitness Center', 'Dog Park', 'Clubhouse', 'Business Center'] },
+            { header: 'Floor Plans', values: ['Studio', '1 Bedroom', '2 Bedroom', '3 Bedroom'] },
+            { header: 'Features', values: ['Hardwood Floors', 'Granite Counters', 'Stainless Appliances'] }
+          ]
+        },
+        negativeKeywords: [
+          '-for sale',
+          '-jobs',
+          '-careers',
+          '-employment',
+          '-foreclosure',
+          '-auction'
+        ]
+      },
+
+      'adgroup-generic-intent': {
+        title: 'Ad Group: Generic Intent - High Volume',
+        type: 'Ad Group Template',
+        description: 'High-volume generic keywords like "apartments in [city]" with broad appeal ad copy.',
+        adGroupName: 'Generic Intent - High Volume',
+        settings: {
+          budgetAllocation: '30% of campaign budget',
+          matchType: 'Phrase Match (primary)',
+          startingBid: '$2.50-$4.00',
+          deviceAdjustments: 'Mobile +10%, Desktop baseline, Tablet -10%'
+        },
+        keywords: [
+          '"apartments for rent in [city]"',
+          '"apartments in [city]"',
+          '"[city] apartments"',
+          '"apartments [city]"',
+          '"apartment rentals [city]"',
+          '"[city] apartment homes"',
+          '"rent apartments [city]"',
+          '"rental apartments [city]"',
+          '"apartments near me"',
+          '"apartments nearby"',
+          '"apartments available now [city]"',
+          '"move in ready apartments [city]"',
+          '"nice apartments [city]"',
+          '"modern apartments [city]"'
+        ],
+        adCopy: {
+          headlines: [
+            'Apartments in [City]',
+            '[City] Apartments for Rent',
+            '[Neighborhood] Apartments',
+            'Apartments from $[Starting Price]',
+            'Move-In Specials Available',
+            'Best Value in [City]',
+            'Pool + Gym + Pet Park',
+            'Resort-Style Amenities',
+            'Pet-Friendly Community',
+            'In-Unit Washer/Dryer',
+            'Tour Today - Call Now',
+            'Schedule Your Tour Today',
+            'Near [Landmark]',
+            'Your New Home in [City]',
+            'Available Now'
+          ],
+          descriptions: [
+            'Discover your new home in [City]. Choose from studio, 1, 2 & 3 bedroom apartments with modern kitchens, resort-style pool, fitness center, and pet-friendly community. Tour today!',
+            'Perfectly located in [neighborhood] near [landmark], [employer], and [shopping]. Easy commute, great amenities, pet-friendly. Check availability and schedule your tour today!',
+            'Move-in ready apartments available now! Flexible lease terms, online applications, same-day tours. Call or apply online to reserve your new home in [City] today!',
+            'Limited-time move-in specials! $[X] off first month. Multiple floor plans, great amenities. Call now to learn more and schedule your tour!'
+          ]
+        },
+        adGroupNegatives: [
+          '-studio (if separate studio ad group exists)',
+          '-1 bedroom (if separate 1BR ad group exists)',
+          '-2 bedroom (if separate 2BR ad group exists)'
+        ]
+      },
+
+      'adgroup-1bedroom': {
+        title: 'Ad Group: 1 Bedroom - Standard',
+        type: 'Ad Group Template',
+        description: 'Complete 1BR ad group with bedroom-specific keywords, ad copy, and extensions.',
+        adGroupName: 'Bedroom-Specific - 1 Bedroom',
+        settings: {
+          budgetAllocation: '20% of campaign budget',
+          matchType: 'Phrase Match (primary)',
+          startingBid: '$2.50-$5.00',
+          deviceAdjustments: 'Mobile +15%, Desktop baseline, Tablet -10%'
+        },
+        keywords: [
+          '"1 bedroom apartments [city]"',
+          '"one bedroom apartments [city]"',
+          '"1 bedroom [city]"',
+          '"1br apartments [city]"',
+          '"1 bedroom for rent [city]"',
+          '"1 bedroom 1 bathroom [city]"',
+          '"1 bed 1 bath [city]"',
+          '"1 bedroom available now [city]"',
+          '"pet friendly 1 bedroom [city]"',
+          '"1 bedroom apartments [neighborhood]"',
+          '"1 bedroom near [landmark]"'
+        ],
+        adCopy: {
+          headlines: [
+            '1 Bedroom Apartments [City]',
+            '1BR from $[Price]/Month',
+            'Spacious 1 Bedroom Homes',
+            'Tour 1 Bedroom Today',
+            'Perfect for Singles & Couples',
+            '1 Bed 1 Bath Available Now',
+            'Modern 1BR Floor Plans',
+            '1 Bedroom [Neighborhood]',
+            'Apply Online - 1BR',
+            'Schedule Your 1BR Tour',
+            'Pet-Friendly 1 Bedroom',
+            'In-Unit Washer/Dryer',
+            'Pool + Gym Included',
+            '1BR Move-In Specials',
+            'Your Perfect 1 Bedroom'
+          ],
+          descriptions: [
+            'Discover spacious 1 bedroom apartments starting at $[Price]/month. Modern kitchens, in-unit laundry, pet-friendly. Perfect for singles and couples. Tour today!',
+            '1 bed 1 bath apartments available now. [X] floor plans to choose from. Resort-style pool, fitness center, and more. Schedule your tour!',
+            'Your perfect 1BR awaits. Pet-friendly community with pool, fitness center, dog park. Minutes from [landmark]. Tour available units today!',
+            '1 bedroom move-in specials! Modern finishes, great amenities, convenient location. [X] sq ft floor plans available. Apply online or call now!'
+          ]
+        },
+        adGroupNegatives: [
+          '-studio',
+          '-efficiency',
+          '-2 bedroom',
+          '-two bedroom',
+          '-2br',
+          '-3 bedroom',
+          '-three bedroom',
+          '-3br',
+          '-shared',
+          '-roommate'
+        ]
+      },
+
+      // KEYWORDS TEMPLATES
+      'keywords-1bedroom-standard': {
+        title: '1 Bedroom Keywords - Standard',
+        type: 'Keyword List Template',
+        description: 'Comprehensive 1BR keyword list with core, location, availability, and amenity variations.',
+        coreKeywords: [
+          '"1 bedroom apartments [city]"',
+          '"one bedroom apartments [city]"',
+          '"1 bedroom [city]"',
+          '"one bedroom [city]"',
+          '"1br apartments [city]"',
+          '"1 bed apartments [city]"',
+          '"single bedroom apartments [city]"',
+          '"1 bedroom for rent [city]"',
+          '"one bedroom for rent [city]"',
+          '"1 bedroom 1 bathroom [city]"',
+          '"1 bed 1 bath [city]"',
+          '"one bed one bath [city]"',
+          '"1br 1ba [city]"'
+        ],
+        locationCombinations: [
+          '"1 bedroom apartments [neighborhood A]"',
+          '"one bedroom [neighborhood B]"',
+          '"1br apartments in [neighborhood C]"',
+          '"[neighborhood D] 1 bedroom"',
+          '"1 bedroom near [landmark]"',
+          '"1 bedroom apartments near [employer]"',
+          '"1 bedroom [zip code]"'
+        ],
+        availabilityIntent: [
+          '"1 bedroom available now [city]"',
+          '"1 bedroom apartments available [city]"',
+          '"1 bedroom move in ready [city]"',
+          '"1 bedroom for immediate move in [city]"'
+        ],
+        amenityCombinations: [
+          '"pet friendly 1 bedroom [city]"',
+          '"1 bedroom apartments with pool [city]"',
+          '"1 bedroom with washer dryer [city]"',
+          '"1 bedroom with parking [city]"',
+          '"furnished 1 bedroom [city]"'
+        ],
+        adGroupNegatives: [
+          '-studio',
+          '-efficiency',
+          '-2 bedroom',
+          '-two bedroom',
+          '-2br',
+          '-3 bedroom',
+          '-three bedroom',
+          '-3br',
+          '-shared',
+          '-roommate'
+        ]
+      },
+
+      'keywords-pet-friendly': {
+        title: 'Pet-Friendly Keywords - Standard',
+        type: 'Keyword List Template',
+        description: 'Pet-friendly keywords with breed restrictions, multiple pets, and amenity variations.',
+        coreKeywords: [
+          '"pet friendly apartments [city]"',
+          '"pet friendly [city]"',
+          '"apartments that allow pets [city]"',
+          '"pet friendly housing [city]"',
+          '"pets allowed apartments [city]"',
+          '"dog friendly apartments [city]"',
+          '"apartments that allow dogs [city]"',
+          '"dog friendly [city]"',
+          '"large dog friendly apartments [city]"',
+          '"cat friendly apartments [city]"',
+          '"apartments that allow cats [city]"'
+        ],
+        breedRestrictions: [
+          '"no breed restrictions apartments [city]"',
+          '"apartments with no breed restrictions [city]"',
+          '"all breeds welcome [city]"',
+          '"no breed ban apartments [city]"',
+          '"pit bull friendly apartments [city]"',
+          '"large breed friendly apartments [city]"',
+          '"no weight limit apartments [city]"'
+        ],
+        multiplePets: [
+          '"apartments that allow multiple pets [city]"',
+          '"2 pets allowed [city]"',
+          '"multiple pets apartments [city]"',
+          '"apartments that allow 2 dogs [city]"'
+        ],
+        petAmenities: [
+          '"apartments with dog park [city]"',
+          '"dog park apartments [city]"',
+          '"apartments with pet wash [city]"',
+          '"bark park apartments [city]"'
+        ],
+        adGroupNegatives: [
+          '-pet store',
+          '-pet stores',
+          '-pet shop',
+          '-grooming',
+          '-groomer',
+          '-vet',
+          '-veterinarian',
+          '-daycare',
+          '-doggy daycare',
+          '-boarding',
+          '-pet boarding',
+          '-sitting',
+          '-pet sitting',
+          '-adoption',
+          '-rescue',
+          '-shelter',
+          '-training',
+          '-dog training'
+        ]
+      },
+
+      // NEGATIVE KEYWORDS TEMPLATE
+      'negatives-campaign-level': {
+        title: 'Campaign-Level Negative Keywords',
+        type: 'Negative Keyword List',
+        description: 'Universal negative keywords for all campaigns: for sale, jobs, hotels, roommate, etc.',
+        propertyTypeExclusions: [
+          '-for sale',
+          '-sale',
+          '-buy',
+          '-buying',
+          '-purchase',
+          '-condos',
+          '-condo',
+          '-houses',
+          '-house',
+          '-homes',
+          '-home',
+          '-rooms',
+          '-room',
+          '-single family',
+          '-townhomes',
+          '-townhouse',
+          '-duplex',
+          '-mobile homes',
+          '-trailer',
+          '-foreclosure',
+          '-foreclosed',
+          '-auction',
+          '-land',
+          '-commercial'
+        ],
+        wrongRentalType: [
+          '-hotel',
+          '-hotels',
+          '-motel',
+          '-motels',
+          '-inn',
+          '-hostel',
+          '-airbnb',
+          '-vrbo',
+          '-vacation rental',
+          '-weekly',
+          '-nightly',
+          '-temporary',
+          '-short term',
+          '-corporate housing',
+          '-extended stay'
+        ],
+        roommateShared: [
+          '-roommate',
+          '-roommates',
+          '-shared',
+          '-sharing',
+          '-share',
+          '-sublet',
+          '-sublease',
+          '-room for rent',
+          '-flatmate',
+          '-housemate'
+        ],
+        budgetQualificationFilters: [
+          '-cheap',
+          '-cheapest',
+          '-free',
+          '-section 8',
+          '-voucher',
+          '-subsidized',
+          '-low income',
+          '-income based',
+          '-housing authority',
+          '-hud',
+          '-welfare'
+        ],
+        wrongIntent: [
+          '-jobs',
+          '-job',
+          '-careers',
+          '-career',
+          '-employment',
+          '-work',
+          '-hiring',
+          '-craigslist',
+          '-zillow',
+          '-apartments.com',
+          '-trulia',
+          '-reviews',
+          '-review',
+          '-ratings',
+          '-rating',
+          '-complaints',
+          '-complaint',
+          '-problems',
+          '-lawsuit',
+          '-scam',
+          '-bed bugs',
+          '-roaches',
+          '-mold'
+        ],
+        managementOwner: [
+          '-property management',
+          '-management company',
+          '-management jobs',
+          '-leasing jobs',
+          '-leasing agent jobs',
+          '-maintenance jobs',
+          '-assistant manager',
+          '-owner portal',
+          '-tenant portal'
+        ]
+      },
+
+      // EXTENSIONS TEMPLATES
+      'extensions-brand-standard': {
+        title: 'Brand Extensions - Standard',
+        type: 'Extensions Set Template',
+        description: 'Complete extension set: 6 sitelinks, 10 callouts, structured snippets, call, location, price.',
+        sitelinks: [
+          { text: 'Floor Plans', url: '/floor-plans', desc: 'View all available floor plans and layouts' },
+          { text: 'Virtual Tour', url: '/virtual-tour', desc: 'Take a 3D virtual tour of our community' },
+          { text: 'Apply Online', url: '/apply', desc: 'Complete your application online today' },
+          { text: 'Contact Us', url: '/contact', desc: 'Call or email us for more information' },
+          { text: 'Schedule Tour', url: '/schedule-tour', desc: 'Book your in-person tour today' },
+          { text: 'Special Offers', url: '/specials', desc: 'View current move-in specials' }
+        ],
+        callouts: [
+          '24-Hour Maintenance',
+          'Pet-Friendly Community',
+          'Resort-Style Pool',
+          '24-Hour Fitness Center',
+          'Online Rent Payments',
+          'In-Unit Washer/Dryer',
+          'Covered Parking Available',
+          'Package Receiving',
+          'Playground & Dog Park',
+          'Professional On-Site Management'
+        ],
+        structuredSnippets: [
+          { header: 'Amenities', values: ['Pool', 'Fitness Center', 'Dog Park', 'Clubhouse', 'Business Center'] },
+          { header: 'Floor Plans', values: ['Studio', '1 Bedroom', '2 Bedroom', '3 Bedroom'] },
+          { header: 'Features', values: ['Hardwood Floors', 'Granite Counters', 'Stainless Appliances'] }
+        ],
+        callExtension: {
+          phone: '[Leasing Office Number]',
+          hours: 'Mon-Fri 9am-6pm, Sat 10am-5pm, Sun 12pm-5pm'
+        },
+        locationExtension: '[Property Address]',
+        priceExtensions: {
+          studio: 'Starting at $[X]/mo',
+          '1bedroom': 'Starting at $[X]/mo',
+          '2bedroom': 'Starting at $[X]/mo'
+        }
+      },
+
+      'extensions-brand-luxury': {
+        title: 'Brand Extensions - Luxury',
+        type: 'Extensions Set Template',
+        description: 'Premium extensions: Private tour, penthouse collection, concierge, amenity gallery, etc.',
+        sitelinks: [
+          { text: 'Private Tour', url: '/schedule-tour', desc: 'Schedule your private showing' },
+          { text: 'Penthouse Collection', url: '/penthouses', desc: 'View our exclusive penthouse residences' },
+          { text: 'Amenity Gallery', url: '/amenities', desc: 'Explore our resort-style amenities' },
+          { text: 'Residency Application', url: '/apply', desc: 'Begin your residency application' },
+          { text: 'Concierge Services', url: '/concierge', desc: 'Learn about our concierge offerings' },
+          { text: 'Contact Leasing', url: '/contact', desc: 'Speak with our leasing team' }
+        ],
+        callouts: [
+          '24/7 Concierge Service',
+          'Valet Parking',
+          'Rooftop Sky Lounge',
+          'Premium Finishes',
+          'Doorman Service',
+          'Skyline Views',
+          'Pet Spa & Dog Park',
+          'Private Wine Storage',
+          'Business Center & Conference Rooms',
+          'Resort-Style Pool & Cabanas'
+        ],
+        structuredSnippets: [
+          { header: 'Premium Amenities', values: ['Concierge', 'Rooftop Lounge', 'Valet', 'Pet Spa', 'Wine Storage'] },
+          { header: 'Luxury Features', values: ['Floor-to-Ceiling Windows', 'Designer Finishes', 'Smart Home Technology'] },
+          { header: 'Residences', values: ['Studio', '1 Bedroom', '2 Bedroom', '3 Bedroom', 'Penthouse'] }
+        ],
+        callExtension: {
+          phone: '[Leasing Office Number]',
+          hours: 'Mon-Sat 9am-7pm, Sun 11am-6pm'
+        },
+        locationExtension: '[Property Address]',
+        priceExtensions: {
+          '1bedroom': 'From $[X]/mo',
+          '2bedroom': 'From $[X]/mo',
+          '3bedroom': 'From $[X]/mo',
+          'penthouse': 'From $[X]/mo'
+        }
+      },
+
+      // CUSTOM BLANK TEMPLATES
+      'custom-brand-campaign': {
+        title: 'Custom Brand Campaign',
+        type: 'Custom Search Campaign Template',
+        description: 'Create your own brand campaign template from scratch.',
+        campaignName: '[Enter Campaign Name]',
+        campaignSettings: {
+          type: 'Search',
+          networks: '[Enter Networks]',
+          budget: '[Enter Budget]',
+          bidding: '[Enter Bidding Strategy]',
+          location: '[Enter Location Targeting]',
+          geo: '[Enter Geo Radius]'
+        },
+        adGroups: [
+          {
+            name: '[Enter Ad Group Name]',
+            keywords: [
+              '[Enter keyword 1]',
+              '[Enter keyword 2]',
+              '[Enter keyword 3]'
+            ],
+            matchType: '[Enter Match Type]',
+            adCopy: {
+              headlines: [
+                '[Enter Headline 1]',
+                '[Enter Headline 2]',
+                '[Enter Headline 3]',
+                '[Enter Headline 4]',
+                '[Enter Headline 5]',
+                '[Enter Headline 6]',
+                '[Enter Headline 7]',
+                '[Enter Headline 8]',
+                '[Enter Headline 9]',
+                '[Enter Headline 10]',
+                '[Enter Headline 11]',
+                '[Enter Headline 12]',
+                '[Enter Headline 13]',
+                '[Enter Headline 14]',
+                '[Enter Headline 15]'
+              ],
+              descriptions: [
+                '[Enter Description 1 - Up to 90 characters]',
+                '[Enter Description 2 - Up to 90 characters]',
+                '[Enter Description 3 - Up to 90 characters]',
+                '[Enter Description 4 - Up to 90 characters]'
+              ]
+            }
+          }
+        ],
+        extensions: {
+          sitelinks: [
+            { text: '[Sitelink 1]', url: '/[url]' },
+            { text: '[Sitelink 2]', url: '/[url]' },
+            { text: '[Sitelink 3]', url: '/[url]' },
+            { text: '[Sitelink 4]', url: '/[url]' },
+            { text: '[Sitelink 5]', url: '/[url]' },
+            { text: '[Sitelink 6]', url: '/[url]' }
+          ],
+          callouts: [
+            '[Callout 1]',
+            '[Callout 2]',
+            '[Callout 3]',
+            '[Callout 4]',
+            '[Callout 5]',
+            '[Callout 6]',
+            '[Callout 7]',
+            '[Callout 8]',
+            '[Callout 9]',
+            '[Callout 10]'
+          ]
+        },
+        negativeKeywords: [
+          '-[negative keyword 1]',
+          '-[negative keyword 2]',
+          '-[negative keyword 3]'
+        ]
+      },
+
+      'custom-nonbrand-campaign': {
+        title: 'Custom Non-Brand Campaign',
+        type: 'Custom Search Campaign Template',
+        description: 'Create your own non-brand campaign template from scratch.',
+        campaignName: '[Enter Campaign Name]',
+        campaignSettings: {
+          type: 'Search',
+          networks: '[Enter Networks]',
+          budget: '[Enter Budget]',
+          bidding: '[Enter Bidding Strategy]',
+          geo: '[Enter Geo Radius]',
+          deviceAdjustments: '[Enter Device Adjustments]',
+          scheduleAdjustments: '[Enter Schedule Adjustments]'
+        },
+        adGroups: [
+          {
+            name: '[Enter Ad Group Name]',
+            budgetAllocation: '[Enter % Budget]',
+            keywords: [
+              '"[Enter keyword 1]"',
+              '"[Enter keyword 2]"',
+              '"[Enter keyword 3]"'
+            ],
+            matchType: 'Phrase Match',
+            adCopy: {
+              headlines: [
+                '[Enter Headline 1]',
+                '[Enter Headline 2]',
+                '[Enter Headline 3]',
+                '[Enter Headline 4]',
+                '[Enter Headline 5]',
+                '[Enter Headline 6]',
+                '[Enter Headline 7]',
+                '[Enter Headline 8]',
+                '[Enter Headline 9]',
+                '[Enter Headline 10]',
+                '[Enter Headline 11]',
+                '[Enter Headline 12]',
+                '[Enter Headline 13]',
+                '[Enter Headline 14]',
+                '[Enter Headline 15]'
+              ],
+              descriptions: [
+                '[Enter Description 1 - Up to 90 characters]',
+                '[Enter Description 2 - Up to 90 characters]',
+                '[Enter Description 3 - Up to 90 characters]',
+                '[Enter Description 4 - Up to 90 characters]'
+              ]
+            }
+          }
+        ],
+        extensions: {
+          sitelinks: [
+            { text: '[Sitelink 1]', url: '/[url]' },
+            { text: '[Sitelink 2]', url: '/[url]' },
+            { text: '[Sitelink 3]', url: '/[url]' }
+          ],
+          callouts: [
+            '[Callout 1]',
+            '[Callout 2]',
+            '[Callout 3]'
+          ]
+        },
+        negativeKeywords: [
+          '-[negative keyword 1]',
+          '-[negative keyword 2]'
+        ]
+      },
+
+      'custom-adgroup': {
+        title: 'Custom Ad Group',
+        type: 'Custom Ad Group Template',
+        description: 'Create your own ad group template from scratch.',
+        adGroupName: '[Enter Ad Group Name]',
+        settings: {
+          matchType: '[Enter Match Type]',
+          bidding: '[Enter Bidding Strategy]',
+          defaultMaxCPC: '[Enter Max CPC]'
+        },
+        keywords: [
+          '[Enter keyword 1]',
+          '[Enter keyword 2]',
+          '[Enter keyword 3]',
+          '[Enter keyword 4]',
+          '[Enter keyword 5]'
+        ],
+        adCopy: {
+          headlines: [
+            '[Enter Headline 1]',
+            '[Enter Headline 2]',
+            '[Enter Headline 3]',
+            '[Enter Headline 4]',
+            '[Enter Headline 5]',
+            '[Enter Headline 6]',
+            '[Enter Headline 7]',
+            '[Enter Headline 8]',
+            '[Enter Headline 9]',
+            '[Enter Headline 10]',
+            '[Enter Headline 11]',
+            '[Enter Headline 12]',
+            '[Enter Headline 13]',
+            '[Enter Headline 14]',
+            '[Enter Headline 15]'
+          ],
+          descriptions: [
+            '[Enter Description 1 - Up to 90 characters]',
+            '[Enter Description 2 - Up to 90 characters]',
+            '[Enter Description 3 - Up to 90 characters]',
+            '[Enter Description 4 - Up to 90 characters]'
+          ]
+        },
+        extensions: {
+          sitelinks: [
+            { text: '[Sitelink 1]', url: '/[url]', desc: '[Description]' },
+            { text: '[Sitelink 2]', url: '/[url]', desc: '[Description]' },
+            { text: '[Sitelink 3]', url: '/[url]', desc: '[Description]' }
+          ],
+          callouts: [
+            '[Callout 1]',
+            '[Callout 2]',
+            '[Callout 3]'
+          ]
+        },
+        negativeKeywords: [
+          '-[negative keyword 1]',
+          '-[negative keyword 2]'
+        ]
+      },
+
+      'custom-brand-adcopy': {
+        title: 'Custom Brand Ad Copy',
+        type: 'Custom RSA Template',
+        description: 'Create your own brand ad copy template from scratch.',
+        adCopy: {
+          headlines: [
+            '[Property Name] [City]',
+            '[Enter Headline 2]',
+            '[Enter Headline 3]',
+            '[Enter Headline 4]',
+            '[Enter Headline 5]',
+            '[Enter Headline 6]',
+            '[Enter Headline 7]',
+            '[Enter Headline 8]',
+            '[Enter Headline 9]',
+            '[Enter Headline 10]',
+            '[Enter Headline 11]',
+            '[Enter Headline 12]',
+            '[Enter Headline 13]',
+            '[Enter Headline 14]',
+            '[Enter Headline 15]'
+          ],
+          descriptions: [
+            '[Enter Description 1 - Up to 90 characters - Focus on value proposition]',
+            '[Enter Description 2 - Up to 90 characters - Highlight amenities]',
+            '[Enter Description 3 - Up to 90 characters - Mention location benefits]',
+            '[Enter Description 4 - Up to 90 characters - Call to action]'
+          ]
+        }
+      },
+
+      'custom-nonbrand-adcopy': {
+        title: 'Custom Non-Brand Ad Copy',
+        type: 'Custom RSA Template',
+        description: 'Create your own non-brand ad copy template from scratch.',
+        adCopy: {
+          headlines: [
+            'Apartments in [City]',
+            '[Enter Headline 2]',
+            '[Enter Headline 3]',
+            '[Enter Headline 4]',
+            '[Enter Headline 5]',
+            '[Enter Headline 6]',
+            '[Enter Headline 7]',
+            '[Enter Headline 8]',
+            '[Enter Headline 9]',
+            '[Enter Headline 10]',
+            '[Enter Headline 11]',
+            '[Enter Headline 12]',
+            '[Enter Headline 13]',
+            '[Enter Headline 14]',
+            '[Enter Headline 15]'
+          ],
+          descriptions: [
+            '[Enter Description 1 - Up to 90 characters - Focus on value]',
+            '[Enter Description 2 - Up to 90 characters - Highlight amenities]',
+            '[Enter Description 3 - Up to 90 characters - Mention location]',
+            '[Enter Description 4 - Up to 90 characters - Call to action]'
+          ]
+        }
+      },
+
+      'custom-keywords': {
+        title: 'Custom Keyword List',
+        type: 'Custom Keyword List Template',
+        description: 'Create your own keyword list template from scratch.',
+        coreKeywords: [
+          '"[Enter core keyword 1]"',
+          '"[Enter core keyword 2]"',
+          '"[Enter core keyword 3]"',
+          '"[Enter core keyword 4]"',
+          '"[Enter core keyword 5]"'
+        ],
+        locationCombinations: [
+          '"[keyword + location 1]"',
+          '"[keyword + location 2]"',
+          '"[keyword + location 3]"'
+        ],
+        availabilityIntent: [
+          '"[keyword + available now]"',
+          '"[keyword + move in ready]"'
+        ],
+        amenityCombinations: [
+          '"[keyword + amenity 1]"',
+          '"[keyword + amenity 2]"'
+        ],
+        adGroupNegatives: [
+          '-[negative keyword 1]',
+          '-[negative keyword 2]',
+          '-[negative keyword 3]'
+        ]
+      },
+
+      'custom-negatives': {
+        title: 'Custom Negative Keywords List',
+        type: 'Custom Negative Keyword List',
+        description: 'Create your own negative keyword list from scratch.',
+        propertyTypeExclusions: [
+          '-[property type 1]',
+          '-[property type 2]',
+          '-[property type 3]'
+        ],
+        wrongRentalType: [
+          '-[wrong rental type 1]',
+          '-[wrong rental type 2]'
+        ],
+        roommateShared: [
+          '-roommate',
+          '-shared',
+          '-[related term]'
+        ],
+        wrongIntent: [
+          '-jobs',
+          '-[wrong intent 1]',
+          '-[wrong intent 2]'
+        ]
+      },
+
+      'custom-brand-extensions': {
+        title: 'Custom Brand Extensions',
+        type: 'Custom Extensions Set Template',
+        description: 'Create your own brand extensions set from scratch.',
+        sitelinks: [
+          { text: '[Sitelink 1]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 2]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 3]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 4]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 5]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 6]', url: '/[url]', desc: '[Description up to 35 characters]' }
+        ],
+        callouts: [
+          '[Callout 1 - Up to 25 characters]',
+          '[Callout 2 - Up to 25 characters]',
+          '[Callout 3 - Up to 25 characters]',
+          '[Callout 4 - Up to 25 characters]',
+          '[Callout 5 - Up to 25 characters]',
+          '[Callout 6 - Up to 25 characters]',
+          '[Callout 7 - Up to 25 characters]',
+          '[Callout 8 - Up to 25 characters]',
+          '[Callout 9 - Up to 25 characters]',
+          '[Callout 10 - Up to 25 characters]'
+        ],
+        structuredSnippets: [
+          { header: '[Header 1]', values: ['[Value 1]', '[Value 2]', '[Value 3]'] },
+          { header: '[Header 2]', values: ['[Value 1]', '[Value 2]', '[Value 3]'] }
+        ],
+        callExtension: {
+          phone: '[Phone Number]',
+          hours: '[Business Hours]'
+        },
+        locationExtension: '[Property Address]'
+      },
+
+      'custom-nonbrand-extensions': {
+        title: 'Custom Non-Brand Extensions',
+        type: 'Custom Extensions Set Template',
+        description: 'Create your own non-brand extensions set from scratch.',
+        sitelinks: [
+          { text: '[Sitelink 1]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 2]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 3]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 4]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 5]', url: '/[url]', desc: '[Description up to 35 characters]' },
+          { text: '[Sitelink 6]', url: '/[url]', desc: '[Description up to 35 characters]' }
+        ],
+        callouts: [
+          '[Callout 1 - Up to 25 characters]',
+          '[Callout 2 - Up to 25 characters]',
+          '[Callout 3 - Up to 25 characters]',
+          '[Callout 4 - Up to 25 characters]',
+          '[Callout 5 - Up to 25 characters]',
+          '[Callout 6 - Up to 25 characters]',
+          '[Callout 7 - Up to 25 characters]',
+          '[Callout 8 - Up to 25 characters]',
+          '[Callout 9 - Up to 25 characters]',
+          '[Callout 10 - Up to 25 characters]'
+        ],
+        structuredSnippets: [
+          { header: '[Header 1]', values: ['[Value 1]', '[Value 2]', '[Value 3]'] },
+          { header: '[Header 2]', values: ['[Value 1]', '[Value 2]', '[Value 3]'] }
+        ],
+        callExtension: {
+          phone: '[Phone Number]',
+          hours: '[Business Hours]'
+        },
+        locationExtension: '[Property Address]'
+      }
+    };
+
+    // Get template type from URL
+    function getTemplateType() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('type') || 'brand-protection-standard';
+    }
+
+    // Render template content
+    function renderTemplate() {
+      const templateType = getTemplateType();
+      const template = TEMPLATES[templateType];
+
+      if (!template) {
+        document.getElementById('templateContent').innerHTML = `
+          <div class="info-box">
+            <div class="info-box-title">Template Not Found</div>
+            <p>The requested template could not be found. Please return to the Templates Library and try again.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = `
+        <div class="template-header">
+          <div class="template-type">${template.type}</div>
+          <div class="template-title">${template.title}</div>
+          <div class="template-description">${template.description}</div>
+        </div>
+      `;
+
+      // Campaign Settings
+      if (template.campaignName) {
+        html += `
+          <div class="section">
+            <div class="section-title">Campaign Settings</div>
+            <div class="field-group">
+              <label class="field-label">Campaign Name</label>
+              <input type="text" class="field-input" value="${template.campaignName}" />
+            </div>
+        `;
+
+        if (template.campaignSettings) {
+          html += '<div class="field-grid">';
+          for (const [key, value] of Object.entries(template.campaignSettings)) {
+            const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+            html += `
+              <div class="field-group">
+                <label class="field-label">${label}</label>
+                <input type="text" class="field-input" value="${value}" />
+              </div>
+            `;
+          }
+          html += '</div>';
+        }
+        html += '</div>';
+      }
+
+      // Ad Groups
+      if (template.adGroups && template.adGroups.length > 0) {
+        html += `
+          <div class="section">
+            <div class="section-title">Ad Groups</div>
+        `;
+
+        template.adGroups.forEach((adGroup, index) => {
+          html += `
+            <div class="subsection-title">Ad Group ${index + 1}: ${adGroup.name}</div>
+            ${adGroup.budgetAllocation ? `<span class="badge">Budget: ${adGroup.budgetAllocation}</span>` : ''}
+            ${adGroup.matchType ? `<span class="badge badge-green">Match Type: ${adGroup.matchType}</span>` : ''}
+          `;
+
+          if (adGroup.keywords && adGroup.keywords.length > 0) {
+            html += `
+              <div class="field-group">
+                <label class="field-label">Keywords (${adGroup.keywords.length})</label>
+                <div class="keyword-list">
+            `;
+            adGroup.keywords.forEach(keyword => {
+              html += `<div class="keyword-item">${keyword}</div>`;
+            });
+            html += `</div></div>`;
+          }
+
+          if (adGroup.adCopy) {
+            if (adGroup.adCopy.headlines) {
+              html += `
+                <div class="field-group">
+                  <label class="field-label">RSA Headlines (${adGroup.adCopy.headlines.length})</label>
+                  <div class="field-sublabel">Google Ads will test combinations automatically</div>
+              `;
+              adGroup.adCopy.headlines.forEach((headline, i) => {
+                html += `<div class="headline-item">H${i + 1}: ${headline}</div>`;
+              });
+              html += `</div>`;
+            }
+
+            if (adGroup.adCopy.descriptions) {
+              html += `
+                <div class="field-group">
+                  <label class="field-label">RSA Descriptions (${adGroup.adCopy.descriptions.length})</label>
+              `;
+              adGroup.adCopy.descriptions.forEach((desc, i) => {
+                html += `<div class="description-item">D${i + 1}: ${desc}</div>`;
+              });
+              html += `</div>`;
+            }
+          }
+
+          if (adGroup.note) {
+            html += `
+              <div class="info-box">
+                <div class="info-box-title">Note</div>
+                <p>${adGroup.note}</p>
+              </div>
+            `;
+          }
+        });
+
+        html += '</div>';
+      }
+
+      // Ad Copy (for ad copy templates)
+      if (template.adCopy && !template.adGroups) {
+        html += `
+          <div class="section">
+            <div class="section-title">Ad Copy</div>
+        `;
+
+        if (template.adCopy.headlines) {
+          html += `
+            <div class="field-group">
+              <label class="field-label">RSA Headlines (${template.adCopy.headlines.length})</label>
+              <div class="field-sublabel">Google Ads will test combinations automatically</div>
+          `;
+          template.adCopy.headlines.forEach((headline, i) => {
+            html += `<div class="headline-item">H${i + 1}: ${headline}</div>`;
+          });
+          html += `</div>`;
+        }
+
+        if (template.adCopy.descriptions) {
+          html += `
+            <div class="field-group">
+              <label class="field-label">RSA Descriptions (${template.adCopy.descriptions.length})</label>
+          `;
+          template.adCopy.descriptions.forEach((desc, i) => {
+            html += `<div class="description-item">D${i + 1}: ${desc}</div>`;
+          });
+          html += `</div>`;
+        }
+
+        html += '</div>';
+      }
+
+      // Keywords (for keyword templates)
+      if (template.coreKeywords) {
+        html += `
+          <div class="section">
+            <div class="section-title">Keywords</div>
+        `;
+
+        const keywordSections = [
+          { title: 'Core Keywords', data: template.coreKeywords },
+          { title: 'Location Combinations', data: template.locationCombinations },
+          { title: 'Availability Intent', data: template.availabilityIntent },
+          { title: 'Amenity Combinations', data: template.amenityCombinations },
+          { title: 'Breed Restrictions (High Intent)', data: template.breedRestrictions },
+          { title: 'Multiple Pets', data: template.multiplePets },
+          { title: 'Pet Amenities', data: template.petAmenities }
+        ];
+
+        keywordSections.forEach(section => {
+          if (section.data && section.data.length > 0) {
+            html += `
+              <div class="field-group">
+                <label class="field-label">${section.title} (${section.data.length})</label>
+                <div class="keyword-list">
+            `;
+            section.data.forEach(keyword => {
+              html += `<div class="keyword-item">${keyword}</div>`;
+            });
+            html += `</div></div>`;
+          }
+        });
+
+        html += '</div>';
+      }
+
+      // Negative Keywords
+      if (template.negativeKeywords || template.adGroupNegatives) {
+        html += `
+          <div class="section">
+            <div class="section-title">Negative Keywords</div>
+        `;
+
+        if (template.negativeKeywords) {
+          html += `
+            <div class="field-group">
+              <label class="field-label">Campaign-Level Negatives (${template.negativeKeywords.length})</label>
+              <div class="keyword-list">
+          `;
+          template.negativeKeywords.forEach(neg => {
+            html += `<div class="keyword-item">${neg}</div>`;
+          });
+          html += `</div></div>`;
+        }
+
+        if (template.adGroupNegatives) {
+          html += `
+            <div class="field-group">
+              <label class="field-label">Ad Group Negatives (${template.adGroupNegatives.length})</label>
+              <div class="keyword-list">
+          `;
+          template.adGroupNegatives.forEach(neg => {
+            html += `<div class="keyword-item">${neg}</div>`;
+          });
+          html += `</div></div>`;
+        }
+
+        // Negative keyword categories (for negative template)
+        const negCategories = [
+          { title: 'Property Type Exclusions', data: template.propertyTypeExclusions },
+          { title: 'Wrong Rental Type', data: template.wrongRentalType },
+          { title: 'Roommate/Shared', data: template.roommateShared },
+          { title: 'Budget/Qualification Filters', data: template.budgetQualificationFilters },
+          { title: 'Wrong Intent', data: template.wrongIntent },
+          { title: 'Management/Owner Searches', data: template.managementOwner }
+        ];
+
+        negCategories.forEach(category => {
+          if (category.data && category.data.length > 0) {
+            html += `
+              <div class="field-group">
+                <label class="field-label">${category.title} (${category.data.length})</label>
+                <div class="keyword-list">
+            `;
+            category.data.forEach(neg => {
+              html += `<div class="keyword-item">${neg}</div>`;
+            });
+            html += `</div></div>`;
+          }
+        });
+
+        html += '</div>';
+      }
+
+      // Extensions
+      if (template.extensions) {
+        html += `
+          <div class="section">
+            <div class="section-title">Ad Extensions</div>
+        `;
+
+        if (template.extensions.sitelinks) {
+          html += `
+            <div class="extension-group">
+              <div class="extension-title">Sitelinks (${template.extensions.sitelinks.length})</div>
+          `;
+          template.extensions.sitelinks.forEach((link, i) => {
+            html += `
+              <div class="extension-item">
+                <strong>${i + 1}. ${link.text}</strong> → ${link.url}
+                ${link.desc ? `<br><span style="color: #5f6368; font-size: 13px;">${link.desc}</span>` : ''}
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        if (template.extensions.callouts) {
+          html += `
+            <div class="extension-group">
+              <div class="extension-title">Callouts (${template.extensions.callouts.length})</div>
+          `;
+          template.extensions.callouts.forEach((callout, i) => {
+            html += `<div class="extension-item">${i + 1}. ${callout}</div>`;
+          });
+          html += `</div>`;
+        }
+
+        if (template.extensions.structuredSnippets) {
+          html += `
+            <div class="extension-group">
+              <div class="extension-title">Structured Snippets</div>
+          `;
+          template.extensions.structuredSnippets.forEach(snippet => {
+            html += `
+              <div class="extension-item">
+                <strong>${snippet.header}:</strong> ${snippet.values.join(', ')}
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        if (template.extensions.call) {
+          html += `
+            <div class="extension-group">
+              <div class="extension-title">Call Extension</div>
+              <div class="extension-item">
+                <strong>Phone:</strong> ${template.extensions.call.phone}<br>
+                <strong>Hours:</strong> ${template.extensions.call.hours}
+              </div>
+            </div>
+          `;
+        }
+
+        if (template.extensions.location) {
+          html += `
+            <div class="extension-group">
+              <div class="extension-title">Location Extension</div>
+              <div class="extension-item">${template.extensions.location}</div>
+            </div>
+          `;
+        }
+
+        if (template.extensions.promotionExtension) {
+          html += `
+            <div class="extension-group">
+              <div class="extension-title">Promotion Extension</div>
+              <div class="extension-item">${template.extensions.promotionExtension}</div>
+            </div>
+          `;
+        }
+
+        html += '</div>';
+      }
+
+      // Sitelinks (for extension templates)
+      if (template.sitelinks) {
+        html += `
+          <div class="section">
+            <div class="section-title">Sitelinks (${template.sitelinks.length})</div>
+        `;
+        template.sitelinks.forEach((link, i) => {
+          html += `
+            <div class="extension-item">
+              <strong>${i + 1}. ${link.text}</strong> → ${link.url}
+              ${link.desc ? `<br><span style="color: #5f6368; font-size: 13px;">${link.desc}</span>` : ''}
+            </div>
+          `;
+        });
+        html += '</div>';
+      }
+
+      // Callouts (for extension templates)
+      if (template.callouts) {
+        html += `
+          <div class="section">
+            <div class="section-title">Callouts (${template.callouts.length})</div>
+        `;
+        template.callouts.forEach((callout, i) => {
+          html += `<div class="extension-item">${i + 1}. ${callout}</div>`;
+        });
+        html += '</div>';
+      }
+
+      // Structured Snippets (for extension templates)
+      if (template.structuredSnippets) {
+        html += `
+          <div class="section">
+            <div class="section-title">Structured Snippets</div>
+        `;
+        template.structuredSnippets.forEach(snippet => {
+          html += `
+            <div class="extension-item">
+              <strong>${snippet.header}:</strong> ${snippet.values.join(', ')}
+            </div>
+          `;
+        });
+        html += '</div>';
+      }
+
+      // Call Extension (for extension templates)
+      if (template.callExtension) {
+        html += `
+          <div class="section">
+            <div class="section-title">Call Extension</div>
+            <div class="extension-item">
+              <strong>Phone:</strong> ${template.callExtension.phone}<br>
+              <strong>Hours:</strong> ${template.callExtension.hours}
+            </div>
+          </div>
+        `;
+      }
+
+      // Location Extension (for extension templates)
+      if (template.locationExtension) {
+        html += `
+          <div class="section">
+            <div class="section-title">Location Extension</div>
+            <div class="extension-item">${template.locationExtension}</div>
+          </div>
+        `;
+      }
+
+      // Price Extensions (for extension templates)
+      if (template.priceExtensions) {
+        html += `
+          <div class="section">
+            <div class="section-title">Price Extensions</div>
+        `;
+        for (const [key, value] of Object.entries(template.priceExtensions)) {
+          const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+          html += `<div class="extension-item"><strong>${label}:</strong> ${value}</div>`;
+        }
+        html += '</div>';
+      }
+
+      // Settings (for ad group templates)
+      if (template.settings && !template.campaignSettings) {
+        html += `
+          <div class="section">
+            <div class="section-title">Settings</div>
+            <div class="field-grid">
+        `;
+        for (const [key, value] of Object.entries(template.settings)) {
+          const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+          html += `
+            <div class="field-group">
+              <label class="field-label">${label}</label>
+              <input type="text" class="field-input" value="${value}" />
+            </div>
+          `;
+        }
+        html += '</div></div>';
+      }
+
+      document.getElementById('templateContent').innerHTML = html;
+    }
+
+    // Save template
+    function saveTemplate(e) {
+      e.preventDefault();
+      alert('Template saved successfully!\n\nThis would save the template to your custom templates library.');
+    }
+
+    // Apply template
+    function applyTemplate(e) {
+      e.preventDefault();
+      alert('Apply to Campaign\n\nThis would open a dialog to select which campaign to apply this template to, then populate all the fields accordingly.');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', renderTemplate);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HELIX Playbook - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Roboto', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .header-btn-primary {
+      background: #1a73e8;
+      color: white;
+    }
+
+    .header-btn-primary:hover {
+      background: #1765cc;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .header-btn-secondary {
+      background: #34a853;
+      color: white;
+    }
+
+    .header-btn-secondary:hover {
+      background: #2d8e47;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      color: white;
+      padding: 48px 24px;
+    }
+
+    .hero-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 8px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-value {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 36px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: #5f6368;
+      margin-top: 4px;
+    }
+
+    /* Template Cards */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 24px;
+    }
+
+    .template-card {
+      background: white;
+      border: 2px solid #dadce0;
+      border-radius: 12px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .template-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1a73e8, #4285f4);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .template-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      border-color: #1a73e8;
+    }
+
+    .template-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .template-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .template-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .template-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .template-category {
+      font-size: 12px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    .template-use-case {
+      font-size: 14px;
+      color: #5f6368;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .template-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #202124;
+    }
+
+    .template-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .tag {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      background: #e8f0fe;
+      color: #1a73e8;
+    }
+
+    .tag.tag-green {
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    .tag.tag-orange {
+      background: #fef7e0;
+      color: #ea8600;
+    }
+
+    .tag.tag-purple {
+      background: #f3e8fd;
+      color: #9334e6;
+    }
+
+    .tag.tag-red {
+      background: #fce8e6;
+      color: #c5221f;
+    }
+
+    /* Card Actions */
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .card-btn {
+      flex: 1;
+      padding: 8px 16px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Roboto', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: white;
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    .card-btn:hover {
+      background: #f8f9fa;
+      border-color: #1a73e8;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .card-btn-primary {
+      background: #1a73e8;
+      color: white;
+      border-color: #1a73e8;
+    }
+
+    .card-btn-primary:hover {
+      background: #1765cc;
+      box-shadow: 0 2px 6px rgba(26, 115, 232, 0.3);
+    }
+
+    /* Icon Colors */
+    .icon-blue {
+      background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%);
+      color: #1a73e8;
+    }
+
+    .icon-green {
+      background: linear-gradient(135deg, #e6f4ea 0%, #ceead6 100%);
+      color: #1e8e3e;
+    }
+
+    .icon-orange {
+      background: linear-gradient(135deg, #fef7e0 0%, #feefc3 100%);
+      color: #ea8600;
+    }
+
+    .icon-purple {
+      background: linear-gradient(135deg, #f3e8fd 0%, #e9d5ff 100%);
+      color: #9334e6;
+    }
+
+    .icon-red {
+      background: linear-gradient(135deg, #fce8e6 0%, #fad2cf 100%);
+      color: #c5221f;
+    }
+
+    .icon-teal {
+      background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+      color: #00897b;
+    }
+
+    .icon-indigo {
+      background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+      color: #3949ab;
+    }
+
+    .icon-pink {
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+      color: #c2185b;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: white;
+      border: 2px dashed #dadce0;
+      border-radius: 12px;
+      padding: 48px 24px;
+      text-align: center;
+      color: #5f6368;
+    }
+
+    .empty-state-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8eaed 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .empty-state-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .empty-state-description {
+      font-size: 14px;
+      color: #5f6368;
+      margin-bottom: 24px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .empty-state-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Roboto', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .empty-state-btn:hover {
+      background: #1765cc;
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+    }
+
+    .empty-state-btn[style*="background: #34a853"]:hover {
+      background: #2d8e47 !important;
+      box-shadow: 0 2px 8px rgba(52, 168, 83, 0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .template-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <div class="user-avatar">JD</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item active">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item">Templates Library</a>
+      <a href="app-stage-review.html" class="nav-item">Stage & Review</a>
+      <a href="app-rules-filters.html" class="nav-item">Rules & Filters</a>
+      <a href="app-launch-status.html" class="nav-item">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="nav-item">Manage Properties</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-title">Playbook Library</div>
+      <div class="hero-subtitle">Choose from 8 battle-tested playbook templates for multifamily Google Ads campaigns. Each template includes complete campaign structures, best practices, and optimization strategies.</div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Playbooks Available</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Active Deployments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">38</div>
+          <div class="stat-label">Campaign Templates</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">$3-25K</div>
+          <div class="stat-label">Budget Range/Month</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions Bar -->
+  <div style="background: white; border-bottom: 1px solid #dadce0; padding: 24px; position: sticky; top: 121px; z-index: 50;">
+    <div style="max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <div style="font-family: 'Google Sans', sans-serif; font-size: 16px; font-weight: 500; color: #202124; margin-bottom: 4px;">Ready to build your next campaign?</div>
+        <div style="font-size: 13px; color: #5f6368;">Start with a template or build from scratch</div>
+      </div>
+      <div style="display: flex; gap: 12px;">
+        <a href="app-playbook-editor.html?mode=new" class="header-btn header-btn-primary" style="text-decoration: none;">
+          <span class="material-icons" style="font-size: 18px;">add_circle</span>
+          Create New Playbook
+        </a>
+        <button class="header-btn header-btn-secondary" id="importPlaybookBtnTop">
+          <span class="material-icons" style="font-size: 18px;">upload_file</span>
+          Import Playbook
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Your Templates Section -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Your Templates</div>
+          <div class="section-subtitle">Custom playbooks you've created or customized for your properties</div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state">
+        <div class="empty-state-icon">📋</div>
+        <div class="empty-state-title">No Custom Templates Yet</div>
+        <div class="empty-state-description">
+          Create your first custom playbook template by starting from scratch or customizing one of our pre-built playbooks below.
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; align-items: center;">
+          <a href="app-playbook-editor.html" class="empty-state-btn">
+            <span>+ New Playbook</span>
+          </a>
+          <a href="#" class="empty-state-btn" id="importPlaybookBtn" style="background: #34a853;">
+            <span>📥 Import Playbook</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Playbooks Library -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Playbooks Library</div>
+          <div class="section-subtitle">Battle-tested playbook templates for different property types and business goals</div>
+        </div>
+      </div>
+
+      <div class="template-grid">
+        <!-- MF Stabilized Standard (Class B) -->
+        <div class="template-card" onclick="window.location.href='app-playbook-editor.html?template=mf-stabilized-standard'">
+          <div class="template-header">
+            <div class="template-icon icon-blue">🏢</div>
+            <div>
+              <div class="template-category">Most Popular</div>
+              <div class="template-title">MF Stabilized Standard (Class B)</div>
+            </div>
+          </div>
+          <div class="template-use-case">
+            Your bread & butter. Properties at 85-90% occupancy, steady-state operations with moderate budgets. Maintain consistent lease pipeline with balanced CPA targeting.
+          </div>
+          <div class="template-metrics">
+            <div class="metric">
+              <div class="metric-label">Target CPA</div>
+              <div class="metric-value">$200-$350</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Budget</div>
+              <div class="metric-value">$3K-$8K</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Leases</div>
+              <div class="metric-value">15-20</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Campaigns</div>
+              <div class="metric-value">5 Types</div>
+            </div>
+          </div>
+          <div class="template-tags">
+            <span class="tag">Brand Protection</span>
+            <span class="tag">Non-Brand Core</span>
+            <span class="tag">Remarketing</span>
+            <span class="tag">Competitor</span>
+          </div>
+          <div class="card-actions">
+            <a href="app-playbook-editor.html?template=mf-stabilized-standard" class="card-btn card-btn-primary" onclick="event.stopPropagation();">
+              <span style="font-size: 14px;">✏️</span>
+              Edit Template
+            </a>
+            <button class="card-btn" onclick="event.stopPropagation(); alert('Duplicate functionality coming soon!');">
+              <span style="font-size: 14px;">📋</span>
+              Duplicate
+            </button>
+          </div>
+        </div>
+
+        <!-- MF Stabilized Luxury (Class A) -->
+        <div class="template-card" onclick="window.location.href='app-playbook-editor.html?template=mf-stabilized-luxury'">
+          <div class="template-header">
+            <div class="template-icon icon-purple">👑</div>
+            <div>
+              <div class="template-category">Premium</div>
+              <div class="template-title">MF Stabilized Luxury (Class A)</div>
+            </div>
+          </div>
+          <div class="template-use-case">
+            Premium properties at 90%+ occupancy with high CPA tolerance. Quality over volume strategy focusing on affluent demographics and consultative approach.
+          </div>
+          <div class="template-metrics">
+            <div class="metric">
+              <div class="metric-label">Target CPA</div>
+              <div class="metric-value">$400-$700</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Budget</div>
+              <div class="metric-value">$5K-$15K</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Leases</div>
+              <div class="metric-value">10-15</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Campaigns</div>
+              <div class="metric-value">6 Types</div>
+            </div>
+          </div>
+          <div class="template-tags">
+            <span class="tag tag-purple">Luxury Intent</span>
+            <span class="tag tag-purple">Concierge</span>
+            <span class="tag tag-purple">YouTube</span>
+          </div>
+          <div class="card-actions">
+            <a href="app-playbook-editor.html?template=mf-stabilized-luxury" class="card-btn card-btn-primary" onclick="event.stopPropagation();">
+              <span style="font-size: 14px;">✏️</span>
+              Edit Template
+            </a>
+            <button class="card-btn" onclick="event.stopPropagation(); alert('Duplicate functionality coming soon!');">
+              <span style="font-size: 14px;">📋</span>
+              Duplicate
+            </button>
+          </div>
+        </div>
+
+        <!-- MF Lease-Up Aggressive -->
+        <div class="template-card" onclick="window.location.href='app-playbook-editor.html?template=mf-lease-up'">
+          <div class="template-header">
+            <div class="template-icon icon-red">🚀</div>
+            <div>
+              <div class="template-category">High Velocity</div>
+              <div class="template-title">MF Lease-Up Aggressive</div>
+            </div>
+          </div>
+          <div class="template-use-case">
+            0-85% occupancy requiring maximum velocity. High budget allocation with aggressive specials to achieve 50-100+ leases in 6-12 months.
+          </div>
+          <div class="template-metrics">
+            <div class="metric">
+              <div class="metric-label">Target CPA</div>
+              <div class="metric-value">$150-$400</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Budget</div>
+              <div class="metric-value">$10K-$30K</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Leases</div>
+              <div class="metric-value">50-100+</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Campaigns</div>
+              <div class="metric-value">8 Types</div>
+            </div>
+          </div>
+          <div class="template-tags">
+            <span class="tag tag-red">NOW LEASING</span>
+            <span class="tag tag-red">Extreme Specials</span>
+            <span class="tag tag-red">Speed</span>
+          </div>
+          <div class="card-actions">
+            <a href="app-playbook-editor.html?template=mf-lease-up" class="card-btn card-btn-primary" onclick="event.stopPropagation();">
+              <span style="font-size: 14px;">✏️</span>
+              Edit Template
+            </a>
+            <button class="card-btn" onclick="event.stopPropagation(); alert('Duplicate functionality coming soon!');">
+              <span style="font-size: 14px;">📋</span>
+              Duplicate
+            </button>
+          </div>
+        </div>
+
+        <!-- MF Pre-Lease -->
+        <div class="template-card" onclick="window.location.href='app-playbook-editor.html?template=mf-pre-lease'">
+          <div class="template-header">
+            <div class="template-icon icon-orange">📅</div>
+            <div>
+              <div class="template-category">Pre-Delivery</div>
+              <div class="template-title">MF Pre-Lease</div>
+            </div>
+          </div>
+          <div class="template-use-case">
+            Property 3-12 months from delivery. Deposit collection phase focused on securing 100-300 pre-lease commitments before opening.
+          </div>
+          <div class="template-metrics">
+            <div class="metric">
+              <div class="metric-label">Target CPA</div>
+              <div class="metric-value">$100-$300</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Budget</div>
+              <div class="metric-value">$4K-$12K</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Target Deposits</div>
+              <div class="metric-value">100-300</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Campaigns</div>
+              <div class="metric-value">7 Types</div>
+            </div>
+          </div>
+          <div class="template-tags">
+            <span class="tag tag-orange">Opening Soon</span>
+            <span class="tag tag-orange">Reserve Now</span>
+            <span class="tag tag-orange">VIP</span>
+          </div>
+          <div class="card-actions">
+            <a href="app-playbook-editor.html?template=mf-pre-lease" class="card-btn card-btn-primary" onclick="event.stopPropagation();">
+              <span style="font-size: 14px;">✏️</span>
+              Edit Template
+            </a>
+            <button class="card-btn" onclick="event.stopPropagation(); alert('Duplicate functionality coming soon!');">
+              <span style="font-size: 14px;">📋</span>
+              Duplicate
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Housing Seasonal -->
+        <div class="template-card" onclick="window.location.href='app-playbook-editor.html?template=student-housing'">
+          <div class="template-header">
+            <div class="template-icon icon-green">🎓</div>
+            <div>
+              <div class="template-category">University-Adjacent</div>
+              <div class="template-title">Student Housing Seasonal</div>
+            </div>
+          </div>
+          <div class="template-use-case">
+            Properties near universities with highly seasonal leasing. Peak Jan-Mar window for Fall semester signups. By-the-bed leasing with roommate matching.
+          </div>
+          <div class="template-metrics">
+            <div class="metric">
+              <div class="metric-label">Target CPA</div>
+              <div class="metric-value">$150-$350</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Peak Budget</div>
+              <div class="metric-value">$6K-$20K</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Beds to Fill</div>
+              <div class="metric-value">100-500</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Campaigns</div>
+              <div class="metric-value">8 Types</div>
+            </div>
+          </div>
+          <div class="template-tags">
+            <span class="tag tag-green">By-the-Bed</span>
+            <span class="tag tag-green">Furnished</span>
+            <span class="tag tag-green">All-Inclusive</span>
+          </div>
+          <div class="card-actions">
+            <a href="app-playbook-editor.html?template=student-housing" class="card-btn card-btn-primary" onclick="event.stopPropagation();">
+              <span style="font-size: 14px;">✏️</span>
+              Edit Template
+            </a>
+            <button class="card-btn" onclick="event.stopPropagation(); alert('Duplicate functionality coming soon!');">
+              <span style="font-size: 14px;">📋</span>
+              Duplicate
+            </button>
+          </div>
+        </div>
+
+        <!-- Senior Housing 55+ -->
+        <div class="template-card" onclick="window.location.href='app-playbook-editor.html?template=senior-housing'">
+          <div class="template-header">
+            <div class="template-icon icon-teal">👴</div>
+            <div>
+              <div class="template-category">Active Adult</div>
+              <div class="template-title">Senior Housing 55+</div>
+            </div>
+          </div>
+          <div class="template-use-case">
+            Active adult 55+ communities for independent living. Longer decision cycles (90-180 days) with family involvement and consultative sales approach.
+          </div>
+          <div class="template-metrics">
+            <div class="metric">
+              <div class="metric-label">Target CPA</div>
+              <div class="metric-value">$300-$600</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Budget</div>
+              <div class="metric-value">$3K-$8K</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Annual Leases</div>
+              <div class="metric-value">20-40</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Campaigns</div>
+              <div class="metric-value">6 Types</div>
+            </div>
+          </div>
+          <div class="template-tags">
+            <span class="tag">55+ Active</span>
+            <span class="tag">Maintenance-Free</span>
+            <span class="tag">Independent</span>
+          </div>
+          <div class="card-actions">
+            <a href="app-playbook-editor.html?template=senior-housing" class="card-btn card-btn-primary" onclick="event.stopPropagation();">
+              <span style="font-size: 14px;">✏️</span>
+              Edit Template
+            </a>
+            <button class="card-btn" onclick="event.stopPropagation(); alert('Duplicate functionality coming soon!');">
+              <span style="font-size: 14px;">📋</span>
+              Duplicate
+            </button>
+          </div>
+        </div>
+
+        <!-- Affordable Housing LIHTC -->
+        <div class="template-card" onclick="window.location.href='app-playbook-editor.html?template=affordable-lihtc'">
+          <div class="template-header">
+            <div class="template-icon icon-indigo">🏘️</div>
+            <div>
+              <div class="template-category">Income-Restricted</div>
+              <div class="template-title">Affordable Housing LIHTC</div>
+            </div>
+          </div>
+          <div class="template-use-case">
+            Income-restricted properties (30-80% AMI) with LIHTC compliance. Focus on qualified tenants with transparent income verification and application support.
+          </div>
+          <div class="template-metrics">
+            <div class="metric">
+              <div class="metric-label">Target CPA</div>
+              <div class="metric-value">$100-$250</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Budget</div>
+              <div class="metric-value">$2K-$6K</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Applications</div>
+              <div class="metric-value">30-60/mo</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Campaigns</div>
+              <div class="metric-value">5 Types</div>
+            </div>
+          </div>
+          <div class="template-tags">
+            <span class="tag">Income-Based</span>
+            <span class="tag">LIHTC</span>
+            <span class="tag">Fair Housing</span>
+          </div>
+          <div class="card-actions">
+            <a href="app-playbook-editor.html?template=affordable-lihtc" class="card-btn card-btn-primary" onclick="event.stopPropagation();">
+              <span style="font-size: 14px;">✏️</span>
+              Edit Template
+            </a>
+            <button class="card-btn" onclick="event.stopPropagation(); alert('Duplicate functionality coming soon!');">
+              <span style="font-size: 14px;">📋</span>
+              Duplicate
+            </button>
+          </div>
+        </div>
+
+        <!-- MF Recovery -->
+        <div class="template-card" onclick="window.location.href='app-playbook-editor.html?template=mf-recovery'">
+          <div class="template-header">
+            <div class="template-icon icon-pink">⚡</div>
+            <div>
+              <div class="template-category">Crisis Mode</div>
+              <div class="template-title">MF Recovery - Distressed</div>
+            </div>
+          </div>
+          <div class="template-use-case">
+            Properties under 85% occupancy requiring urgent recovery. Extreme specials, reputation management, and maximum velocity tactics to reach stabilization.
+          </div>
+          <div class="template-metrics">
+            <div class="metric">
+              <div class="metric-label">Target CPA</div>
+              <div class="metric-value">$150-$350</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Crisis Budget</div>
+              <div class="metric-value">$8K-$25K</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Monthly Leases</div>
+              <div class="metric-value">15-25+</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Campaigns</div>
+              <div class="metric-value">8 Types</div>
+            </div>
+          </div>
+          <div class="template-tags">
+            <span class="tag tag-red">New Management</span>
+            <span class="tag tag-red">2 Months Free</span>
+            <span class="tag tag-red">Reputation Fix</span>
+          </div>
+          <div class="card-actions">
+            <a href="app-playbook-editor.html?template=mf-recovery" class="card-btn card-btn-primary" onclick="event.stopPropagation();">
+              <span style="font-size: 14px;">✏️</span>
+              Edit Template
+            </a>
+            <button class="card-btn" onclick="event.stopPropagation(); alert('Duplicate functionality coming soon!');">
+              <span style="font-size: 14px;">📋</span>
+              Duplicate
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll behavior
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Template card interactions
+    document.querySelectorAll('.template-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-6px)';
+      });
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    });
+
+    // Import Playbook handler
+    document.getElementById('importPlaybookBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      // Create hidden file input
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = '.json,.yaml,.yml';
+      fileInput.style.display = 'none';
+
+      fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          alert(`Importing playbook: ${file.name}\n\nThis would process and import the playbook configuration.`);
+          // Here you would handle the actual file import
+        }
+      });
+
+      document.body.appendChild(fileInput);
+      fileInput.click();
+      document.body.removeChild(fileInput);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playbook Templates - HELIX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    /* Reuse header styles from editor */
+    .app-header {
+      height: 64px;
+      background: #fff;
+      border-bottom: 1px solid #dadce0;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-right: 32px;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #174ea6 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .app-logo-text {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .app-nav {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .app-nav-item {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #5f6368;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .app-nav-item:hover {
+      background: #f1f3f4;
+      color: #202124;
+    }
+
+    .app-nav-item.active {
+      background: #e8f0fe;
+      color: #1967d2;
+    }
+
+    .app-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-header {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-header-primary {
+      background: #1a73e8;
+      color: #fff;
+      box-shadow: 0 1px 2px 0 rgba(60,64,67,.3);
+    }
+
+    .btn-header-primary:hover {
+      background: #1967d2;
+      box-shadow: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+    }
+
+    /* Main Container */
+    .main-container {
+      margin-top: 64px;
+      min-height: calc(100vh - 64px);
+    }
+
+    /* Page Header */
+    .page-header {
+      background: #fff;
+      border-bottom: 1px solid #dadce0;
+      padding: 32px 48px;
+    }
+
+    .page-header-content {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    /* Filters Bar */
+    .filters-bar {
+      background: #fff;
+      border-bottom: 1px solid #dadce0;
+      padding: 16px 48px;
+    }
+
+    .filters-content {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      color: #5f6368;
+      font-weight: 500;
+    }
+
+    .filter-select {
+      padding: 8px 32px 8px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #202124;
+      background: #fff;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .filter-select:hover {
+      border-color: #5f6368;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      color: #5f6368;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px 10px 40px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #202124;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 1px #1a73e8;
+    }
+
+    /* Content Area */
+    .content-area {
+      padding: 32px 48px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Category Sections */
+    .category-section {
+      margin-bottom: 48px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .category-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .category-icon {
+      width: 24px;
+      height: 24px;
+      color: #1a73e8;
+    }
+
+    .category-count {
+      font-size: 14px;
+      color: #5f6368;
+      font-weight: 400;
+    }
+
+    .view-all-btn {
+      padding: 8px 16px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      background: #fff;
+      color: #1967d2;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .view-all-btn:hover {
+      background: #f8f9fa;
+      border-color: #1967d2;
+    }
+
+    /* Template Cards Grid */
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .template-card {
+      background: #fff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .template-card:hover {
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+      border-color: #1a73e8;
+    }
+
+    .template-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .template-card-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    .template-card-type {
+      font-size: 12px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    .template-card-menu {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .template-card-menu:hover {
+      background: #f8f9fa;
+    }
+
+    .template-card-description {
+      font-size: 14px;
+      color: #5f6368;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .template-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: #5f6368;
+    }
+
+    .meta-icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .template-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid #f1f3f4;
+    }
+
+    .template-badge {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge-standard {
+      background: #e8f0fe;
+      color: #1967d2;
+    }
+
+    .badge-popular {
+      background: #fef7e0;
+      color: #ea8600;
+    }
+
+    .badge-new {
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    .template-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-icon:hover {
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    .btn-add {
+      padding: 6px 16px;
+      border-radius: 4px;
+      border: none;
+      background: #1a73e8;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-add:hover {
+      background: #1967d2;
+    }
+
+    /* Stats Banner */
+    .stats-banner {
+      background: linear-gradient(135deg, #1a73e8 0%, #174ea6 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stats-content {
+      flex: 1;
+    }
+
+    .stats-title {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .stats-subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .empty-state-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      color: #dadce0;
+    }
+
+    .empty-state-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .empty-state-text {
+      font-size: 14px;
+      color: #5f6368;
+      margin-bottom: 24px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .modal-header {
+      padding: 24px;
+      border-bottom: 1px solid #dadce0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #5f6368;
+      border-radius: 50%;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: #f8f9fa;
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-section {
+      margin-bottom: 24px;
+    }
+
+    .modal-section-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .modal-text {
+      font-size: 14px;
+      color: #202124;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .modal-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .modal-list li {
+      padding: 8px 0;
+      font-size: 14px;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-list li::before {
+      content: '•';
+      color: #1a73e8;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn-modal {
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-modal-secondary {
+      background: #fff;
+      color: #5f6368;
+      border: 1px solid #dadce0;
+    }
+
+    .btn-modal-secondary:hover {
+      background: #f8f9fa;
+    }
+
+    .btn-modal-primary {
+      background: #1a73e8;
+      color: #fff;
+    }
+
+    .btn-modal-primary:hover {
+      background: #1967d2;
+    }
+  </style>
+</head>
+<body>
+  <!-- App Header -->
+  <div class="app-header">
+    <div class="app-logo">
+      <div class="app-logo-icon">H</div>
+      <span class="app-logo-text">HELIX Playbook</span>
+    </div>
+
+    <nav class="app-nav">
+      <a href="app-playbook-templates.html" class="app-nav-item active">Templates</a>
+      <a href="app-playbook-editor.html" class="app-nav-item">Editor</a>
+      <a href="app-stage-review.html" class="app-nav-item">Stage & Review</a>
+      <a href="app-launch-status.html" class="app-nav-item">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="app-nav-item">Knowledge Graph</a>
+      <a href="app-rules-filters.html" class="app-nav-item">Rules & Filters</a>
+    </nav>
+
+    <div class="app-header-actions">
+      <button class="btn-header btn-header-primary" id="newPlaybookBtn">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        New Playbook
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-header-content">
+        <h1 class="page-title">Playbook Templates</h1>
+        <p class="page-subtitle">Pre-built, optimized templates for standard multifamily properties. Browse, preview, and add to your playbooks.</p>
+      </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filters-bar">
+      <div class="filters-content">
+        <div class="filter-group">
+          <span class="filter-label">Category:</span>
+          <select class="filter-select" id="categoryFilter">
+            <option value="all">All Templates</option>
+            <option value="campaign">Campaigns</option>
+            <option value="adgroup">Ad Groups</option>
+            <option value="keyword">Keywords</option>
+            <option value="ad">Ad Copy</option>
+            <option value="extension">Extensions</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Property Type:</span>
+          <select class="filter-select" id="propertyTypeFilter">
+            <option value="standard">Standard (Class B)</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input type="text" class="search-input" placeholder="Search templates..." id="searchInput">
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <!-- Stats Banner -->
+      <div class="stats-banner">
+        <div class="stats-content">
+          <div class="stats-title">38 Ready-to-Use Templates</div>
+          <div class="stats-subtitle">Optimized for standard multifamily properties • Last updated January 2026</div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Campaign Templates</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">10</div>
+              <div class="stat-label">Ad Group Templates</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">16</div>
+              <div class="stat-label">Asset Templates</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign Templates Section -->
+      <div class="category-section">
+        <div class="category-header">
+          <div>
+            <div class="category-title">
+              <svg class="category-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              Campaign Templates
+              <span class="category-count">(12 templates)</span>
+            </div>
+          </div>
+          <button class="view-all-btn">View all</button>
+        </div>
+
+        <div class="templates-grid">
+          <!-- Brand Campaign -->
+          <div class="template-card" data-template="brand-campaign">
+            <div class="template-card-header">
+              <div>
+                <div class="template-card-title">Brand Protection Campaign</div>
+                <div class="template-card-type">Campaign • Standard</div>
+              </div>
+              <button class="template-card-menu">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="template-card-description">
+              Complete brand search campaign with exact and phrase match ad groups. Protects property name searches with low CPA, high-intent keywords.
+            </div>
+            <div class="template-card-meta">
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+                2 Ad Groups
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                </svg>
+                30 Keywords
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+                6 RSAs
+              </div>
+            </div>
+            <div class="template-card-footer">
+              <div class="template-badge badge-popular">Most Popular</div>
+              <div class="template-actions">
+                <button class="btn-icon" title="Preview">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <button class="btn-add">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Non-Brand Core Campaign -->
+          <div class="template-card" data-template="nonbrand-core">
+            <div class="template-card-header">
+              <div>
+                <div class="template-card-title">Non-Brand Core Campaign</div>
+                <div class="template-card-type">Campaign • Standard</div>
+              </div>
+              <button class="template-card-menu">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="template-card-description">
+              Comprehensive generic search campaign with 10 ad groups organized by bedroom count, amenities, and neighborhoods. Captures 70-80% of search volume.
+            </div>
+            <div class="template-card-meta">
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+                10 Ad Groups
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                </svg>
+                240 Keywords
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+                32 RSAs
+              </div>
+            </div>
+            <div class="template-card-footer">
+              <div class="template-badge badge-standard">Recommended</div>
+              <div class="template-actions">
+                <button class="btn-icon" title="Preview">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <button class="btn-add">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Display Remarketing Campaign -->
+          <div class="template-card">
+            <div class="template-card-header">
+              <div>
+                <div class="template-card-title">Display Remarketing Campaign</div>
+                <div class="template-card-type">Campaign • Standard</div>
+              </div>
+              <button class="template-card-menu">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="template-card-description">
+              Re-engage website visitors with targeted display ads. Includes audience segments for all visitors, floor plan viewers, and high-intent users.
+            </div>
+            <div class="template-card-meta">
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+                1 Ad Group
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                3 Audiences
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                5 Display Ads
+              </div>
+            </div>
+            <div class="template-card-footer">
+              <div class="template-badge badge-standard">Standard</div>
+              <div class="template-actions">
+                <button class="btn-icon" title="Preview">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <button class="btn-add">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ad Group Templates Section -->
+      <div class="category-section">
+        <div class="category-header">
+          <div>
+            <div class="category-title">
+              <svg class="category-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+              </svg>
+              Ad Group Templates
+              <span class="category-count">(10 templates)</span>
+            </div>
+          </div>
+          <button class="view-all-btn">View all</button>
+        </div>
+
+        <div class="templates-grid">
+          <!-- Generic Intent -->
+          <div class="template-card">
+            <div class="template-card-header">
+              <div>
+                <div class="template-card-title">Generic Intent</div>
+                <div class="template-card-type">Ad Group • Standard</div>
+              </div>
+              <button class="template-card-menu">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="template-card-description">
+              High-volume generic apartment searches. Captures "apartments for rent", "apartments near me", and location-based queries.
+            </div>
+            <div class="template-card-meta">
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                </svg>
+                40 Keywords
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+                4 RSAs
+              </div>
+            </div>
+            <div class="template-card-footer">
+              <div class="template-badge badge-popular">High Volume</div>
+              <div class="template-actions">
+                <button class="btn-icon" title="Preview">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <button class="btn-add">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1 Bedroom -->
+          <div class="template-card">
+            <div class="template-card-header">
+              <div>
+                <div class="template-card-title">1 Bedroom Apartments</div>
+                <div class="template-card-type">Ad Group • Standard</div>
+              </div>
+              <button class="template-card-menu">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="template-card-description">
+              Complete ad group for 1BR searches with phrase, exact, and modified broad match keywords. Includes pricing and availability messaging.
+            </div>
+            <div class="template-card-meta">
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                </svg>
+                30 Keywords
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+                4 RSAs
+              </div>
+            </div>
+            <div class="template-card-footer">
+              <div class="template-badge badge-standard">Standard</div>
+              <div class="template-actions">
+                <button class="btn-icon" title="Preview">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <button class="btn-add">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pet Friendly -->
+          <div class="template-card">
+            <div class="template-card-header">
+              <div>
+                <div class="template-card-title">Pet-Friendly Apartments</div>
+                <div class="template-card-type">Ad Group • Standard</div>
+              </div>
+              <button class="template-card-menu">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="template-card-description">
+              Target renters with pets. Includes dog-friendly, cat-friendly, pet deposit, and pet policy keywords with pet-focused ad copy.
+            </div>
+            <div class="template-card-meta">
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                </svg>
+                20 Keywords
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+                3 RSAs
+              </div>
+            </div>
+            <div class="template-card-footer">
+              <div class="template-badge badge-standard">Standard</div>
+              <div class="template-actions">
+                <button class="btn-icon" title="Preview">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <button class="btn-add">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asset Templates Section -->
+      <div class="category-section">
+        <div class="category-header">
+          <div>
+            <div class="category-title">
+              <svg class="category-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+              </svg>
+              Asset Templates
+              <span class="category-count">(16 templates)</span>
+            </div>
+          </div>
+          <button class="view-all-btn">View all</button>
+        </div>
+
+        <div class="templates-grid">
+          <!-- Brand RSA -->
+          <div class="template-card">
+            <div class="template-card-header">
+              <div>
+                <div class="template-card-title">Brand RSA - High Performance</div>
+                <div class="template-card-type">Ad Copy • Standard</div>
+              </div>
+              <button class="template-card-menu">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="template-card-description">
+              Proven brand ad with multiple headline and description variations. Emphasizes availability, virtual tours, and special offers.
+            </div>
+            <div class="template-card-meta">
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                </svg>
+                15 Headlines
+              </div>
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                4 Descriptions
+              </div>
+            </div>
+            <div class="template-card-footer">
+              <div class="template-badge badge-popular">High CTR</div>
+              <div class="template-actions">
+                <button class="btn-icon" title="Preview">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <button class="btn-add">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sitelinks -->
+          <div class="template-card">
+            <div class="template-card-header">
+              <div>
+                <div class="template-card-title">Standard Sitelink Set</div>
+                <div class="template-card-type">Extension • Standard</div>
+              </div>
+              <button class="template-card-menu">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="template-card-description">
+              Four essential sitelinks: Floor Plans, Amenities, Virtual Tour, Contact Us. Optimized descriptions included for each link.
+            </div>
+            <div class="template-card-meta">
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                </svg>
+                4 Sitelinks
+              </div>
+            </div>
+            <div class="template-card-footer">
+              <div class="template-badge badge-standard">Essential</div>
+              <div class="template-actions">
+                <button class="btn-icon" title="Preview">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <button class="btn-add">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Callouts -->
+          <div class="template-card">
+            <div class="template-card-header">
+              <div>
+                <div class="template-card-title">Callout Extension Pack</div>
+                <div class="template-card-type">Extension • Standard</div>
+              </div>
+              <button class="template-card-menu">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="template-card-description">
+              High-performing callouts highlighting key property features: Pet-Friendly, In-Unit W/D, Pool, Parking, 24/7 Maintenance, and more.
+            </div>
+            <div class="template-card-meta">
+              <div class="meta-item">
+                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+                8 Callouts
+              </div>
+            </div>
+            <div class="template-card-footer">
+              <div class="template-badge badge-standard">Standard</div>
+              <div class="template-actions">
+                <button class="btn-icon" title="Preview">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <button class="btn-add">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template Preview Modal -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Template Preview: Brand Protection Campaign</div>
+        <button class="modal-close" id="closePreviewModal">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <div class="modal-section-title">Overview</div>
+          <p class="modal-text">Complete brand search campaign with exact and phrase match ad groups. Protects property name searches with low CPA, high-intent keywords.</p>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">What's Included</div>
+          <ul class="modal-list">
+            <li>2 Ad Groups (Brand Exact, Brand Phrase)</li>
+            <li>30 Property name keywords with all match types</li>
+            <li>6 RSAs optimized for brand protection</li>
+            <li>Complete extension set (sitelinks, callouts, call, location)</li>
+            <li>Remarketing audience setup</li>
+            <li>Budget allocation (20% of total)</li>
+          </ul>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Best Practices</div>
+          <ul class="modal-list">
+            <li>Use exact match for property name to maintain low CPA</li>
+            <li>Allocate 15-25% of total campaign budget</li>
+            <li>Always use location extensions</li>
+            <li>Set up remarketing for brand searchers</li>
+            <li>Monitor competitor impression share</li>
+          </ul>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Recommended For</div>
+          <ul class="modal-list">
+            <li>Standard (Class B) conventional apartments</li>
+            <li>Properties in competitive markets</li>
+            <li>Stabilized properties with established brand</li>
+            <li>Properties with 15%+ branded search volume</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal btn-modal-secondary" id="cancelPreview">Close</button>
+        <button class="btn-modal btn-modal-primary">Add to Playbook</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Preview Modal
+      const previewModal = document.getElementById('previewModal');
+      const closePreviewModal = document.getElementById('closePreviewModal');
+      const cancelPreview = document.getElementById('cancelPreview');
+      const previewBtns = document.querySelectorAll('.btn-icon[title="Preview"]');
+
+      previewBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          previewModal.classList.add('active');
+        });
+      });
+
+      closePreviewModal.addEventListener('click', () => {
+        previewModal.classList.remove('active');
+      });
+
+      cancelPreview.addEventListener('click', () => {
+        previewModal.classList.remove('active');
+      });
+
+      previewModal.addEventListener('click', (e) => {
+        if (e.target === previewModal) {
+          previewModal.classList.remove('active');
+        }
+      });
+
+      // Add template buttons
+      const addBtns = document.querySelectorAll('.btn-add');
+      addBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const card = this.closest('.template-card');
+          const title = card.querySelector('.template-card-title').textContent;
+          alert(`Template "${title}" added to playbook successfully!`);
+        });
+      });
+
+      // Search functionality
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const cards = document.querySelectorAll('.template-card');
+
+        cards.forEach(card => {
+          const title = card.querySelector('.template-card-title').textContent.toLowerCase();
+          const desc = card.querySelector('.template-card-description').textContent.toLowerCase();
+
+          if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+
+      // Filter functionality
+      const categoryFilter = document.getElementById('categoryFilter');
+      categoryFilter.addEventListener('change', function() {
+        console.log('Filter by category:', this.value);
+        // In real implementation, would filter templates by category
+      });
+
+      // New Playbook button
+      const newPlaybookBtn = document.getElementById('newPlaybookBtn');
+      newPlaybookBtn.addEventListener('click', () => {
+        window.location.href = 'app-playbook-editor.html';
+      });
+
+      // Template card clicks
+      const templateCards = document.querySelectorAll('.template-card');
+      templateCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          // Only trigger if not clicking on buttons
+          if (!e.target.closest('button')) {
+            previewModal.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

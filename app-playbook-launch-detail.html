@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playbook Launch Details - HELIX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Main Container */
+    .main-container {
+      margin-top: 120px;
+      padding: 32px 48px;
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Page Header */
+    .page-header {
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-button {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid #dadce0;
+      background: white;
+      color: #5f6368;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .back-button:hover {
+      background: #f8f9fa;
+    }
+
+    .page-title-section {
+      flex: 1;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      background: linear-gradient(135deg, #1a73e8 0%, #174ea6 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-banner.complete {
+      background: linear-gradient(135deg, #1e8e3e 0%, #188038 100%);
+    }
+
+    .status-content {
+      flex: 1;
+    }
+
+    .status-title {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Section */
+    .timeline-section {
+      background: #fff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-icon {
+      width: 24px;
+      height: 24px;
+      color: #1a73e8;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 500;
+      color: #1a73e8;
+    }
+
+    /* Details Table */
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .details-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5f6368;
+      text-transform: uppercase;
+      border-bottom: 2px solid #f1f3f4;
+      background: #f8f9fa;
+    }
+
+    .details-table td {
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #202124;
+      border-bottom: 1px solid #f1f3f4;
+    }
+
+    .details-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .tag-value {
+      font-family: 'Roboto Mono', monospace;
+      background: #e8f0fe;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #1967d2;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-success {
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    .status-processing {
+      background: #e8f0fe;
+      color: #1967d2;
+    }
+
+    /* Property Link */
+    .property-link {
+      text-decoration: none;
+      color: #1a73e8;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .property-link:hover {
+      color: #1765cc;
+      text-decoration: underline;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn-action {
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-action-outline {
+      background: #fff;
+      color: #5f6368;
+      border: 1px solid #dadce0;
+    }
+
+    .btn-action-outline:hover {
+      background: #f8f9fa;
+    }
+
+    .btn-action-primary {
+      background: #1a73e8;
+      color: #fff;
+    }
+
+    .btn-action-primary:hover {
+      background: #1967d2;
+    }
+
+    /* Info Banner */
+    .info-banner {
+      background: #e8f0fe;
+      border-left: 4px solid #1a73e8;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .info-icon {
+      width: 20px;
+      height: 20px;
+      color: #1a73e8;
+      flex-shrink: 0;
+    }
+
+    .info-text {
+      font-size: 14px;
+      color: #174ea6;
+      line-height: 1.5;
+    }
+
+    /* Rule Card */
+    .rule-card {
+      background: #f8f9fa;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #1a73e8;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .rule-header {
+      font-size: 14px;
+      font-weight: 600;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .rule-condition {
+      font-size: 13px;
+      color: #5f6368;
+      margin-bottom: 4px;
+    }
+
+    .rule-keyword {
+      color: #1a73e8;
+      font-weight: 600;
+    }
+
+    .rule-action {
+      font-size: 13px;
+      color: #5f6368;
+      padding-left: 16px;
+    }
+
+    /* Campaign Structure */
+    .campaign-structure {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .campaign-box {
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 20px;
+      background: #f8f9fa;
+    }
+
+    .campaign-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .campaign-box-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #202124;
+    }
+
+    .campaign-box-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: #e8f0fe;
+      color: #1967d2;
+      font-weight: 500;
+    }
+
+    .campaign-box-content {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .campaign-box-detail {
+      font-size: 13px;
+      color: #5f6368;
+    }
+
+    .campaign-box-detail strong {
+      color: #202124;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tag Cloud */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-chip {
+      background: #e8f0fe;
+      color: #1967d2;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Roboto Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+  <!-- App Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <div class="user-avatar">JD</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item">Templates Library</a>
+      <a href="app-stage-review.html" class="nav-item">Stage & Review</a>
+      <a href="app-rules-filters.html" class="nav-item">Rules & Filters</a>
+      <a href="app-launch-status.html" class="nav-item active">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="nav-item">Manage Properties</a>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <a href="app-launch-status.html" class="back-button">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Back to Launch Status
+      </a>
+      <div class="page-title-section">
+        <h1 class="page-title">MF Standard - Search Playbook</h1>
+        <p class="page-subtitle">Multifamily Housing • Google Ads Search Network • Deploying to 3 properties</p>
+      </div>
+    </div>
+
+    <!-- Status Banner -->
+    <div class="status-banner" id="statusBanner">
+      <div class="status-content">
+        <div class="status-title">
+          <span class="spinner"></span>
+          Deployment In Progress
+        </div>
+        <div class="status-subtitle">
+          Deploying to 3 properties • 2 completed, 1 in progress • Started 5 minutes ago
+        </div>
+      </div>
+    </div>
+
+    <!-- Aggregate Deployment Summary -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+        </svg>
+        Aggregate Deployment Summary
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Properties</div>
+          <div class="stat-value">3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Campaigns</div>
+          <div class="stat-value" id="totalCampaigns">4 / 6</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Ad Groups</div>
+          <div class="stat-value" id="totalAdGroups">24 / 36</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Keywords</div>
+          <div class="stat-value" id="totalKeywords">540 / 810</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Ads</div>
+          <div class="stat-value" id="totalAds">76 / 114</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Extensions</div>
+          <div class="stat-value" id="totalExtensions">20 / 30</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Conversions</div>
+          <div class="stat-value" id="totalConversions">6 / 9</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Budget</div>
+          <div class="stat-value">$670/day</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Playbook Configuration -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        Playbook Configuration
+      </div>
+
+      <table class="details-table">
+        <thead>
+          <tr>
+            <th>Configuration</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Playbook Name</strong></td>
+            <td>MF Standard - Search Playbook</td>
+          </tr>
+          <tr>
+            <td><strong>Industry Vertical</strong></td>
+            <td>Multifamily Housing / Real Estate</td>
+          </tr>
+          <tr>
+            <td><strong>Campaign Platform</strong></td>
+            <td>Google Ads - Search Network</td>
+          </tr>
+          <tr>
+            <td><strong>Description</strong></td>
+            <td>Comprehensive search campaign playbook for multifamily housing properties. Includes brand protection, non-brand acquisition strategies optimized for apartment communities.</td>
+          </tr>
+          <tr>
+            <td><strong>Campaign Types</strong></td>
+            <td>2 campaigns per property (Brand Protection, Non-Brand Core)</td>
+          </tr>
+          <tr>
+            <td><strong>Ad Groups per Property</strong></td>
+            <td>12 ad groups (2 in Brand, 10 in Non-Brand)</td>
+          </tr>
+          <tr>
+            <td><strong>Knowledge Graph Tags</strong></td>
+            <td>15 tags configured (property_name, city, state, budget, target_cpa, phone_number, website_url, etc.)</td>
+          </tr>
+          <tr>
+            <td><strong>Conditional Logic Rules</strong></td>
+            <td>5 rules configured (Budget threshold, Location-based, Property type, Amenity-based, Market competition)</td>
+          </tr>
+          <tr>
+            <td><strong>Created Date</strong></td>
+            <td>December 15, 2025</td>
+          </tr>
+          <tr>
+            <td><strong>Last Modified</strong></td>
+            <td>January 20, 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Property Deployment Status -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+        </svg>
+        Property Deployment Status
+      </div>
+
+      <table class="details-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Location</th>
+            <th>Budget</th>
+            <th>Campaigns</th>
+            <th>Ad Groups</th>
+            <th>Keywords</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <a href="app-property-launch-detail.html?property=juniper" class="property-link">
+                <strong>Juniper Apartments</strong>
+              </a>
+            </td>
+            <td>Charlotte, NC</td>
+            <td>$200/day</td>
+            <td>2</td>
+            <td>12</td>
+            <td>270</td>
+            <td>
+              <span class="status-indicator status-success">
+                <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Complete
+              </span>
+            </td>
+            <td>
+              <a href="app-property-launch-detail.html?property=juniper" class="property-link">View Details</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="app-property-launch-detail.html?property=oakridge" class="property-link">
+                <strong>Oak Ridge Commons</strong>
+              </a>
+            </td>
+            <td>Dallas, TX</td>
+            <td>$250/day</td>
+            <td>2</td>
+            <td>12</td>
+            <td>270</td>
+            <td>
+              <span class="status-indicator status-success">
+                <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Complete
+              </span>
+            </td>
+            <td>
+              <a href="app-property-launch-detail.html?property=oakridge" class="property-link">View Details</a>
+            </td>
+          </tr>
+          <tr id="parkviewRow">
+            <td>
+              <a href="app-property-launch-detail.html?property=parkview" class="property-link">
+                <strong>Parkview Estates</strong>
+              </a>
+            </td>
+            <td>Houston, TX</td>
+            <td>$220/day</td>
+            <td>2</td>
+            <td>12</td>
+            <td>180 / 270</td>
+            <td>
+              <span class="status-indicator status-processing">
+                <div class="spinner" style="width: 12px; height: 12px; border-width: 2px; border-color: rgba(25,103,210,0.3); border-top-color: #1967d2;"></div>
+                In Progress
+              </span>
+            </td>
+            <td>
+              <a href="app-property-launch-detail.html?property=parkview" class="property-link">View Details</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Campaign Structure -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+        </svg>
+        Campaign Structure Template
+      </div>
+
+      <div class="campaign-structure">
+        <div class="campaign-box">
+          <div class="campaign-box-header">
+            <div class="campaign-box-title">Campaign 1: Brand Protection</div>
+            <div class="campaign-box-badge">20% Budget</div>
+          </div>
+          <div class="campaign-box-content">
+            <div class="campaign-box-detail">
+              <strong>Naming Format</strong>
+              MF | Search | Brand | [property_name]
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Bid Strategy</strong>
+              Target CPA - [target_cpa]
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Ad Groups</strong>
+              2 ad groups (Exact Match, Phrase Match)
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Keywords per Property</strong>
+              30 keywords (15 exact, 15 phrase)
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Ads per Property</strong>
+              6 Responsive Search Ads
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Networks</strong>
+              Google Search + Search Partners
+            </div>
+          </div>
+        </div>
+
+        <div class="campaign-box">
+          <div class="campaign-box-header">
+            <div class="campaign-box-title">Campaign 2: Non-Brand Core</div>
+            <div class="campaign-box-badge">80% Budget</div>
+          </div>
+          <div class="campaign-box-content">
+            <div class="campaign-box-detail">
+              <strong>Naming Format</strong>
+              MF | Search | Non-Brand Core | [property_name]
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Bid Strategy</strong>
+              Maximize Conversions
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Ad Groups</strong>
+              10 ad groups (by keyword theme)
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Keywords per Property</strong>
+              240 keywords (mixed match types)
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Ads per Property</strong>
+              32 Responsive Search Ads
+            </div>
+            <div class="campaign-box-detail">
+              <strong>Negative Keywords</strong>
+              Brand terms excluded (15 negatives)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conditional Logic Rules -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+        Conditional Logic Rules
+      </div>
+
+      <div class="info-banner">
+        <svg class="info-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div class="info-text">
+          These rules are evaluated for each property during deployment and automatically adjust campaign settings based on property data.
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header">Rule 1: Budget Threshold</div>
+        <div class="rule-condition">
+          <span class="rule-keyword">IF</span> [daily_budget] > $300
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">THEN</span> Enable Premium Placement campaigns
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">AND</span> Increase Brand Protection budget to 25%
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header">Rule 2: Property Type - Luxury</div>
+        <div class="rule-condition">
+          <span class="rule-keyword">IF</span> [property_type] = "Luxury"
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">THEN</span> Add "Luxury Apartments" ad group to Non-Brand campaign
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">AND</span> Adjust bid modifier to +20%
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header">Rule 3: High Competition Markets</div>
+        <div class="rule-condition">
+          <span class="rule-keyword">IF</span> [city] IN ["Austin", "Dallas", "Houston", "Charlotte"]
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">THEN</span> Enable competitive conquest keywords
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">AND</span> Set geographic radius to 15 miles
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header">Rule 4: Amenity-Based Targeting</div>
+        <div class="rule-condition">
+          <span class="rule-keyword">IF</span> [amenities] CONTAINS "Pool" OR "Gym"
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">THEN</span> Add "Apartments with [amenity]" ad group
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">AND</span> Include amenity in RSA headlines
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header">Rule 5: Pet-Friendly Properties</div>
+        <div class="rule-condition">
+          <span class="rule-keyword">IF</span> [amenities] CONTAINS "Pet-Friendly"
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">THEN</span> Add "Pet-Friendly Apartments" ad group
+        </div>
+        <div class="rule-action">
+          <span class="rule-keyword">AND</span> Include pet-related keywords and ad copy
+        </div>
+      </div>
+    </div>
+
+    <!-- Knowledge Graph Tags -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+        </svg>
+        Knowledge Graph Tags Used
+      </div>
+
+      <p style="color: #5f6368; margin-bottom: 16px; font-size: 14px;">
+        These tags are dynamically replaced with property-specific values from the Knowledge Graph during deployment.
+      </p>
+
+      <div class="tag-cloud">
+        <div class="tag-chip">[property_name]</div>
+        <div class="tag-chip">[property_code]</div>
+        <div class="tag-chip">[city]</div>
+        <div class="tag-chip">[state]</div>
+        <div class="tag-chip">[zip_code]</div>
+        <div class="tag-chip">[geo_targets]</div>
+        <div class="tag-chip">[region]</div>
+        <div class="tag-chip">[daily_budget]</div>
+        <div class="tag-chip">[target_cpa]</div>
+        <div class="tag-chip">[phone_number]</div>
+        <div class="tag-chip">[website_url]</div>
+        <div class="tag-chip">[starting_price]</div>
+        <div class="tag-chip">[bed_count]</div>
+        <div class="tag-chip">[amenities]</div>
+        <div class="tag-chip">[property_type]</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <a href="app-launch-status.html" class="btn-action btn-action-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Back to Launch Status
+      </a>
+      <button class="btn-action btn-action-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+        </svg>
+        Download Playbook Report
+      </button>
+      <button class="btn-action btn-action-primary" id="openGoogleAdsBtn" disabled style="opacity: 0.5; cursor: not-allowed;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+        </svg>
+        Open All in Google Ads (Available when complete)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Simulate progress
+      let progress = 67;
+
+      const interval = setInterval(() => {
+        if (progress < 100) {
+          progress += 5;
+
+          if (progress >= 100) {
+            clearInterval(interval);
+
+            // Update status banner
+            const banner = document.getElementById('statusBanner');
+            banner.classList.add('complete');
+            banner.querySelector('.status-title').innerHTML = `
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Deployment Complete
+            `;
+            banner.querySelector('.status-subtitle').textContent = 'All 3 properties successfully deployed to Google Ads';
+
+            // Update aggregate stats
+            document.getElementById('totalCampaigns').textContent = '6';
+            document.getElementById('totalAdGroups').textContent = '36';
+            document.getElementById('totalKeywords').textContent = '810';
+            document.getElementById('totalAds').textContent = '114';
+            document.getElementById('totalExtensions').textContent = '30';
+            document.getElementById('totalConversions').textContent = '9';
+
+            // Update Parkview row
+            const parkviewRow = document.getElementById('parkviewRow');
+            parkviewRow.cells[5].textContent = '270';
+            parkviewRow.cells[6].innerHTML = `
+              <span class="status-indicator status-success">
+                <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Complete
+              </span>
+            `;
+
+            // Enable Google Ads button
+            const googleAdsBtn = document.getElementById('openGoogleAdsBtn');
+            googleAdsBtn.disabled = false;
+            googleAdsBtn.style.opacity = '1';
+            googleAdsBtn.style.cursor = 'pointer';
+            googleAdsBtn.innerHTML = `
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+              Open All in Google Ads
+            `;
+          }
+        }
+      }, 500);
+    });
+  </script>
+</body>
+</html>

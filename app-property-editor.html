@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Editor - HELIX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Main Container */
+    .main-container {
+      margin-top: 120px;
+      padding: 32px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-bottom: 100px;
+    }
+
+    /* Page Header */
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 8px;
+      font-family: 'Google Sans', sans-serif;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Info Banner */
+    .info-banner {
+      background: #e8f0fe;
+      border-left: 4px solid #1a73e8;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .info-icon {
+      width: 20px;
+      height: 20px;
+      color: #1a73e8;
+      flex-shrink: 0;
+    }
+
+    .info-text {
+      font-size: 14px;
+      color: #174ea6;
+      line-height: 1.5;
+    }
+
+    /* Section */
+    .section {
+      background: white;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 20px 24px;
+      background: #f8f9fa;
+      border-bottom: 1px solid #dadce0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-icon {
+      width: 24px;
+      height: 24px;
+      color: #1a73e8;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #202124;
+      font-family: 'Google Sans', sans-serif;
+    }
+
+    .section-body {
+      padding: 24px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .form-grid.single-column {
+      grid-template-columns: 1fr;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-badge {
+      font-family: 'Roboto Mono', monospace;
+      background: #e8f0fe;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #1967d2;
+      font-weight: 400;
+    }
+
+    .form-input {
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+    }
+
+    .form-textarea {
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      resize: vertical;
+      min-height: 80px;
+      transition: all 0.2s;
+    }
+
+    .form-textarea:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+    }
+
+    .form-help {
+      font-size: 12px;
+      color: #5f6368;
+    }
+
+    .form-select {
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      background: white;
+      cursor: pointer;
+    }
+
+    /* Actions Footer */
+    .actions-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid #dadce0;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .footer-info {
+      font-size: 13px;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34a853;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #5f6368;
+      border: 1px solid #dadce0;
+    }
+
+    .btn-secondary:hover {
+      background: #f8f9fa;
+    }
+
+    .btn-primary {
+      background: #1a73e8;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1967d2;
+    }
+
+    .required {
+      color: #d93025;
+    }
+
+    /* Tag Cloud for amenities */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag-chip {
+      background: #e8f0fe;
+      color: #1a73e8;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tag-chip:hover {
+      border-color: #1a73e8;
+    }
+
+    .tag-chip.active {
+      background: #1a73e8;
+      color: white;
+    }
+
+    .tag-chip .material-icons {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <div class="user-avatar">JD</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item">Templates Library</a>
+      <a href="app-stage-review.html" class="nav-item">Stage & Review</a>
+      <a href="app-rules-filters.html" class="nav-item">Rules & Filters</a>
+      <a href="app-launch-status.html" class="nav-item">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="nav-item active">Manage Properties</a>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title" id="propertyTitle">Juniper Apartments - Property Editor</h1>
+      <p class="page-subtitle">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+        </svg>
+        Knowledge Graph Tags • Configure property-specific data for playbook deployment
+      </p>
+    </div>
+
+    <!-- Info Banner -->
+    <div class="info-banner">
+      <svg class="info-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <div class="info-text">
+        <strong>Knowledge Graph System:</strong> These tags are automatically replaced when launching playbooks to Google Ads. Fields marked with <span style="color: #d93025; font-weight: 500;">*</span> are required. Changes are saved automatically when you click Save Changes at the bottom.
+      </div>
+    </div>
+
+    <!-- Property Information -->
+    <div class="section">
+      <div class="section-header">
+        <span class="material-icons section-icon">business</span>
+        <h2 class="section-title">Property Information</h2>
+      </div>
+      <div class="section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">
+              Property Name <span class="required">*</span>
+              <span class="tag-badge">{property_name}</span>
+            </label>
+            <input type="text" class="form-input" value="Juniper Apartments" placeholder="Enter property name">
+            <span class="form-help">Official name of the property</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Property ID <span class="required">*</span>
+              <span class="tag-badge">{property_id}</span>
+            </label>
+            <input type="text" class="form-input" value="JUN-CLT-001" placeholder="e.g., PROP-12345">
+            <span class="form-help">Unique identifier for this property</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Property Type
+              <span class="tag-badge">{propertyType}</span>
+            </label>
+            <select class="form-select">
+              <option>Garden Style</option>
+              <option>High-Rise</option>
+              <option>Mid-Rise</option>
+              <option>Townhome</option>
+              <option>Luxury</option>
+              <option>Student Housing</option>
+            </select>
+            <span class="form-help">Type of property construction/style</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Property Class
+              <span class="tag-badge">{property_class}</span>
+            </label>
+            <select class="form-select">
+              <option selected>Class A</option>
+              <option>Class B</option>
+              <option>Class C</option>
+            </select>
+            <span class="form-help">Property rating classification</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Total Units
+              <span class="tag-badge">{units_count}</span>
+            </label>
+            <input type="text" class="form-input" value="284 Units" placeholder="e.g., 250 Units">
+            <span class="form-help">Total number of apartment units</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Year Built
+              <span class="tag-badge">{year_built}</span>
+            </label>
+            <input type="text" class="form-input" value="2021" placeholder="e.g., 2022">
+            <span class="form-help">Year property was constructed</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">
+              Square Footage Range
+              <span class="tag-badge">{square_footage}</span>
+            </label>
+            <input type="text" class="form-input" value="650 - 1,400 sqft" placeholder="e.g., 650-1,400 sqft">
+            <span class="form-help">Range of unit sizes available</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location Details -->
+    <div class="section">
+      <div class="section-header">
+        <span class="material-icons section-icon">location_on</span>
+        <h2 class="section-title">Location Details</h2>
+      </div>
+      <div class="section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">
+              City <span class="required">*</span>
+              <span class="tag-badge">{mainCity}</span>
+            </label>
+            <input type="text" class="form-input" value="Charlotte" placeholder="Enter city">
+            <span class="form-help">City where property is located</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              State <span class="required">*</span>
+              <span class="tag-badge">{state}</span>
+            </label>
+            <input type="text" class="form-input" value="NC" placeholder="e.g., TX">
+            <span class="form-help">Two-letter state abbreviation</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              ZIP Code <span class="required">*</span>
+              <span class="tag-badge">{zip_code}</span>
+            </label>
+            <input type="text" class="form-input" value="28202" placeholder="e.g., 78701">
+            <span class="form-help">Property ZIP code</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Neighborhood
+              <span class="tag-badge">{neighborhood}</span>
+            </label>
+            <input type="text" class="form-input" value="South End" placeholder="e.g., Downtown">
+            <span class="form-help">Local neighborhood name</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">
+              Metro Area
+              <span class="tag-badge">{metro_area}</span>
+            </label>
+            <input type="text" class="form-input" value="Greater Charlotte Metro" placeholder="e.g., Greater Austin Area">
+            <span class="form-help">Metropolitan area designation</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">
+              Geo Targets <span class="required">*</span>
+              <span class="tag-badge">{geo_targets}</span>
+            </label>
+            <input type="text" class="form-input" value="Charlotte, NC 28202" placeholder="City, State ZIP">
+            <span class="form-help">Used for Google Ads location targeting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing & Units -->
+    <div class="section">
+      <div class="section-header">
+        <span class="material-icons section-icon">attach_money</span>
+        <h2 class="section-title">Pricing & Units</h2>
+      </div>
+      <div class="section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">
+              Starting Price <span class="required">*</span>
+              <span class="tag-badge">{startingPrice}</span>
+            </label>
+            <input type="text" class="form-input" value="$1,450" placeholder="e.g., $1,299">
+            <span class="form-help">Lowest rent price available</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Price Range <span class="required">*</span>
+              <span class="tag-badge">{price_range}</span>
+            </label>
+            <input type="text" class="form-input" value="$1,450 - $2,800" placeholder="e.g., $1,299 - $2,499">
+            <span class="form-help">Full rent price range</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Security Deposit
+              <span class="tag-badge">{deposit_amount}</span>
+            </label>
+            <input type="text" class="form-input" value="$500" placeholder="e.g., $500, $99 Deposit">
+            <span class="form-help">Required security deposit amount</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Lease Terms
+              <span class="tag-badge">{lease_terms}</span>
+            </label>
+            <input type="text" class="form-input" value="6, 9, 12 Month Leases" placeholder="e.g., 6, 9, 12 Month">
+            <span class="form-help">Available lease lengths</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">
+              Bedroom Options <span class="required">*</span>
+              <span class="tag-badge">{bedroomTiers}</span>
+            </label>
+            <input type="text" class="form-input" value="Studio, 1, 2, 3 Bed" placeholder="e.g., Studio, 1, 2, 3 Bed">
+            <span class="form-help">Available bedroom configurations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amenities & Features -->
+    <div class="section">
+      <div class="section-header">
+        <span class="material-icons section-icon">pool</span>
+        <h2 class="section-title">Amenities & Features</h2>
+      </div>
+      <div class="section-body">
+        <div class="form-grid single-column">
+          <div class="form-group">
+            <label class="form-label">
+              Key Amenities <span class="required">*</span>
+              <span class="tag-badge">{keyAmenities}</span>
+            </label>
+            <input type="text" class="form-input" value="Pool, Gym, Pet-Friendly, Parking" placeholder="Comma-separated list">
+            <span class="form-help">Top 3-5 amenities to highlight in ads</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Pet Policy
+              <span class="tag-badge">{petPolicy}</span>
+            </label>
+            <input type="text" class="form-input" value="Dogs & Cats Welcome, 2 Pet Max, $300 Deposit" placeholder="e.g., Dogs & Cats Welcome">
+            <span class="form-help">Pet-friendly policy details</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Special Offers
+              <span class="tag-badge">{specialOffers}</span>
+            </label>
+            <input type="text" class="form-input" value="1 Month Free on Select Units" placeholder="e.g., 1 Month Free, $500 Off">
+            <span class="form-help">Current move-in specials or promotions</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Audience</label>
+            <div class="tag-cloud">
+              <div class="tag-chip active">
+                <span class="material-icons">check_circle</span>
+                Young Professionals
+              </div>
+              <div class="tag-chip">
+                <span class="material-icons">radio_button_unchecked</span>
+                Families
+              </div>
+              <div class="tag-chip active">
+                <span class="material-icons">check_circle</span>
+                Pet Owners
+              </div>
+              <div class="tag-chip">
+                <span class="material-icons">radio_button_unchecked</span>
+                Students
+              </div>
+              <div class="tag-chip active">
+                <span class="material-icons">check_circle</span>
+                Downtown Living
+              </div>
+              <div class="tag-chip">
+                <span class="material-icons">radio_button_unchecked</span>
+                Luxury Seekers
+              </div>
+            </div>
+            <span class="form-help">Select target audience segments for this property</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact & Links -->
+    <div class="section">
+      <div class="section-header">
+        <span class="material-icons section-icon">contact_phone</span>
+        <h2 class="section-title">Contact & Links</h2>
+      </div>
+      <div class="section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">
+              Phone Number <span class="required">*</span>
+              <span class="tag-badge">{phone}</span>
+            </label>
+            <input type="tel" class="form-input" value="(704) 555-0123" placeholder="(512) 555-0123">
+            <span class="form-help">Primary contact phone number</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Email Address <span class="required">*</span>
+              <span class="tag-badge">{email}</span>
+            </label>
+            <input type="email" class="form-input" value="leasing@juniperapts.com" placeholder="leasing@property.com">
+            <span class="form-help">Primary leasing office email</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">
+              Website Domain
+              <span class="tag-badge">{domain}</span>
+            </label>
+            <input type="text" class="form-input" value="juniperapts.com" placeholder="thespringsapts.com">
+            <span class="form-help">Domain only, without https://</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">
+              Website URL <span class="required">*</span>
+              <span class="tag-badge">{baseUrl}</span>
+            </label>
+            <input type="url" class="form-input" value="https://juniperapts.com" placeholder="https://thespringsapts.com">
+            <span class="form-help">Full website URL including https://</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Schedule Tour Link
+              <span class="tag-badge">{tourLink}</span>
+            </label>
+            <input type="text" class="form-input" value="/schedule-tour" placeholder="/schedule-tour">
+            <span class="form-help">Page path for scheduling tours</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Floor Plans Link
+              <span class="tag-badge">{floorPlansLink}</span>
+            </label>
+            <input type="text" class="form-input" value="/floor-plans" placeholder="/floor-plans">
+            <span class="form-help">Page path for floor plans</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campaign Settings -->
+    <div class="section">
+      <div class="section-header">
+        <span class="material-icons section-icon">campaign</span>
+        <h2 class="section-title">Campaign Settings</h2>
+      </div>
+      <div class="section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">
+              Daily Budget <span class="required">*</span>
+              <span class="tag-badge">{daily_budget}</span>
+            </label>
+            <input type="text" class="form-input" value="$200" placeholder="e.g., $150">
+            <span class="form-help">Total daily ad spend budget</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Target CPA
+              <span class="tag-badge">{target_cpa}</span>
+            </label>
+            <input type="text" class="form-input" value="$250" placeholder="e.g., $200">
+            <span class="form-help">Target cost per acquisition (lease)</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Location Radius
+              <span class="tag-badge">{location_radius}</span>
+            </label>
+            <select class="form-select">
+              <option>10 miles</option>
+              <option selected>15 miles</option>
+              <option>20 miles</option>
+              <option>25 miles</option>
+              <option>30 miles</option>
+            </select>
+            <span class="form-help">Geo-targeting radius from property</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Campaign Priority
+              <span class="tag-badge">{campaign_priority}</span>
+            </label>
+            <select class="form-select">
+              <option>Low</option>
+              <option>Medium</option>
+              <option selected>High</option>
+            </select>
+            <span class="form-help">Priority level for budget allocation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google Ads Account -->
+    <div class="section">
+      <div class="section-header">
+        <span class="material-icons section-icon">account_circle</span>
+        <h2 class="section-title">Google Ads Account Information</h2>
+      </div>
+      <div class="section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">
+              Account Name
+              <span class="tag-badge">{accountName}</span>
+            </label>
+            <input type="text" class="form-input" value="Juniper Apartments - Charlotte NC" placeholder="Property - City State">
+            <span class="form-help">Google Ads account display name</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Account ID
+              <span class="tag-badge">{accountId}</span>
+            </label>
+            <input type="text" class="form-input" value="123-456-7890" placeholder="123-456-7890">
+            <span class="form-help">Google Ads account ID number</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">
+              Conversion Tracking
+            </label>
+            <input type="text" class="form-input" value="Form Submit, Phone Call, Chat Started" placeholder="Conversion actions">
+            <span class="form-help">Active conversion tracking goals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Settings -->
+    <div class="section">
+      <div class="section-header">
+        <span class="material-icons section-icon">tune</span>
+        <h2 class="section-title">Additional Settings</h2>
+      </div>
+      <div class="section-body">
+        <div class="form-grid single-column">
+          <div class="form-group">
+            <label class="form-label">
+              Property Notes
+            </label>
+            <textarea class="form-textarea" rows="3">Premium location in South End with walkability to Uptown. Recently renovated amenities. Strong occupancy rate year-round.</textarea>
+            <span class="form-help">Internal notes about this property</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Unique Selling Points
+            </label>
+            <textarea class="form-textarea" rows="2">Rooftop pool with skyline views, Pet spa, EV charging stations, 24/7 concierge</textarea>
+            <span class="form-help">Key differentiators to highlight in ad copy</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Competitive Properties
+            </label>
+            <input type="text" class="form-input" value="The Heights, Uptown Square, South Park Commons" placeholder="Comma-separated list">
+            <span class="form-help">Competing properties in the area (for conquest campaigns)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions Footer -->
+  <div class="actions-footer">
+    <div class="footer-info">
+      <span class="status-dot"></span>
+      All changes saved • Last updated: 2 minutes ago
+    </div>
+    <div class="footer-actions">
+      <a href="app-knowledge-graph.html" class="btn btn-secondary">
+        <span class="material-icons" style="font-size: 18px;">arrow_back</span>
+        Back to Properties
+      </a>
+      <button class="btn btn-primary" id="saveBtn">
+        <span class="material-icons" style="font-size: 18px;">check</span>
+        Save Changes
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Get property ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const propertyId = urlParams.get('property');
+
+    // Property data (this would come from a database in production)
+    const propertyData = {
+      juniper: {
+        name: 'Juniper Apartments',
+        id: 'JUN-CLT-001'
+      },
+      riverside: {
+        name: 'Riverside Commons',
+        id: 'RIV-CLT-002'
+      },
+      oak: {
+        name: 'Oak Terrace',
+        id: 'OAK-CLT-003'
+      },
+      maple: {
+        name: 'Maple Heights',
+        id: 'MAP-RAL-001'
+      },
+      willow: {
+        name: 'Willow Creek',
+        id: 'WIL-DUR-001'
+      },
+      cedar: {
+        name: 'Cedar Point',
+        id: 'CED-GRE-001'
+      },
+      birch: {
+        name: 'Birch Gardens',
+        id: 'BIR-WIN-001'
+      },
+      elm: {
+        name: 'Elm Place',
+        id: 'ELM-CAR-001'
+      }
+    };
+
+    // Update page title if property ID is valid
+    if (propertyId && propertyData[propertyId]) {
+      document.getElementById('propertyTitle').textContent =
+        `${propertyData[propertyId].name} - Property Editor`;
+    }
+
+    // Tag chips toggle
+    document.querySelectorAll('.tag-chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        this.classList.toggle('active');
+        const icon = this.querySelector('.material-icons');
+        if (this.classList.contains('active')) {
+          icon.textContent = 'check_circle';
+        } else {
+          icon.textContent = 'radio_button_unchecked';
+        }
+      });
+    });
+
+    // Save button
+    document.getElementById('saveBtn').addEventListener('click', function() {
+      // Show success message
+      const footerInfo = document.querySelector('.footer-info');
+      footerInfo.innerHTML = '<span class="status-dot"></span> Changes saved successfully!';
+
+      // In production, this would send data to backend
+      setTimeout(() => {
+        footerInfo.innerHTML = '<span class="status-dot"></span> All changes saved • Last updated: Just now';
+      }, 2000);
+    });
+
+    // Auto-save indicator
+    let saveTimeout;
+    document.querySelectorAll('.form-input, .form-textarea, .form-select').forEach(field => {
+      field.addEventListener('input', function() {
+        clearTimeout(saveTimeout);
+        const footerInfo = document.querySelector('.footer-info');
+        footerInfo.innerHTML = '<span class="status-dot" style="background: #fbbc04;"></span> Saving changes...';
+
+        saveTimeout = setTimeout(() => {
+          footerInfo.innerHTML = '<span class="status-dot"></span> All changes saved • Last updated: Just now';
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

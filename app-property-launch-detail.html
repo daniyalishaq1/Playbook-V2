@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Launch Details - HELIX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Main Container */
+    .main-container {
+      margin-top: 120px;
+      padding: 32px 48px;
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Page Header */
+    .page-header {
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-button {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid #dadce0;
+      background: white;
+      color: #5f6368;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .back-button:hover {
+      background: #f8f9fa;
+    }
+
+    .page-title-section {
+      flex: 1;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      background: linear-gradient(135deg, #1e8e3e 0%, #188038 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-content {
+      flex: 1;
+    }
+
+    .status-title {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Section */
+    .timeline-section {
+      background: #fff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-icon {
+      width: 24px;
+      height: 24px;
+      color: #1a73e8;
+    }
+
+    /* Details Table */
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .details-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5f6368;
+      text-transform: uppercase;
+      border-bottom: 2px solid #f1f3f4;
+      background: #f8f9fa;
+    }
+
+    .details-table td {
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #202124;
+      border-bottom: 1px solid #f1f3f4;
+    }
+
+    .details-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .tag-value {
+      font-family: 'Roboto Mono', monospace;
+      background: #e8f0fe;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #1967d2;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #dadce0;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 32px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -32px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #1e8e3e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-marker.complete {
+      background: #1e8e3e;
+    }
+
+    .timeline-marker-icon {
+      width: 16px;
+      height: 16px;
+      color: #fff;
+    }
+
+    .timeline-content {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    .timeline-subtitle {
+      font-size: 13px;
+      color: #5f6368;
+      margin-bottom: 12px;
+    }
+
+    .timeline-details {
+      font-size: 13px;
+      color: #5f6368;
+      line-height: 1.8;
+    }
+
+    .timeline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 8px;
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn-action {
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-action-outline {
+      background: #fff;
+      color: #5f6368;
+      border: 1px solid #dadce0;
+    }
+
+    .btn-action-outline:hover {
+      background: #f8f9fa;
+    }
+
+    .btn-action-primary {
+      background: #1a73e8;
+      color: #fff;
+    }
+
+    .btn-action-primary:hover {
+      background: #1967d2;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 500;
+      color: #1a73e8;
+    }
+
+    /* Property Link */
+    .property-link {
+      text-decoration: none;
+      color: #1a73e8;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .property-link:hover {
+      color: #1765cc;
+      text-decoration: underline;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-success {
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    .status-processing {
+      background: #e8f0fe;
+      color: #1967d2;
+    }
+  </style>
+</head>
+<body>
+  <!-- App Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <div class="user-avatar">JD</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item">Templates Library</a>
+      <a href="app-stage-review.html" class="nav-item">Stage & Review</a>
+      <a href="app-rules-filters.html" class="nav-item">Rules & Filters</a>
+      <a href="app-launch-status.html" class="nav-item active">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="nav-item">Manage Properties</a>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <a href="app-launch-status.html" class="back-button">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Back to Launch Status
+      </a>
+      <div class="page-title-section">
+        <h1 class="page-title">Juniper Apartments - Deployment Details</h1>
+        <p class="page-subtitle">Charlotte, NC • 3 Playbooks Applied • Total Budget: $450/day</p>
+      </div>
+    </div>
+
+    <!-- Status Banner -->
+    <div class="status-banner">
+      <div class="status-content">
+        <div class="status-title">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          All Deployments Complete
+        </div>
+        <div class="status-subtitle">
+          Successfully deployed 3 playbooks to Google Ads • 6 campaigns created • Completed 3 minutes ago
+        </div>
+      </div>
+    </div>
+
+    <!-- Deployment Summary -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+        </svg>
+        Deployment Summary
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Playbooks</div>
+          <div class="stat-value">3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Campaigns</div>
+          <div class="stat-value">6</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Ad Groups</div>
+          <div class="stat-value">22</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Keywords</div>
+          <div class="stat-value">420</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Ads</div>
+          <div class="stat-value">68</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Extensions</div>
+          <div class="stat-value">18</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Playbooks Applied -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        Playbooks Applied to This Property
+      </div>
+
+      <div style="background: #e8f0fe; border-left: 4px solid #1a73e8; padding: 16px 20px; margin-bottom: 24px; border-radius: 4px; display: flex; gap: 12px;">
+        <svg style="width: 20px; height: 20px; color: #1a73e8; flex-shrink: 0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div style="font-size: 14px; color: #174ea6; line-height: 1.5;">
+          <strong>Multiple Playbooks Applied:</strong> This property has 3 playbooks deployed across different campaign types (Search, Display, Video). Each playbook creates its own set of campaigns and ad groups. Click on any playbook name to view its detailed configuration and deployment status.
+        </div>
+      </div>
+
+      <table class="details-table">
+        <thead>
+          <tr>
+            <th>Playbook Name</th>
+            <th>Industry Vertical</th>
+            <th>Platform</th>
+            <th>Campaigns Created</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <a href="app-playbook-launch-detail.html?playbook=mf-standard" class="property-link">
+                <strong>MF Standard - Search Playbook</strong>
+              </a><br>
+              <span style="font-size: 12px; color: #5f6368;">Campaign Types: Brand Protection, Non-Brand Core</span>
+            </td>
+            <td>Multifamily Housing</td>
+            <td>Google Ads Search</td>
+            <td>2 campaigns<br><span style="font-size: 12px; color: #5f6368;">12 ad groups</span></td>
+            <td>
+              <span class="status-indicator status-success">
+                <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Deployed
+              </span>
+            </td>
+            <td>
+              <a href="app-playbook-launch-detail.html?playbook=mf-standard" class="property-link">View Playbook</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="app-playbook-launch-detail.html?playbook=mf-display" class="property-link">
+                <strong>MF Display - Awareness Playbook</strong>
+              </a><br>
+              <span style="font-size: 12px; color: #5f6368;">Campaign Types: Display Prospecting, Display Remarketing</span>
+            </td>
+            <td>Multifamily Housing</td>
+            <td>Google Ads Display</td>
+            <td>2 campaigns<br><span style="font-size: 12px; color: #5f6368;">6 ad groups</span></td>
+            <td>
+              <span class="status-indicator status-success">
+                <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Deployed
+              </span>
+            </td>
+            <td>
+              <a href="app-playbook-launch-detail.html?playbook=mf-display" class="property-link">View Playbook</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="app-playbook-launch-detail.html?playbook=mf-video" class="property-link">
+                <strong>MF Video - Engagement Playbook</strong>
+              </a><br>
+              <span style="font-size: 12px; color: #5f6368;">Campaign Types: YouTube In-Stream, YouTube Discovery</span>
+            </td>
+            <td>Multifamily Housing</td>
+            <td>YouTube / Video</td>
+            <td>2 campaigns<br><span style="font-size: 12px; color: #5f6368;">4 ad groups</span></td>
+            <td>
+              <span class="status-indicator status-success">
+                <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Deployed
+              </span>
+            </td>
+            <td>
+              <a href="app-playbook-launch-detail.html?playbook=mf-video" class="property-link">View Playbook</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Deployment Timeline -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Deployment Timeline - MF Standard (Search Playbook)
+      </div>
+
+      <div style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 16px 20px; margin-bottom: 24px; border-radius: 4px; display: flex; gap: 12px;">
+        <svg style="width: 20px; height: 20px; color: #f59e0b; flex-shrink: 0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div style="font-size: 14px; color: #92400e; line-height: 1.5;">
+          <strong>Timeline Note:</strong> This shows the deployment timeline for the MF Standard - Search Playbook only. Each playbook has its own 10-step deployment process. Click on other playbooks in the table above to view their specific timelines.
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 1: Knowledge Graph Validation</div>
+            <div class="timeline-subtitle">Completed in 2 seconds</div>
+            <div class="timeline-details">
+              ✓ Validated 15 Knowledge Graph tags<br>
+              ✓ All tags resolved successfully<br>
+              ✓ No missing or invalid values detected
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 2: Conditional Logic Application</div>
+            <div class="timeline-subtitle">Completed in 1 second</div>
+            <div class="timeline-details">
+              ✓ Evaluated 5 conditional rules from playbook<br>
+              ✓ Applied 2 matching rules for this property<br>
+              ✓ Budget threshold rule: Standard bidding applied<br>
+              ✓ Location rule: Competitive conquest enabled, 15mi radius
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 3: Campaign Creation</div>
+            <div class="timeline-subtitle">Completed in 8 seconds</div>
+            <div class="timeline-details">
+              ✓ Created campaign: MF | Search | Brand | Juniper Apartments<br>
+              ✓ Created campaign: MF | Search | Non-Brand Core | Juniper Apartments<br>
+              ✓ Applied campaign settings (status, budget, bid strategy)<br>
+              ✓ Configured location targeting and networks
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 4: Ad Groups Creation</div>
+            <div class="timeline-subtitle">Completed in 12 seconds</div>
+            <div class="timeline-details">
+              ✓ Created 2 ad groups in Brand campaign<br>
+              ✓ Created 10 ad groups in Non-Brand Core campaign<br>
+              ✓ Applied bid modifiers based on conditional logic<br>
+              ✓ Configured ad group targeting settings
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 5: Keywords Upload</div>
+            <div class="timeline-subtitle">Completed in 25 seconds</div>
+            <div class="timeline-details">
+              ✓ Uploaded 270 keywords across all ad groups<br>
+              ✓ Match types: 90 Exact, 90 Phrase, 90 Broad<br>
+              ✓ Applied dynamic keyword insertion with property data<br>
+              ✓ Set default bids based on ad group settings
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 6: Responsive Search Ads Upload</div>
+            <div class="timeline-subtitle">Completed in 30 seconds</div>
+            <div class="timeline-details">
+              ✓ Uploaded 38 responsive search ads<br>
+              ✓ Applied dynamic text insertion using Knowledge Graph tags<br>
+              ✓ Configured headlines (15 per ad) and descriptions (4 per ad)<br>
+              ✓ Set ad rotation to optimize for conversions
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 7: Ad Extensions Configuration</div>
+            <div class="timeline-subtitle">Completed in 15 seconds</div>
+            <div class="timeline-details">
+              ✓ Configured 4 Sitelink extensions (Floor Plans, Amenities, Virtual Tour, Contact Us)<br>
+              ✓ Configured Call extension with phone: (704) 555-0123<br>
+              ✓ Configured Location extension for Charlotte, NC 28202<br>
+              ✓ Configured 3 Callout extensions (Pool & Gym, Pet-Friendly, Available Now)
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 8: Conversion Tracking Setup</div>
+            <div class="timeline-subtitle">Completed in 10 seconds</div>
+            <div class="timeline-details">
+              ✓ Configured Form Submit conversion action<br>
+              ✓ Configured Phone Call conversion action<br>
+              ✓ Configured Chat Started conversion action<br>
+              ✓ Applied conversion tracking to all campaigns
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 9: Budget Allocation</div>
+            <div class="timeline-subtitle">Completed in 3 seconds</div>
+            <div class="timeline-details">
+              ✓ Applied total daily budget: $200<br>
+              ✓ Brand campaign: $40/day (20%)<br>
+              ✓ Non-Brand Core campaign: $160/day (80%)<br>
+              ✓ Budget distribution validated and confirmed
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker complete">
+            <svg class="timeline-marker-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title">Step 10: Final Configuration</div>
+            <div class="timeline-subtitle">Completed in 5 seconds</div>
+            <div class="timeline-details">
+              ✓ Configured location targeting: 15 mile radius around Charlotte, NC 28202<br>
+              ✓ Applied negative keywords to prevent brand overlap<br>
+              ✓ Enabled all campaigns and ad groups<br>
+              ✓ Deployment verification complete
+            </div>
+            <span class="timeline-badge">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Successfully Deployed
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Knowledge Graph Tags -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+        </svg>
+        Knowledge Graph Tags - Common Across All Playbooks
+      </div>
+
+      <div style="background: #f0fdf4; border-left: 4px solid #10b981; padding: 16px 20px; margin-bottom: 24px; border-radius: 4px; display: flex; gap: 12px;">
+        <svg style="width: 20px; height: 20px; color: #10b981; flex-shrink: 0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div style="font-size: 14px; color: #065f46; line-height: 1.5;">
+          These Knowledge Graph tags are shared across all playbooks and automatically populated with property-specific values. Each playbook references these same tags to ensure consistency across Search, Display, and Video campaigns.
+        </div>
+      </div>
+
+      <table class="details-table">
+        <thead>
+          <tr>
+            <th>Tag</th>
+            <th>Resolved Value</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>[property_name]</td>
+            <td><span class="tag-value">Juniper Apartments</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+          </tr>
+          <tr>
+            <td>[property_code]</td>
+            <td><span class="tag-value">JUN-CLT-001</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+          </tr>
+          <tr>
+            <td>[city]</td>
+            <td><span class="tag-value">Charlotte</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+          </tr>
+          <tr>
+            <td>[state]</td>
+            <td><span class="tag-value">NC</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+          </tr>
+          <tr>
+            <td>[geo_targets]</td>
+            <td><span class="tag-value">Charlotte, NC 28202</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+          </tr>
+          <tr>
+            <td>[daily_budget]</td>
+            <td><span class="tag-value">$200</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Budget Config</td>
+          </tr>
+          <tr>
+            <td>[target_cpa]</td>
+            <td><span class="tag-value">$250</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Budget Config</td>
+          </tr>
+          <tr>
+            <td>[phone_number]</td>
+            <td><span class="tag-value">(704) 555-0123</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Contact Data</td>
+          </tr>
+          <tr>
+            <td>[website_url]</td>
+            <td><span class="tag-value">https://juniperapartments.com</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Contact Data</td>
+          </tr>
+          <tr>
+            <td>[starting_price]</td>
+            <td><span class="tag-value">$1,250</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Pricing Data</td>
+          </tr>
+          <tr>
+            <td>[bed_count]</td>
+            <td><span class="tag-value">1, 2, 3 bed</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+          </tr>
+          <tr>
+            <td>[amenities]</td>
+            <td><span class="tag-value">Pool, Gym, Pet-Friendly</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+          </tr>
+          <tr>
+            <td>[zip_code]</td>
+            <td><span class="tag-value">28202</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+          </tr>
+          <tr>
+            <td>[region]</td>
+            <td><span class="tag-value">Southeast</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+          </tr>
+          <tr>
+            <td>[property_type]</td>
+            <td><span class="tag-value">Garden Style</span></td>
+            <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <a href="app-launch-status.html" class="btn-action btn-action-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Back to Launch Status
+      </a>
+      <button class="btn-action btn-action-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+        </svg>
+        Download Property Report
+      </button>
+      <button class="btn-action btn-action-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        Export All Playbook Details
+      </button>
+      <button class="btn-action btn-action-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+        </svg>
+        Open All Campaigns in Google Ads
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get property from URL parameter
+      const urlParams = new URLSearchParams(window.location.search);
+      const property = urlParams.get('property');
+
+      // Property data
+      const properties = {
+        'juniper': {
+          name: 'Juniper Apartments',
+          city: 'Charlotte',
+          state: 'NC',
+          totalBudget: '$450',
+          playbooks: 3,
+          campaigns: 6,
+          status: 'Complete'
+        },
+        'oakridge': {
+          name: 'Oak Ridge Commons',
+          city: 'Dallas',
+          state: 'TX',
+          totalBudget: '$520',
+          playbooks: 3,
+          campaigns: 6,
+          status: 'Complete'
+        },
+        'parkview': {
+          name: 'Parkview Estates',
+          city: 'Houston',
+          state: 'TX',
+          totalBudget: '$480',
+          playbooks: 3,
+          campaigns: 6,
+          status: 'In Progress'
+        }
+      };
+
+      // Update page title if property parameter exists
+      if (property && properties[property]) {
+        const prop = properties[property];
+        document.querySelector('.page-title').textContent = `${prop.name} - Deployment Details`;
+        document.querySelector('.page-subtitle').textContent = `${prop.city}, ${prop.state} • ${prop.playbooks} Playbooks Applied • Total Budget: ${prop.totalBudget}/day`;
+
+        // Update status banner subtitle
+        const statusSubtitle = document.querySelector('.status-subtitle');
+        if (prop.status === 'Complete') {
+          statusSubtitle.textContent = `Successfully deployed ${prop.playbooks} playbooks to Google Ads • ${prop.campaigns} campaigns created • Completed 3 minutes ago`;
+        } else {
+          statusSubtitle.textContent = `Deploying ${prop.playbooks} playbooks to Google Ads • ${prop.campaigns} campaigns • In Progress`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

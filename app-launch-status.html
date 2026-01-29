@@ -4,502 +4,851 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Launch Status - HELIX</title>
-  <link rel="stylesheet" href="css/app.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Main Container */
+    .main-container {
+      margin-top: 120px;
+      padding: 32px 48px;
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Page Header */
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      background: linear-gradient(135deg, #1a73e8 0%, #174ea6 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-content {
+      flex: 1;
+    }
+
+    .status-title {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .status-progress {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .status-progress-bar {
+      height: 100%;
+      background: #fff;
+      border-radius: 8px;
+      transition: width 1s ease;
+    }
+
+    .status-icon {
+      width: 80px;
+      height: 80px;
+      color: #fff;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 500;
+      color: #1a73e8;
+      margin-bottom: 8px;
+    }
+
+    .stat-value.success {
+      color: #1e8e3e;
+    }
+
+    .stat-value.pending {
+      color: #ea8600;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Timeline */
+    .timeline-section {
+      background: #fff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-icon {
+      width: 24px;
+      height: 24px;
+      color: #1a73e8;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #dadce0;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 32px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -32px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #dadce0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-marker.complete {
+      border-color: #1e8e3e;
+      background: #1e8e3e;
+    }
+
+    .timeline-marker.active {
+      border-color: #1a73e8;
+      background: #fff;
+    }
+
+    .timeline-marker.active::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #1a73e8;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    .timeline-marker-icon {
+      width: 16px;
+      height: 16px;
+      color: #fff;
+    }
+
+    .timeline-content {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    .timeline-subtitle {
+      font-size: 13px;
+      color: #5f6368;
+      margin-bottom: 12px;
+    }
+
+    .timeline-details {
+      font-size: 13px;
+      color: #5f6368;
+      line-height: 1.6;
+    }
+
+    .timeline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    .badge-success {
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    .badge-processing {
+      background: #e8f0fe;
+      color: #1967d2;
+    }
+
+    /* Launch Details Table */
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .details-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5f6368;
+      text-transform: uppercase;
+      border-bottom: 2px solid #f1f3f4;
+      background: #f8f9fa;
+    }
+
+    .details-table td {
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #202124;
+      border-bottom: 1px solid #f1f3f4;
+    }
+
+    .details-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-success {
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    .status-processing {
+      background: #e8f0fe;
+      color: #1967d2;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn-action {
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-action-outline {
+      background: #fff;
+      color: #5f6368;
+      border: 1px solid #dadce0;
+    }
+
+    .btn-action-outline:hover {
+      background: #f8f9fa;
+    }
+
+    .btn-action-primary {
+      background: #1a73e8;
+      color: #fff;
+    }
+
+    .btn-action-primary:hover {
+      background: #1967d2;
+    }
+
+    /* Info banner */
+    .info-banner {
+      background: #e8f0fe;
+      border-left: 4px solid #1a73e8;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .info-icon {
+      width: 20px;
+      height: 20px;
+      color: #1a73e8;
+      flex-shrink: 0;
+    }
+
+    .info-text {
+      font-size: 14px;
+      color: #174ea6;
+      line-height: 1.5;
+    }
+
+    /* Spinner */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Clickable links */
+    .property-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: color 0.2s;
+    }
+
+    .property-link:hover {
+      color: #1a73e8;
+    }
+
+    .property-link strong {
+      color: #1a73e8;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a73e8;
+      text-decoration: none;
+      border: 1px solid #dadce0;
+      background: white;
+      transition: all 0.2s;
+    }
+
+    .btn-link:hover {
+      background: #f8f9fa;
+      border-color: #1a73e8;
+    }
+
+    .clickable-table tbody tr {
+      cursor: default;
+    }
+
+    .clickable-table tbody tr:hover {
+      background: #f8f9fa;
+    }
+  </style>
 </head>
 <body>
-  <div class="app-container">
-
-    <!-- Left Sidebar Navigation -->
-    <aside class="app-sidebar">
-      <div class="sidebar-header">
-        <div class="logo">
-          <div class="logo-icon">H</div>
-          <span>HELIX</span>
-        </div>
+  <!-- App Header -->
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <div class="user-avatar">JD</div>
       </div>
-
-      <nav class="sidebar-nav">
-        <div class="nav-section">
-          <div class="nav-section-title">Blueprints</div>
-          <a href="app-blueprints.html" class="nav-item">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-            </svg>
-            <span>All Blueprints</span>
-          </a>
-          <a href="app-snippets.html" class="nav-item">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-            </svg>
-            <span>Snippets Library</span>
-          </a>
-          <a href="app-tags.html" class="nav-item">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-            </svg>
-            <span>Tags & Data</span>
-          </a>
-        </div>
-
-        <div class="nav-section">
-          <div class="nav-section-title">Accounts</div>
-          <a href="app-accounts.html" class="nav-item">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-            </svg>
-            <span>All Accounts</span>
-          </a>
-        </div>
-
-        <div class="nav-section">
-          <div class="nav-section-title">Launch</div>
-          <a href="app-launch.html" class="nav-item">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-            </svg>
-            <span>Stage & Review</span>
-            <span class="badge badge-warning badge-sm">5</span>
-          </a>
-          <a href="app-launch-status.html" class="nav-item active">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <span>Launch Status</span>
-          </a>
-        </div>
-
-        <div class="nav-section">
-          <div class="nav-section-title">Optimize</div>
-          <a href="app-republish.html" class="nav-item">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-            </svg>
-            <span>Republish Center</span>
-          </a>
-          <a href="app-trials.html" class="nav-item">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
-            <span>Trials</span>
-          </a>
-        </div>
-
-        <div class="nav-section">
-          <div class="nav-section-title">Reporting</div>
-          <a href="app-reporting.html" class="nav-item">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-            </svg>
-            <span>Blueprint Performance</span>
-          </a>
-        </div>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="user-menu">
-          <div class="user-avatar">PM</div>
-          <div class="user-info">
-            <div class="user-name">Portfolio Manager</div>
-            <div class="user-role">Admin</div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="app-main">
-
-      <!-- Quick Navigation Bar -->
-      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.2);">
-        <div style="display: flex; align-items: center; gap: 16px;">
-          <span style="color: white; font-weight: 600; font-size: 14px;">Quick Links:</span>
-          <a href="app-blueprints.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Blueprints</a>
-          <a href="app-blueprint-detail.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Detail View</a>
-          <a href="app-blueprint-editor.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Editor</a>
-          <a href="app-launch.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Launch</a>
-          <a href="app-trials.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Trials</a>
-          <a href="app-reporting.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">Reporting</a>
-        </div>
-        <a href="index.html" style="color: rgba(255,255,255,0.9); font-size: 13px; padding: 4px 12px; border-radius: 6px; text-decoration: none;">📖 Docs</a>
-      </div>
-
-      <div class="app-topbar">
-        <div class="topbar-left">
-          <h1 class="page-title">Launch Status</h1>
-          <span class="page-subtitle">Monitor active launches and history</span>
-        </div>
-        <div class="topbar-right">
-          <button class="btn btn-secondary btn-sm">View History</button>
-          <button class="btn btn-primary btn-sm">Refresh Status</button>
-        </div>
-      </div>
-
-      <div class="content-area">
-
-        <!-- Summary Stats -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-          <div class="card">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-              <span style="font-size: 0.875rem; color: var(--color-neutral-600); font-weight: 500;">Active Launches</span>
-              <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--color-warning-light); display: flex; align-items: center; justify-content: center;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--color-warning)">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-              </div>
-            </div>
-            <div style="font-size: 2rem; font-weight: 700; color: var(--color-neutral-900); margin-bottom: 0.25rem;">3</div>
-            <div style="font-size: 0.75rem; color: var(--color-warning);">In progress</div>
-          </div>
-
-          <div class="card">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-              <span style="font-size: 0.875rem; color: var(--color-neutral-600); font-weight: 500;">Completed Today</span>
-              <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--color-success-light); display: flex; align-items: center; justify-content: center;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--color-success)">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-            </div>
-            <div style="font-size: 2rem; font-weight: 700; color: var(--color-neutral-900); margin-bottom: 0.25rem;">5</div>
-            <div style="font-size: 0.75rem; color: var(--color-success);">All successful</div>
-          </div>
-
-          <div class="card">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-              <span style="font-size: 0.875rem; color: var(--color-neutral-600); font-weight: 500;">Failed (Last 7d)</span>
-              <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--color-error-light); display: flex; align-items: center; justify-content: center;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--color-error)">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-            </div>
-            <div style="font-size: 2rem; font-weight: 700; color: var(--color-neutral-900); margin-bottom: 0.25rem;">1</div>
-            <div style="font-size: 0.75rem; color: var(--color-error);">Requires attention</div>
-          </div>
-
-          <div class="card">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-              <span style="font-size: 0.875rem; color: var(--color-neutral-600); font-weight: 500;">Success Rate (30d)</span>
-              <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--color-info-light); display: flex; align-items: center; justify-content: center;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--color-info)">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                </svg>
-              </div>
-            </div>
-            <div style="font-size: 2rem; font-weight: 700; color: var(--color-neutral-900); margin-bottom: 0.25rem;">97.2%</div>
-            <div style="font-size: 0.75rem; color: var(--color-info);">28 of 29 launches</div>
-          </div>
-        </div>
-
-        <!-- Active Launches Section -->
-        <div class="card" style="margin-bottom: 2rem;">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
-            <h2 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900);">Active Launches</h2>
-            <span class="badge badge-warning">3 in progress</span>
-          </div>
-
-          <div style="border: 1px solid var(--color-neutral-200); border-radius: 8px; overflow: hidden;">
-            <!-- Active Launch 1 -->
-            <div style="padding: 1.5rem; border-bottom: 1px solid var(--color-neutral-100);">
-              <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem;">
-                <div style="flex: 1;">
-                  <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-                    <h3 style="font-size: 1rem; font-weight: 600; color: var(--color-neutral-900);">Juniper Apartments</h3>
-                    <span class="chip chip-blue chip-sm">MF Stabilized (Standard)</span>
-                  </div>
-                  <div style="font-size: 0.875rem; color: var(--color-neutral-600); margin-bottom: 0.75rem;">
-                    Charlotte, NC • Started 3 minutes ago
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 1.5rem;">
-                    <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                      <strong>Campaigns:</strong> 2 of 3 created
-                    </span>
-                    <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                      <strong>Ad Groups:</strong> 5 of 8 created
-                    </span>
-                    <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                      <strong>Ads:</strong> 12 of 24 created
-                    </span>
-                  </div>
-                </div>
-                <span class="badge badge-warning" style="margin-left: 1rem;">In Progress</span>
-              </div>
-              <div style="background: var(--color-neutral-50); border-radius: 8px; height: 8px; overflow: hidden; margin-bottom: 0.75rem;">
-                <div style="background: var(--color-warning); height: 100%; width: 52%; transition: width 0.3s ease;"></div>
-              </div>
-              <div style="display: flex; align-items: center; justify-content: space-between;">
-                <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                  Current step: Creating search ad groups
-                </span>
-                <span style="font-size: 0.813rem; font-weight: 600; color: var(--color-warning);">52% complete</span>
-              </div>
-            </div>
-
-            <!-- Active Launch 2 -->
-            <div style="padding: 1.5rem; border-bottom: 1px solid var(--color-neutral-100);">
-              <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem;">
-                <div style="flex: 1;">
-                  <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-                    <h3 style="font-size: 1rem; font-weight: 600; color: var(--color-neutral-900);">Riverside Commons</h3>
-                    <span class="chip chip-purple chip-sm">MF Lease-up (High Velocity)</span>
-                  </div>
-                  <div style="font-size: 0.875rem; color: var(--color-neutral-600); margin-bottom: 0.75rem;">
-                    Austin, TX • Started 8 minutes ago
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 1.5rem;">
-                    <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                      <strong>Campaigns:</strong> 3 of 3 created
-                    </span>
-                    <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                      <strong>Ad Groups:</strong> 11 of 12 created
-                    </span>
-                    <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                      <strong>Ads:</strong> 28 of 36 created
-                    </span>
-                  </div>
-                </div>
-                <span class="badge badge-warning" style="margin-left: 1rem;">In Progress</span>
-              </div>
-              <div style="background: var(--color-neutral-50); border-radius: 8px; height: 8px; overflow: hidden; margin-bottom: 0.75rem;">
-                <div style="background: var(--color-warning); height: 100%; width: 81%; transition: width 0.3s ease;"></div>
-              </div>
-              <div style="display: flex; align-items: center; justify-content: space-between;">
-                <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                  Current step: Creating responsive search ads
-                </span>
-                <span style="font-size: 0.813rem; font-weight: 600; color: var(--color-warning);">81% complete</span>
-              </div>
-            </div>
-
-            <!-- Active Launch 3 -->
-            <div style="padding: 1.5rem;">
-              <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem;">
-                <div style="flex: 1;">
-                  <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-                    <h3 style="font-size: 1rem; font-weight: 600; color: var(--color-neutral-900);">Evergreen Place</h3>
-                    <span class="chip chip-blue chip-sm">MF Stabilized (Standard)</span>
-                  </div>
-                  <div style="font-size: 0.875rem; color: var(--color-neutral-600); margin-bottom: 0.75rem;">
-                    Portland, OR • Started 2 minutes ago
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 1.5rem;">
-                    <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                      <strong>Campaigns:</strong> 1 of 3 created
-                    </span>
-                    <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                      <strong>Ad Groups:</strong> 2 of 8 created
-                    </span>
-                    <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                      <strong>Ads:</strong> 4 of 24 created
-                    </span>
-                  </div>
-                </div>
-                <span class="badge badge-warning" style="margin-left: 1rem;">In Progress</span>
-              </div>
-              <div style="background: var(--color-neutral-50); border-radius: 8px; height: 8px; overflow: hidden; margin-bottom: 0.75rem;">
-                <div style="background: var(--color-warning); height: 100%; width: 28%; transition: width 0.3s ease;"></div>
-              </div>
-              <div style="display: flex; align-items: center; justify-content: space-between;">
-                <span style="font-size: 0.813rem; color: var(--color-neutral-600);">
-                  Current step: Creating campaigns
-                </span>
-                <span style="font-size: 0.813rem; font-weight: 600; color: var(--color-warning);">28% complete</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Recent Launch History -->
-        <div class="card">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
-            <h2 style="font-size: 1.125rem; font-weight: 600; color: var(--color-neutral-900);">Recent Launch History</h2>
-            <button class="btn btn-secondary btn-sm">View All</button>
-          </div>
-
-          <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-              <tr style="border-bottom: 2px solid var(--color-neutral-100);">
-                <th style="padding: 12px 16px; text-align: left; font-size: 0.813rem; font-weight: 600; color: var(--color-neutral-600); text-transform: uppercase; letter-spacing: 0.05em;">Property</th>
-                <th style="padding: 12px 16px; text-align: left; font-size: 0.813rem; font-weight: 600; color: var(--color-neutral-600); text-transform: uppercase; letter-spacing: 0.05em;">Blueprint</th>
-                <th style="padding: 12px 16px; text-align: left; font-size: 0.813rem; font-weight: 600; color: var(--color-neutral-600); text-transform: uppercase; letter-spacing: 0.05em;">Started</th>
-                <th style="padding: 12px 16px; text-align: left; font-size: 0.813rem; font-weight: 600; color: var(--color-neutral-600); text-transform: uppercase; letter-spacing: 0.05em;">Duration</th>
-                <th style="padding: 12px 16px; text-align: left; font-size: 0.813rem; font-weight: 600; color: var(--color-neutral-600); text-transform: uppercase; letter-spacing: 0.05em;">Status</th>
-                <th style="padding: 12px 16px; text-align: left; font-size: 0.813rem; font-weight: 600; color: var(--color-neutral-600); text-transform: uppercase; letter-spacing: 0.05em;">Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom: 1px solid var(--color-neutral-100);">
-                <td style="padding: 16px;">
-                  <div style="font-weight: 600; color: var(--color-neutral-900); margin-bottom: 2px;">Oak Towers</div>
-                  <div style="font-size: 13px; color: var(--color-neutral-500);">Seattle, WA</div>
-                </td>
-                <td style="padding: 16px;">
-                  <span class="chip chip-blue chip-sm">MF Stabilized (Standard)</span>
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  2 hours ago
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  6m 42s
-                </td>
-                <td style="padding: 16px;">
-                  <span class="badge badge-success">Completed</span>
-                </td>
-                <td style="padding: 16px;">
-                  <button class="btn btn-secondary btn-sm">View Logs</button>
-                </td>
-              </tr>
-
-              <tr style="border-bottom: 1px solid var(--color-neutral-100);">
-                <td style="padding: 16px;">
-                  <div style="font-weight: 600; color: var(--color-neutral-900); margin-bottom: 2px;">Parkview Heights</div>
-                  <div style="font-size: 13px; color: var(--color-neutral-500);">Denver, CO</div>
-                </td>
-                <td style="padding: 16px;">
-                  <span class="chip chip-green chip-sm">MF Stabilized (Low Occupancy)</span>
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  3 hours ago
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  7m 18s
-                </td>
-                <td style="padding: 16px;">
-                  <span class="badge badge-success">Completed</span>
-                </td>
-                <td style="padding: 16px;">
-                  <button class="btn btn-secondary btn-sm">View Logs</button>
-                </td>
-              </tr>
-
-              <tr style="border-bottom: 1px solid var(--color-neutral-100);">
-                <td style="padding: 16px;">
-                  <div style="font-weight: 600; color: var(--color-neutral-900); margin-bottom: 2px;">Maple Place</div>
-                  <div style="font-size: 13px; color: var(--color-neutral-500);">Boston, MA</div>
-                </td>
-                <td style="padding: 16px;">
-                  <span class="chip chip-blue chip-sm">MF Stabilized (Standard)</span>
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  4 hours ago
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  5m 54s
-                </td>
-                <td style="padding: 16px;">
-                  <span class="badge badge-success">Completed</span>
-                </td>
-                <td style="padding: 16px;">
-                  <button class="btn btn-secondary btn-sm">View Logs</button>
-                </td>
-              </tr>
-
-              <tr style="border-bottom: 1px solid var(--color-neutral-100);">
-                <td style="padding: 16px;">
-                  <div style="font-weight: 600; color: var(--color-neutral-900); margin-bottom: 2px;">Sunset Valley</div>
-                  <div style="font-size: 13px; color: var(--color-neutral-500);">Phoenix, AZ</div>
-                </td>
-                <td style="padding: 16px;">
-                  <span class="chip chip-blue chip-sm">MF Stabilized (Standard)</span>
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  5 hours ago
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  6m 21s
-                </td>
-                <td style="padding: 16px;">
-                  <span class="badge badge-success">Completed</span>
-                </td>
-                <td style="padding: 16px;">
-                  <button class="btn btn-secondary btn-sm">View Logs</button>
-                </td>
-              </tr>
-
-              <tr style="border-bottom: 1px solid var(--color-neutral-100);">
-                <td style="padding: 16px;">
-                  <div style="font-weight: 600; color: var(--color-neutral-900); margin-bottom: 2px;">Cornerstone Lofts</div>
-                  <div style="font-size: 13px; color: var(--color-neutral-500);">San Diego, CA</div>
-                </td>
-                <td style="padding: 16px;">
-                  <span class="chip chip-blue chip-sm">MF Stabilized (Standard)</span>
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  Yesterday
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  6m 12s
-                </td>
-                <td style="padding: 16px;">
-                  <span class="badge badge-success">Completed</span>
-                </td>
-                <td style="padding: 16px;">
-                  <button class="btn btn-secondary btn-sm">View Logs</button>
-                </td>
-              </tr>
-
-              <tr style="border-bottom: 1px solid var(--color-neutral-100); background: var(--color-error-light);">
-                <td style="padding: 16px;">
-                  <div style="font-weight: 600; color: var(--color-neutral-900); margin-bottom: 2px;">Harbor View</div>
-                  <div style="font-size: 13px; color: var(--color-neutral-500);">Miami, FL</div>
-                </td>
-                <td style="padding: 16px;">
-                  <span class="chip chip-purple chip-sm">MF Lease-up (High Velocity)</span>
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  Yesterday
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  2m 43s
-                </td>
-                <td style="padding: 16px;">
-                  <span class="badge badge-error">Failed</span>
-                </td>
-                <td style="padding: 16px;">
-                  <button class="btn btn-secondary btn-sm">View Logs</button>
-                </td>
-              </tr>
-
-              <tr>
-                <td style="padding: 16px;">
-                  <div style="font-weight: 600; color: var(--color-neutral-900); margin-bottom: 2px;">Sterling Plaza</div>
-                  <div style="font-size: 13px; color: var(--color-neutral-500);">Atlanta, GA</div>
-                </td>
-                <td style="padding: 16px;">
-                  <span class="chip chip-blue chip-sm">MF Stabilized (Standard)</span>
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  2 days ago
-                </td>
-                <td style="padding: 16px; color: var(--color-neutral-600); font-size: 0.875rem;">
-                  7m 05s
-                </td>
-                <td style="padding: 16px;">
-                  <span class="badge badge-success">Completed</span>
-                </td>
-                <td style="padding: 16px;">
-                  <button class="btn btn-secondary btn-sm">View Logs</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-neutral-100); display: flex; align-items: center; justify-content: space-between;">
-            <span style="font-size: 0.875rem; color: var(--color-neutral-600);">Showing 7 of 29 launches from last 30 days</span>
-            <div style="display: flex; gap: 0.5rem;">
-              <button class="btn btn-secondary btn-sm" disabled>Previous</button>
-              <button class="btn btn-secondary btn-sm">Next</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </main>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item">Templates Library</a>
+      <a href="app-stage-review.html" class="nav-item">Stage & Review</a>
+      <a href="app-rules-filters.html" class="nav-item">Rules & Filters</a>
+      <a href="app-launch-status.html" class="nav-item active">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="nav-item">Manage Properties</a>
+    </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">Launch Status</h1>
+      <p class="page-subtitle">Monitor deployment progress to Google Ads • Real-time updates • Deploying to 3 properties</p>
+    </div>
+
+    <!-- Info Banner -->
+    <div class="info-banner">
+      <svg class="info-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <div class="info-text">
+        <strong>Deployment Process:</strong> Campaigns are created sequentially in Google Ads. Each property takes approximately 2-3 minutes. You can safely leave this page - we'll send you an email when deployment completes. Click on any property or playbook name to view detailed deployment steps.
+      </div>
+    </div>
+
+    <!-- Launch Details by Playbook -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        Launch Details by Playbook
+      </div>
+
+      <table class="details-table clickable-table">
+        <thead>
+          <tr>
+            <th>Playbook Name</th>
+            <th>Industry Vertical</th>
+            <th>Platform</th>
+            <th>Total Properties</th>
+            <th>Completed</th>
+            <th>In Progress</th>
+            <th>Failed</th>
+            <th>Total Campaigns</th>
+            <th>Progress</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="playbookRow">
+            <td>
+              <a href="app-playbook-launch-detail.html?playbook=mf-standard" class="property-link">
+                <strong>MF Standard - Search Playbook</strong><br>
+                <span style="font-size: 12px; color: #5f6368;">Campaign Types: Brand Protection, Non-Brand Core</span>
+              </a>
+            </td>
+            <td>Multifamily Housing</td>
+            <td>Google Ads Search</td>
+            <td>3</td>
+            <td>
+              <span style="color: #1e8e3e; font-weight: 500;">2</span>
+            </td>
+            <td>
+              <span style="color: #1967d2; font-weight: 500;">1</span>
+            </td>
+            <td>
+              <span style="color: #5f6368; font-weight: 500;">0</span>
+            </td>
+            <td>6</td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                    <div style="height: 100%; width: 67%; background: linear-gradient(90deg, #1a73e8 0%, #4285f4 100%); transition: width 0.3s;"></div>
+                  </div>
+                  <span style="font-size: 12px; font-weight: 500; color: #1967d2;">67%</span>
+                </div>
+                <span style="font-size: 11px; color: #5f6368;">2 of 3 properties deployed</span>
+              </div>
+            </td>
+            <td>
+              <a href="app-playbook-launch-detail.html?playbook=mf-standard" class="btn-link">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                View Details
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Launch Details by Property -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+        </svg>
+        Launch Details by Property
+      </div>
+
+      <table class="details-table clickable-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Campaigns</th>
+            <th>Ad Groups</th>
+            <th>Keywords</th>
+            <th>Ads</th>
+            <th>Extensions</th>
+            <th>Conversions</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <a href="app-property-launch-detail.html?property=juniper" class="property-link">
+                <strong>Juniper Apartments</strong><br>
+                <span style="font-size: 12px; color: #5f6368;">Charlotte, NC • Budget: $200/day</span>
+              </a>
+            </td>
+            <td>2</td>
+            <td>12</td>
+            <td>270</td>
+            <td>38</td>
+            <td>10</td>
+            <td>3</td>
+            <td><span class="status-indicator status-success">
+              <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Complete
+            </span></td>
+            <td>
+              <a href="app-property-launch-detail.html?property=juniper" class="btn-link">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                View Details
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="app-property-launch-detail.html?property=oakridge" class="property-link">
+                <strong>Oak Ridge Commons</strong><br>
+                <span style="font-size: 12px; color: #5f6368;">Dallas, TX • Budget: $250/day</span>
+              </a>
+            </td>
+            <td>2</td>
+            <td>12</td>
+            <td>270</td>
+            <td>38</td>
+            <td>10</td>
+            <td>3</td>
+            <td><span class="status-indicator status-success">
+              <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Complete
+            </span></td>
+            <td>
+              <a href="app-property-launch-detail.html?property=oakridge" class="btn-link">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                View Details
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="app-property-launch-detail.html?property=parkview" class="property-link">
+                <strong>Parkview Estates</strong><br>
+                <span style="font-size: 12px; color: #5f6368;">Houston, TX • Budget: $220/day</span>
+              </a>
+            </td>
+            <td>2</td>
+            <td>12</td>
+            <td><span style="color: #1a73e8;">180 / 270</span></td>
+            <td><span style="color: #5f6368;">0 / 38</span></td>
+            <td><span style="color: #5f6368;">0 / 10</span></td>
+            <td><span style="color: #5f6368;">0 / 3</span></td>
+            <td><span class="status-indicator status-processing">
+              <div class="spinner" style="width: 12px; height: 12px; border-width: 2px; border-color: rgba(25,103,210,0.3); border-top-color: #1967d2;"></div>
+              In Progress
+            </span></td>
+            <td>
+              <a href="app-property-launch-detail.html?property=parkview" class="btn-link">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                View Details
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button class="btn-action btn-action-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Back to Stage & Review
+      </button>
+      <button class="btn-action btn-action-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+        </svg>
+        Download Report
+      </button>
+      <button class="btn-action btn-action-primary" disabled style="opacity: 0.5; cursor: not-allowed;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+        </svg>
+        Open in Google Ads (Available when complete)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Simulate progress
+      let progress = 67;
+
+      const progressInterval = setInterval(() => {
+        if (progress < 100) {
+          progress += 5;
+
+          if (progress >= 100) {
+            clearInterval(progressInterval);
+
+            // Update playbook table (first table now)
+            const playbookRow = document.getElementById('playbookRow');
+
+            // Update Completed count
+            playbookRow.cells[4].innerHTML = '<span style="color: #1e8e3e; font-weight: 500;">3</span>';
+
+            // Update In Progress count
+            playbookRow.cells[5].innerHTML = '<span style="color: #5f6368; font-weight: 500;">0</span>';
+
+            // Update Progress bar and percentage
+            playbookRow.cells[8].innerHTML = `
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                    <div style="height: 100%; width: 100%; background: linear-gradient(90deg, #1e8e3e 0%, #34a853 100%); transition: width 0.3s;"></div>
+                  </div>
+                  <span style="font-size: 12px; font-weight: 500; color: #1e8e3e;">100%</span>
+                </div>
+                <span style="font-size: 11px; color: #1e8e3e; font-weight: 500;">✓ All 3 properties deployed</span>
+              </div>
+            `;
+
+            // Update property table (second table now)
+            const allTables = document.querySelectorAll('.details-table');
+            const propertyTable = allTables[1]; // Second table is Launch Details by Property
+            const lastRow = propertyTable.querySelectorAll('tbody tr')[2];
+            lastRow.cells[3].innerHTML = '270';
+            lastRow.cells[4].innerHTML = '38';
+            lastRow.cells[5].innerHTML = '10';
+            lastRow.cells[6].innerHTML = '3';
+            lastRow.cells[7].innerHTML = '<span class="status-indicator status-success"><svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Complete</span>';
+
+            // Enable Google Ads button
+            const googleAdsBtn = document.querySelector('.btn-action-primary');
+            googleAdsBtn.disabled = false;
+            googleAdsBtn.style.opacity = '1';
+            googleAdsBtn.style.cursor = 'pointer';
+            googleAdsBtn.textContent = ' Open in Google Ads';
+            googleAdsBtn.insertAdjacentHTML('afterbegin', '<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> ');
+          }
+        }
+      }, 500);
+
+      // Action buttons
+      document.querySelector('.btn-action-outline').addEventListener('click', () => {
+        window.location.href = 'app-stage-review.html';
+      });
+
+      document.querySelectorAll('.btn-action-outline')[1].addEventListener('click', () => {
+        alert('Downloading deployment report...\n\nReport would include:\n• Campaign details\n• Keywords and ads\n• Budget allocation\n• Conversion tracking setup\n• Performance benchmarks');
+      });
+    });
+  </script>
 </body>
 </html>

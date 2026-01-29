@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage & Review - HELIX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    /* Header styles */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Main container */
+    .main-container {
+      margin-top: 120px;
+      display: flex;
+      height: calc(100vh - 120px);
+    }
+
+    /* Left panel - Properties */
+    .properties-panel {
+      width: 320px;
+      background: #fff;
+      border-right: 1px solid #dadce0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      padding: 20px;
+      border-bottom: 1px solid #dadce0;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: #5f6368;
+    }
+
+    .properties-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+
+    .property-item {
+      padding: 12px 16px;
+      transition: background 0.2s;
+      border-left: 3px solid transparent;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .property-item:hover {
+      background: #f8f9fa;
+    }
+
+    .property-item.selected {
+      background: #e8f0fe;
+      border-left-color: #1a73e8;
+    }
+
+    .property-checkbox {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #1a73e8;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .property-item-content {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .property-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    .property-meta {
+      font-size: 12px;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .status-ready {
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    .status-review {
+      background: #fef7e0;
+      color: #ea8600;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .content-header {
+      background: #fff;
+      border-bottom: 1px solid #dadce0;
+      padding: 20px 32px;
+    }
+
+    .content-title {
+      font-size: 24px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .content-subtitle {
+      font-size: 14px;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .content-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px;
+    }
+
+    /* Review Card */
+    .review-card {
+      background: #fff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      background: #f8f9fa;
+      border-bottom: 1px solid #dadce0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #202124;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 20px;
+      height: 20px;
+      color: #1a73e8;
+    }
+
+    .card-badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .review-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .review-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5f6368;
+      text-transform: uppercase;
+      border-bottom: 1px solid #f1f3f4;
+    }
+
+    .review-table td {
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #202124;
+      border-bottom: 1px solid #f1f3f4;
+    }
+
+    .review-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .tag-value {
+      font-family: 'Roboto Mono', monospace;
+      background: #e8f0fe;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #1967d2;
+    }
+
+    /* Info banner */
+    .info-banner {
+      background: #e8f0fe;
+      border-left: 4px solid #1a73e8;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .info-icon {
+      width: 20px;
+      height: 20px;
+      color: #1a73e8;
+      flex-shrink: 0;
+    }
+
+    .info-text {
+      font-size: 14px;
+      color: #174ea6;
+      line-height: 1.5;
+    }
+
+    /* Warning banner */
+    .warning-banner {
+      background: #fef7e0;
+      border-left: 4px solid #ea8600;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .warning-icon {
+      width: 20px;
+      height: 20px;
+      color: #ea8600;
+      flex-shrink: 0;
+    }
+
+    .warning-text {
+      font-size: 14px;
+      color: #b26000;
+      line-height: 1.5;
+    }
+
+    /* Summary stats */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 500;
+      color: #1a73e8;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Action buttons at bottom */
+    .actions-footer {
+      background: #fff;
+      border-top: 1px solid #dadce0;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-info {
+      font-size: 13px;
+      color: #5f6368;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-footer {
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-footer-secondary {
+      background: #fff;
+      color: #5f6368;
+      border: 1px solid #dadce0;
+    }
+
+    .btn-footer-secondary:hover {
+      background: #f8f9fa;
+    }
+
+    .btn-footer-primary {
+      background: #1a73e8;
+      color: #fff;
+    }
+
+    .btn-footer-primary:hover {
+      background: #1967d2;
+    }
+
+    /* Validation icon */
+    .validation-icon {
+      width: 20px;
+      height: 20px;
+      color: #1e8e3e;
+    }
+
+    .validation-icon.error {
+      color: #d93025;
+    }
+  </style>
+</head>
+<body>
+  <!-- App Header -->
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <div class="user-avatar">JD</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item">Templates Library</a>
+      <a href="app-stage-review.html" class="nav-item active">Stage & Review</a>
+      <a href="app-rules-filters.html" class="nav-item">Rules & Filters</a>
+      <a href="app-launch-status.html" class="nav-item">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="nav-item">Manage Properties</a>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Properties Panel -->
+    <div class="properties-panel">
+      <div class="panel-header">
+        <div class="panel-title">Select Properties for Launch</div>
+        <div style="font-size: 12px; color: #5f6368; margin-bottom: 12px;">
+          <span id="selectedCount">2</span> of 3 properties selected
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input type="text" class="search-input" placeholder="Search properties">
+        </div>
+      </div>
+
+      <div class="properties-list">
+        <div class="property-item selected" data-property="juniper">
+          <input type="checkbox" class="property-checkbox" id="prop-juniper" checked>
+          <label for="prop-juniper" class="property-item-content">
+            <div class="property-name">Juniper Apartments</div>
+            <div class="property-meta">
+              <span class="status-badge status-ready">Ready to Launch</span>
+              <span>Charlotte, NC</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="property-item" data-property="oak-ridge">
+          <input type="checkbox" class="property-checkbox" id="prop-oak-ridge" checked>
+          <label for="prop-oak-ridge" class="property-item-content">
+            <div class="property-name">Oak Ridge Commons</div>
+            <div class="property-meta">
+              <span class="status-badge status-ready">Ready to Launch</span>
+              <span>Dallas, TX</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="property-item" data-property="parkview">
+          <input type="checkbox" class="property-checkbox" id="prop-parkview">
+          <label for="prop-parkview" class="property-item-content">
+            <div class="property-name">Parkview Estates</div>
+            <div class="property-meta">
+              <span class="status-badge status-review">Needs Review</span>
+              <span>Houston, TX</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="content-header">
+        <div class="content-title">Juniper Apartments - Review & Launch</div>
+        <div class="content-subtitle">
+          <svg width="16" height="16" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>All validations passed • Playbook: MF Standard • 2 campaigns, 12 ad groups</span>
+        </div>
+      </div>
+
+      <div class="content-body">
+        <!-- Info Banner -->
+        <div class="info-banner">
+          <svg class="info-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div class="info-text">
+            <strong>Review Configuration:</strong> This page shows how your playbook will be deployed to Google Ads for Juniper Apartments. All Knowledge Graph tags have been replaced with property-specific values. Review carefully before launching.
+          </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="summary-stats">
+          <div class="stat-card">
+            <div class="stat-value">2</div>
+            <div class="stat-label">Campaigns</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Ad Groups</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">270</div>
+            <div class="stat-label">Keywords</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">38</div>
+            <div class="stat-label">Ads</div>
+          </div>
+        </div>
+
+        <!-- Playbook Overview -->
+        <div class="review-card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              Playbook Overview
+            </div>
+            <div class="card-badge">MF Standard</div>
+          </div>
+          <div class="card-body">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>Setting</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Playbook Name</td>
+                  <td><span class="tag-value">MF Standard - Search Playbook</span></td>
+                </tr>
+                <tr>
+                  <td>Industry Vertical</td>
+                  <td><span class="tag-value">Multifamily Housing / Real Estate</span></td>
+                </tr>
+                <tr>
+                  <td>Platform</td>
+                  <td><span class="tag-value">Google Ads - Search Network</span></td>
+                </tr>
+                <tr>
+                  <td>Total Budget Allocation</td>
+                  <td><span class="tag-value">$200/day (100%)</span></td>
+                </tr>
+                <tr>
+                  <td>Active Conditional Rules</td>
+                  <td><span class="tag-value">2 rules applied</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Campaign Structure Overview -->
+        <div class="review-card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+              </svg>
+              Campaign Structure Overview
+            </div>
+            <div class="card-badge">2 Campaigns</div>
+          </div>
+          <div class="card-body">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>Campaign</th>
+                  <th>Budget</th>
+                  <th>Ad Groups</th>
+                  <th>Keywords</th>
+                  <th>Ads</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>MF | Search | Brand</strong><br><span style="font-size: 12px; color: #5f6368;">Brand Protection Campaign</span></td>
+                  <td>$40/day<br><span style="font-size: 12px; color: #5f6368;">(20%)</span></td>
+                  <td>2</td>
+                  <td>30</td>
+                  <td>6</td>
+                </tr>
+                <tr>
+                  <td><strong>MF | Search | Non-Brand Core</strong><br><span style="font-size: 12px; color: #5f6368;">Non-Brand Acquisition</span></td>
+                  <td>$160/day<br><span style="font-size: 12px; color: #5f6368;">(80%)</span></td>
+                  <td>10</td>
+                  <td>240</td>
+                  <td>32</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Campaign 1 -->
+        <div class="review-card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              Campaign: MF | Search | Brand | Juniper Apartments
+            </div>
+            <div class="card-badge">✓ Validated</div>
+          </div>
+          <div class="card-body">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>Setting</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Campaign Status</td>
+                  <td><span class="tag-value">Enabled</span></td>
+                </tr>
+                <tr>
+                  <td>Daily Budget</td>
+                  <td><span class="tag-value">$40 (20% of $200 total)</span></td>
+                </tr>
+                <tr>
+                  <td>Bid Strategy</td>
+                  <td><span class="tag-value">Target CPA - $250</span></td>
+                </tr>
+                <tr>
+                  <td>Location Targeting</td>
+                  <td><span class="tag-value">RADIUS 15 miles - Charlotte, NC 28202</span></td>
+                </tr>
+                <tr>
+                  <td>Networks</td>
+                  <td><span class="tag-value">Google Search + Search Partners</span></td>
+                </tr>
+                <tr>
+                  <td>Ad Schedule</td>
+                  <td><span class="tag-value">All days, All hours</span></td>
+                </tr>
+                <tr>
+                  <td>Ad Rotation</td>
+                  <td><span class="tag-value">Optimize for conversions</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="margin-top: 20px;">
+              <strong style="font-size: 14px; color: #202124;">Ad Groups (2):</strong>
+              <ul style="margin-top: 12px; padding-left: 20px; color: #5f6368; font-size: 14px; line-height: 2;">
+                <li><strong>Brand Exact Match</strong> - 15 keywords, 3 RSAs</li>
+                <li><strong>Brand Phrase Match</strong> - 15 keywords, 3 RSAs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campaign 2 -->
+        <div class="review-card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              Campaign: MF | Search | Non-Brand Core | Juniper Apartments
+            </div>
+            <div class="card-badge">✓ Validated</div>
+          </div>
+          <div class="card-body">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>Setting</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Campaign Status</td>
+                  <td><span class="tag-value">Enabled</span></td>
+                </tr>
+                <tr>
+                  <td>Daily Budget</td>
+                  <td><span class="tag-value">$160 (80% of $200 total)</span></td>
+                </tr>
+                <tr>
+                  <td>Bid Strategy</td>
+                  <td><span class="tag-value">Maximize Conversions</span></td>
+                </tr>
+                <tr>
+                  <td>Location Targeting</td>
+                  <td><span class="tag-value">RADIUS 15 miles - Charlotte, NC 28202</span></td>
+                </tr>
+                <tr>
+                  <td>Networks</td>
+                  <td><span class="tag-value">Google Search + Search Partners</span></td>
+                </tr>
+                <tr>
+                  <td>Ad Schedule</td>
+                  <td><span class="tag-value">All days, All hours</span></td>
+                </tr>
+                <tr>
+                  <td>Ad Rotation</td>
+                  <td><span class="tag-value">Optimize for conversions</span></td>
+                </tr>
+                <tr>
+                  <td>Negative Keywords</td>
+                  <td><span class="tag-value">Brand terms excluded (15 negative keywords)</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="margin-top: 20px;">
+              <strong style="font-size: 14px; color: #202124;">Ad Groups (10):</strong>
+              <ul style="margin-top: 12px; padding-left: 20px; color: #5f6368; font-size: 14px; line-height: 2;">
+                <li><strong>Apartments [City] - Exact</strong> - 24 keywords, 3 RSAs</li>
+                <li><strong>Apartments [City] - Phrase</strong> - 24 keywords, 3 RSAs</li>
+                <li><strong>Apartments Near Me - Exact</strong> - 20 keywords, 3 RSAs</li>
+                <li><strong>Apartments Near Me - Phrase</strong> - 20 keywords, 3 RSAs</li>
+                <li><strong>[Bed Count] Bedroom Apartments</strong> - 30 keywords, 4 RSAs</li>
+                <li><strong>Luxury Apartments [City]</strong> - 22 keywords, 3 RSAs</li>
+                <li><strong>Pet-Friendly Apartments</strong> - 20 keywords, 3 RSAs</li>
+                <li><strong>Apartments with Pool/Gym</strong> - 30 keywords, 4 RSAs</li>
+                <li><strong>Move-In Specials</strong> - 25 keywords, 3 RSAs</li>
+                <li><strong>Floor Plans & Pricing</strong> - 25 keywords, 3 RSAs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Knowledge Graph Tags -->
+        <div class="review-card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+              </svg>
+              Knowledge Graph Tags - Resolved Values
+            </div>
+            <div class="card-badge">15 Tags Used</div>
+          </div>
+          <div class="card-body">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>Tag</th>
+                  <th>Resolved Value</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>[property_name]</td>
+                  <td><span class="tag-value">Juniper Apartments</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+                </tr>
+                <tr>
+                  <td>[property_code]</td>
+                  <td><span class="tag-value">JUN-CLT-001</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+                </tr>
+                <tr>
+                  <td>[city]</td>
+                  <td><span class="tag-value">Charlotte</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+                </tr>
+                <tr>
+                  <td>[state]</td>
+                  <td><span class="tag-value">NC</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+                </tr>
+                <tr>
+                  <td>[geo_targets]</td>
+                  <td><span class="tag-value">Charlotte, NC 28202</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+                </tr>
+                <tr>
+                  <td>[daily_budget]</td>
+                  <td><span class="tag-value">$200</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Budget Config</td>
+                </tr>
+                <tr>
+                  <td>[target_cpa]</td>
+                  <td><span class="tag-value">$250</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Budget Config</td>
+                </tr>
+                <tr>
+                  <td>[phone_number]</td>
+                  <td><span class="tag-value">(704) 555-0123</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Contact Data</td>
+                </tr>
+                <tr>
+                  <td>[website_url]</td>
+                  <td><span class="tag-value">https://juniperapartments.com</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Contact Data</td>
+                </tr>
+                <tr>
+                  <td>[starting_price]</td>
+                  <td><span class="tag-value">$1,250</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Pricing Data</td>
+                </tr>
+                <tr>
+                  <td>[bed_count]</td>
+                  <td><span class="tag-value">1, 2, 3 bed</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+                </tr>
+                <tr>
+                  <td>[amenities]</td>
+                  <td><span class="tag-value">Pool, Gym, Pet-Friendly</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+                </tr>
+                <tr>
+                  <td>[zip_code]</td>
+                  <td><span class="tag-value">28202</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+                </tr>
+                <tr>
+                  <td>[region]</td>
+                  <td><span class="tag-value">Southeast</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Location Data</td>
+                </tr>
+                <tr>
+                  <td>[property_type]</td>
+                  <td><span class="tag-value">Garden Style</span></td>
+                  <td style="font-size: 12px; color: #5f6368;">Property Data</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Conditional Logic Applied -->
+        <div class="review-card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+              Conditional Logic Rules - Active Conditions
+            </div>
+            <div class="card-badge">2 Rules Applied</div>
+          </div>
+          <div class="card-body">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>Rule</th>
+                  <th>Condition</th>
+                  <th>Action Taken</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 500;">Budget Threshold Rule</td>
+                  <td><span class="tag-value">IF [daily_budget] < $300</span></td>
+                  <td>Standard bidding strategy applied</td>
+                  <td>
+                    <svg width="20" height="20" style="color: #1e8e3e;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Location Rule</td>
+                  <td><span class="tag-value">IF [city] = "Charlotte"</span></td>
+                  <td>Enabled competitive conquest keywords, 15mi radius</td>
+                  <td>
+                    <svg width="20" height="20" style="color: #1e8e3e;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Validation Results -->
+        <div class="review-card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Pre-Launch Validation
+            </div>
+            <div class="card-badge">All Passed</div>
+          </div>
+          <div class="card-body">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>Check Category</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 500;">Campaign Structure</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>All campaign names within 255 character limit</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Budget Allocation</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>Budget totals 100% ($200/day allocated across 2 campaigns)</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Knowledge Graph Tags</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>All 15 tags resolved successfully with no missing values</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Ad Copy Compliance</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>38 ads validated: Headlines (30 chars max), Descriptions (90 chars max)</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Keywords Quality</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>270 keywords validated: No duplicates, proper match types assigned</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Location Targeting</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>Radius targeting validated: 15 miles around Charlotte, NC 28202</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Bid Strategy Settings</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>Brand: Target CPA ($250), Non-Brand: Maximize Conversions</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Google Ads Policy</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>No policy violations detected (Trademarks, Prohibited content)</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Fair Housing Compliance</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>No discriminatory language detected in ad copy or targeting</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Conversion Tracking</td>
+                  <td>
+                    <svg width="20" height="20" class="validation-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </td>
+                  <td>Conversion actions configured: Form Submit, Phone Call, Chat Started</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Ad Extensions Preview -->
+        <div class="review-card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+              </svg>
+              Ad Extensions Configuration
+            </div>
+            <div class="card-badge">10 Extensions</div>
+          </div>
+          <div class="card-body">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>Extension Type</th>
+                  <th>Configuration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sitelink Extensions</td>
+                  <td>4 sitelinks: Floor Plans, Amenities, Virtual Tour, Contact Us</td>
+                  <td><span class="tag-value">Configured</span></td>
+                </tr>
+                <tr>
+                  <td>Call Extensions</td>
+                  <td>(704) 555-0123 • Click-to-call enabled</td>
+                  <td><span class="tag-value">Configured</span></td>
+                </tr>
+                <tr>
+                  <td>Location Extensions</td>
+                  <td>Charlotte, NC 28202 • Map link enabled</td>
+                  <td><span class="tag-value">Configured</span></td>
+                </tr>
+                <tr>
+                  <td>Callout Extensions</td>
+                  <td>3 callouts: "Pool & Gym", "Pet-Friendly", "Available Now"</td>
+                  <td><span class="tag-value">Configured</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions Footer -->
+      <div class="actions-footer">
+        <div class="footer-info">
+          Ready to launch • Last reviewed: 2 minutes ago
+        </div>
+        <div class="footer-actions">
+          <button class="btn-footer btn-footer-secondary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            Back to Editor
+          </button>
+          <button class="btn-footer btn-footer-primary" id="launchBtnFooter">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+            </svg>
+            Launch to Google Ads
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Handle checkbox changes for property selection
+      const checkboxes = document.querySelectorAll('.property-checkbox');
+      const selectedCountEl = document.getElementById('selectedCount');
+
+      function updateSelectedCount() {
+        const selectedCount = document.querySelectorAll('.property-checkbox:checked').length;
+        selectedCountEl.textContent = selectedCount;
+
+        // Update launch button text
+        const launchBtn = document.getElementById('launchBtn');
+        const launchBtnFooter = document.getElementById('launchBtnFooter');
+        if (launchBtn) launchBtn.textContent = `Launch to Google Ads (${selectedCount} properties)`;
+        if (launchBtnFooter) launchBtnFooter.innerHTML = `<span class="material-icons">rocket_launch</span>Launch to Google Ads (${selectedCount} properties)`;
+      }
+
+      checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function(e) {
+          e.stopPropagation();
+          updateSelectedCount();
+        });
+      });
+
+      // Click on property item content to view details
+      const propertyItems = document.querySelectorAll('.property-item');
+      const propertyLabels = document.querySelectorAll('.property-item-content');
+
+      propertyLabels.forEach((label, index) => {
+        label.addEventListener('click', function(e) {
+          // Don't trigger if clicking on the checkbox itself
+          if (e.target.type === 'checkbox') return;
+
+          propertyItems.forEach(i => i.classList.remove('selected'));
+          propertyItems[index].classList.add('selected');
+
+          const propertyName = this.querySelector('.property-name').textContent;
+          document.querySelector('.content-title').textContent = `${propertyName} - Review & Launch`;
+        });
+      });
+
+      // Launch buttons
+      const launchBtn = document.getElementById('launchBtn');
+      const launchBtnFooter = document.getElementById('launchBtnFooter');
+
+      function handleLaunch() {
+        const selectedProperties = Array.from(document.querySelectorAll('.property-checkbox:checked'))
+          .map(cb => cb.closest('.property-item').querySelector('.property-name').textContent);
+
+        if (selectedProperties.length === 0) {
+          alert('Please select at least one property to launch.');
+          return;
+        }
+
+        const propertiesList = selectedProperties.map(p => `• ${p}`).join('\n');
+
+        if (confirm(`Launch campaigns to Google Ads for ${selectedProperties.length} ${selectedProperties.length === 1 ? 'property' : 'properties'}?\n\n${propertiesList}\n\nTotal:\n• ${selectedProperties.length * 2} campaigns\n• ${selectedProperties.length * 12} ad groups\n• ${selectedProperties.length * 270} keywords\n• ${selectedProperties.length * 38} ads\n\nThis action cannot be undone.`)) {
+          alert('Launching to Google Ads...\n\nThis would connect to Google Ads API and deploy the campaigns.\n\nIn the full version, you would be redirected to Launch Status page to monitor progress.');
+          window.location.href = 'app-launch-status.html';
+        }
+      }
+
+      launchBtn.addEventListener('click', handleLaunch);
+      launchBtnFooter.addEventListener('click', handleLaunch);
+
+      // Initialize count
+      updateSelectedCount();
+
+      // Back to editor
+      const backBtn = document.querySelector('.btn-footer-secondary');
+      backBtn.addEventListener('click', () => {
+        window.location.href = 'app-playbook-editor.html';
+      });
+    });
+  </script>
+</body>
+</html>

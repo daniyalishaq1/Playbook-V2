@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Graph - HELIX Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .app-header {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Google Sans', sans-serif;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .app-logo-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    .header-nav {
+      padding: 0 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 16px 0;
+      color: #5f6368;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #1a73e8;
+    }
+
+    .nav-item.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* Main Container */
+    .main-container {
+      display: flex;
+      height: calc(100vh - 120px);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: white;
+      border-bottom: 1px solid #dadce0;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .toolbar-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 40px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      fill: #5f6368;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Roboto', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #1a73e8;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1765cc;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .btn-outline {
+      background: white;
+      color: #1a73e8;
+      border: 1px solid #dadce0;
+    }
+
+    .btn-outline:hover {
+      background: #f8f9fa;
+      border-color: #1a73e8;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      background: white;
+      padding: 16px 24px;
+      display: flex;
+      gap: 32px;
+      border-bottom: 1px solid #dadce0;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 500;
+      color: #202124;
+      font-family: 'Google Sans', sans-serif;
+    }
+
+    /* Table Container */
+    .table-container {
+      flex: 1;
+      overflow: auto;
+      background: white;
+      margin: 24px;
+      border-radius: 8px;
+      border: 1px solid #dadce0;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table thead {
+      background: #f8f9fa;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .data-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #dadce0;
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f3f4;
+      font-size: 14px;
+      color: #202124;
+    }
+
+    .data-table tbody tr:hover {
+      background: #f8f9fa;
+    }
+
+    .property-name {
+      font-weight: 500;
+      color: #1a73e8;
+      cursor: pointer;
+    }
+
+    .property-name:hover {
+      text-decoration: underline;
+    }
+
+    .editable-cell {
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: all 0.2s;
+      display: inline-block;
+      min-width: 80px;
+    }
+
+    .editable-cell:hover {
+      background: #f1f3f4;
+    }
+
+    .editable-cell.editing {
+      background: white;
+      border: 2px solid #1a73e8;
+      padding: 2px 6px;
+    }
+
+    .cell-input {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      width: 100%;
+      outline: none;
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .status-validated {
+      background: #e6f4ea;
+      color: #1e8e3e;
+    }
+
+    .status-missing {
+      background: #fce8e6;
+      color: #c5221f;
+    }
+
+    .status-incomplete {
+      background: #fef7e0;
+      color: #ea8600;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+      padding: 24px;
+      border-bottom: 1px solid #dadce0;
+    }
+
+    .modal-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      background: white;
+      cursor: pointer;
+    }
+
+    .form-help {
+      font-size: 12px;
+      color: #5f6368;
+      margin-top: 4px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid #dadce0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag-chip {
+      background: #e8f0fe;
+      color: #1a73e8;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-chip-delete {
+      cursor: pointer;
+      font-weight: bold;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+
+    .tag-chip-delete:hover {
+      opacity: 1;
+    }
+
+    /* Info Banner */
+    .info-banner {
+      background: #e8f0fe;
+      border: 1px solid #d2e3fc;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 24px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .info-banner-icon {
+      width: 20px;
+      height: 20px;
+      fill: #1a73e8;
+      flex-shrink: 0;
+    }
+
+    .info-banner-content {
+      flex: 1;
+    }
+
+    .info-banner-title {
+      font-weight: 500;
+      color: #1a73e8;
+      margin-bottom: 4px;
+    }
+
+    .info-banner-text {
+      font-size: 14px;
+      color: #174ea6;
+    }
+
+    /* Action Menu */
+    .action-menu {
+      position: relative;
+      display: inline-block;
+    }
+
+    .action-menu-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      min-width: 160px;
+      z-index: 100;
+      margin-top: 4px;
+    }
+
+    .action-menu-content.active {
+      display: block;
+    }
+
+    .action-menu-item {
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #202124;
+      cursor: pointer;
+      transition: background 0.2s;
+      border-bottom: 1px solid #f1f3f4;
+    }
+
+    .action-menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .action-menu-item:hover {
+      background: #f8f9fa;
+    }
+
+    /* Checkbox */
+    .checkbox {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #1a73e8;
+    }
+
+    /* Bulk Actions Bar */
+    .bulk-actions {
+      display: none;
+      background: #1a73e8;
+      color: white;
+      padding: 12px 24px;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .bulk-actions.active {
+      display: flex;
+    }
+
+    .bulk-actions-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .bulk-actions-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-bulk {
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-bulk:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <a href="app-dashboard.html" class="app-logo">
+        <div class="app-logo-icon">H</div>
+        <span class="app-logo-text">HELIX Playbook</span>
+      </a>
+      <div class="header-actions">
+        <div class="user-avatar">JD</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a href="app-dashboard.html" class="nav-item">Playbook Library</a>
+      <a href="app-templates-library.html" class="nav-item">Templates Library</a>
+      <a href="app-stage-review.html" class="nav-item">Stage & Review</a>
+      <a href="app-rules-filters.html" class="nav-item">Rules & Filters</a>
+      <a href="app-launch-status.html" class="nav-item">Launch Status</a>
+      <a href="app-knowledge-graph.html" class="nav-item active">Manage Properties</a>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <div class="content-area">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="toolbar-title">Knowledge Graph</div>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24">
+              <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <input type="text" class="search-input" placeholder="Search properties or tags..." id="searchInput">
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-outline" id="addTagBtn">+ Add Tag</button>
+          <button class="btn btn-outline" id="importBtn">Import Data</button>
+          <button class="btn btn-outline" id="exportBtn">Export Data</button>
+          <button class="btn btn-primary" id="saveChangesBtn">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- Bulk Actions -->
+      <div class="bulk-actions" id="bulkActions">
+        <span class="bulk-actions-text" id="bulkText">0 properties selected</span>
+        <div class="bulk-actions-buttons">
+          <button class="btn-bulk" id="bulkEditBtn">Bulk Edit</button>
+          <button class="btn-bulk" id="bulkValidateBtn">Validate</button>
+          <button class="btn-bulk" id="bulkExportBtn">Export Selected</button>
+          <button class="btn-bulk" id="bulkClearBtn">Clear Selection</button>
+        </div>
+      </div>
+
+      <!-- Info Banner -->
+      <div class="info-banner">
+        <svg class="info-banner-icon" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+        <div class="info-banner-content">
+          <div class="info-banner-title">Knowledge Graph Tag System</div>
+          <div class="info-banner-text">Tags like [property_name], [city], and [daily_budget] are automatically replaced when launching playbooks. Click any cell to edit values. All changes are validated before saving.</div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-label">Total Properties</div>
+          <div class="stat-value">8</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Active Tags</div>
+          <div class="stat-value">15</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Validated</div>
+          <div class="stat-value">6</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Needs Review</div>
+          <div class="stat-value">2</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" class="checkbox" id="selectAll"></th>
+              <th>Property Name</th>
+              <th>City</th>
+              <th>Neighborhood</th>
+              <th>Daily Budget</th>
+              <th>Price Range</th>
+              <th>Property Type</th>
+              <th>Phone Number</th>
+              <th>Geo Targets</th>
+              <th>Top Amenities</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="propertyTable">
+            <tr>
+              <td><input type="checkbox" class="checkbox property-checkbox"></td>
+              <td><a href="app-property-editor.html?property=juniper" class="property-name">Juniper Apartments</a></td>
+              <td><span class="editable-cell" data-property="juniper" data-tag="city">Charlotte</span></td>
+              <td><span class="editable-cell" data-property="juniper" data-tag="neighborhood">South End</span></td>
+              <td><span class="editable-cell" data-property="juniper" data-tag="daily_budget">$200</span></td>
+              <td><span class="editable-cell" data-property="juniper" data-tag="price_range">$1,450 - $2,800</span></td>
+              <td><span class="editable-cell" data-property="juniper" data-tag="property_type">Standard</span></td>
+              <td><span class="editable-cell" data-property="juniper" data-tag="phone">(704) 555-0123</span></td>
+              <td><span class="editable-cell" data-property="juniper" data-tag="geo_targets">Charlotte, NC 28202</span></td>
+              <td><span class="editable-cell" data-property="juniper" data-tag="amenities">Pool, Gym, Pet-Friendly</span></td>
+              <td><span class="status-badge status-validated">Validated</span></td>
+              <td><a href="app-property-editor.html?property=juniper" class="btn btn-outline" style="padding: 4px 12px; font-size: 13px; text-decoration: none;">Edit</a></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="checkbox property-checkbox"></td>
+              <td><a href="app-property-editor.html?property=riverside" class="property-name">Riverside Commons</a></td>
+              <td><span class="editable-cell" data-property="riverside" data-tag="city">Charlotte</span></td>
+              <td><span class="editable-cell" data-property="riverside" data-tag="neighborhood">NoDa</span></td>
+              <td><span class="editable-cell" data-property="riverside" data-tag="daily_budget">$175</span></td>
+              <td><span class="editable-cell" data-property="riverside" data-tag="price_range">$1,250 - $2,400</span></td>
+              <td><span class="editable-cell" data-property="riverside" data-tag="property_type">Standard</span></td>
+              <td><span class="editable-cell" data-property="riverside" data-tag="phone">(704) 555-0124</span></td>
+              <td><span class="editable-cell" data-property="riverside" data-tag="geo_targets">Charlotte, NC 28205</span></td>
+              <td><span class="editable-cell" data-property="riverside" data-tag="amenities">Pool, Parking, Storage</span></td>
+              <td><span class="status-badge status-validated">Validated</span></td>
+              <td><a href="app-property-editor.html?property=riverside" class="btn btn-outline" style="padding: 4px 12px; font-size: 13px; text-decoration: none;">Edit</a></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="checkbox property-checkbox"></td>
+              <td><a href="app-property-editor.html?property=oak" class="property-name">Oak Terrace</a></td>
+              <td><span class="editable-cell" data-property="oak" data-tag="city">Charlotte</span></td>
+              <td><span class="editable-cell" data-property="oak" data-tag="neighborhood">Dilworth</span></td>
+              <td><span class="editable-cell" data-property="oak" data-tag="daily_budget">$150</span></td>
+              <td><span class="editable-cell" data-property="oak" data-tag="price_range">$1,350 - $2,200</span></td>
+              <td><span class="editable-cell" data-property="oak" data-tag="property_type">Standard</span></td>
+              <td><span class="editable-cell" data-property="oak" data-tag="phone">(704) 555-0125</span></td>
+              <td><span class="editable-cell" data-property="oak" data-tag="geo_targets">Charlotte, NC 28203</span></td>
+              <td><span class="editable-cell" data-property="oak" data-tag="amenities">Gym, Patio, Grill Area</span></td>
+              <td><span class="status-badge status-validated">Validated</span></td>
+              <td><a href="app-property-editor.html" class="btn btn-outline edit-property-btn" style="padding: 4px 12px; font-size: 13px; text-decoration: none;">Edit</a></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="checkbox property-checkbox"></td>
+              <td><a href="app-property-editor.html?property=maple" class="property-name">Maple Heights</a></td>
+              <td><span class="editable-cell" data-property="maple" data-tag="city">Raleigh</span></td>
+              <td><span class="editable-cell" data-property="maple" data-tag="neighborhood">Downtown</span></td>
+              <td><span class="editable-cell" data-property="maple" data-tag="daily_budget">$225</span></td>
+              <td><span class="editable-cell" data-property="maple" data-tag="price_range">$1,600 - $3,100</span></td>
+              <td><span class="editable-cell" data-property="maple" data-tag="property_type">Standard</span></td>
+              <td><span class="editable-cell" data-property="maple" data-tag="phone">(919) 555-0126</span></td>
+              <td><span class="editable-cell" data-property="maple" data-tag="geo_targets">Raleigh, NC 27601</span></td>
+              <td><span class="editable-cell" data-property="maple" data-tag="amenities">Pool, Gym, Parking</span></td>
+              <td><span class="status-badge status-incomplete">Incomplete</span></td>
+              <td><a href="app-property-editor.html" class="btn btn-outline edit-property-btn" style="padding: 4px 12px; font-size: 13px; text-decoration: none;">Edit</a></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="checkbox property-checkbox"></td>
+              <td><a href="app-property-editor.html?property=willow" class="property-name">Willow Creek</a></td>
+              <td><span class="editable-cell" data-property="willow" data-tag="city">Durham</span></td>
+              <td><span class="editable-cell" data-property="willow" data-tag="neighborhood">Southpoint</span></td>
+              <td><span class="editable-cell" data-property="willow" data-tag="daily_budget">$180</span></td>
+              <td><span class="editable-cell" data-property="willow" data-tag="price_range">$1,400 - $2,650</span></td>
+              <td><span class="editable-cell" data-property="willow" data-tag="property_type">Standard</span></td>
+              <td><span class="editable-cell" data-property="willow" data-tag="phone">(919) 555-0127</span></td>
+              <td><span class="editable-cell" data-property="willow" data-tag="geo_targets">Durham, NC 27713</span></td>
+              <td><span class="editable-cell" data-property="willow" data-tag="amenities">Pet-Friendly, Pool, Clubhouse</span></td>
+              <td><span class="status-badge status-validated">Validated</span></td>
+              <td><a href="app-property-editor.html" class="btn btn-outline edit-property-btn" style="padding: 4px 12px; font-size: 13px; text-decoration: none;">Edit</a></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="checkbox property-checkbox"></td>
+              <td><a href="app-property-editor.html?property=cedar" class="property-name">Cedar Point</a></td>
+              <td><span class="editable-cell" data-property="cedar" data-tag="city">Greensboro</span></td>
+              <td><span class="editable-cell" data-property="cedar" data-tag="neighborhood">Downtown</span></td>
+              <td><span class="editable-cell" data-property="cedar" data-tag="daily_budget">$160</span></td>
+              <td><span class="editable-cell" data-property="cedar" data-tag="price_range">$1,300 - $2,500</span></td>
+              <td><span class="editable-cell" data-property="cedar" data-tag="property_type">Standard</span></td>
+              <td><span class="editable-cell" data-property="cedar" data-tag="phone">(336) 555-0128</span></td>
+              <td><span class="editable-cell" data-property="cedar" data-tag="geo_targets">Greensboro, NC 27401</span></td>
+              <td><span class="editable-cell" data-property="cedar" data-tag="amenities">Gym, Parking, Business Center</span></td>
+              <td><span class="status-badge status-validated">Validated</span></td>
+              <td><a href="app-property-editor.html" class="btn btn-outline edit-property-btn" style="padding: 4px 12px; font-size: 13px; text-decoration: none;">Edit</a></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="checkbox property-checkbox"></td>
+              <td><a href="app-property-editor.html?property=birch" class="property-name">Birch Gardens</a></td>
+              <td><span class="editable-cell" data-property="birch" data-tag="city">Winston-Salem</span></td>
+              <td><span class="editable-cell" data-property="birch" data-tag="neighborhood">Ardmore</span></td>
+              <td><span class="editable-cell" data-property="birch" data-tag="daily_budget">$140</span></td>
+              <td><span class="editable-cell" data-property="birch" data-tag="price_range">$1,200 - $2,300</span></td>
+              <td><span class="editable-cell" data-property="birch" data-tag="property_type">Standard</span></td>
+              <td><span class="editable-cell" data-property="birch" data-tag="phone">(336) 555-0129</span></td>
+              <td><span class="editable-cell" data-property="birch" data-tag="geo_targets">Winston-Salem, NC 27103</span></td>
+              <td><span class="editable-cell" data-property="birch" data-tag="amenities">Pool, Laundry, Storage</span></td>
+              <td><span class="status-badge status-missing">Missing Data</span></td>
+              <td><a href="app-property-editor.html" class="btn btn-outline edit-property-btn" style="padding: 4px 12px; font-size: 13px; text-decoration: none;">Edit</a></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="checkbox property-checkbox"></td>
+              <td><a href="app-property-editor.html?property=elm" class="property-name">Elm Place</a></td>
+              <td><span class="editable-cell" data-property="elm" data-tag="city">Cary</span></td>
+              <td><span class="editable-cell" data-property="elm" data-tag="neighborhood">Preston</span></td>
+              <td><span class="editable-cell" data-property="elm" data-tag="daily_budget">$190</span></td>
+              <td><span class="editable-cell" data-property="elm" data-tag="price_range">$1,500 - $2,900</span></td>
+              <td><span class="editable-cell" data-property="elm" data-tag="property_type">Standard</span></td>
+              <td><span class="editable-cell" data-property="elm" data-tag="phone">(919) 555-0130</span></td>
+              <td><span class="editable-cell" data-property="elm" data-tag="geo_targets">Cary, NC 27519</span></td>
+              <td><span class="editable-cell" data-property="elm" data-tag="amenities">Pool, Gym, Pet Park</span></td>
+              <td><span class="status-badge status-validated">Validated</span></td>
+              <td><a href="app-property-editor.html" class="btn btn-outline edit-property-btn" style="padding: 4px 12px; font-size: 13px; text-decoration: none;">Edit</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Tag Modal -->
+  <div class="modal-overlay" id="addTagModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Add New Tag</div>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Tag Name</label>
+          <input type="text" class="form-input" placeholder="e.g., [property_name]" id="tagNameInput">
+          <div class="form-help">Use lowercase with underscores. Will be wrapped in [ ] automatically.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Display Name</label>
+          <input type="text" class="form-input" placeholder="e.g., Property Name" id="tagDisplayInput">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Data Type</label>
+          <select class="form-select" id="tagTypeSelect">
+            <option value="text">Text</option>
+            <option value="number">Number</option>
+            <option value="currency">Currency</option>
+            <option value="phone">Phone Number</option>
+            <option value="url">URL</option>
+            <option value="email">Email</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Required</label>
+          <select class="form-select" id="tagRequiredSelect">
+            <option value="yes">Yes - Must be filled for all properties</option>
+            <option value="no">No - Optional field</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Default Value (Optional)</label>
+          <input type="text" class="form-input" placeholder="Leave blank for no default" id="tagDefaultInput">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancelTagBtn">Cancel</button>
+        <button class="btn btn-primary" id="createTagBtn">Create Tag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Edit Modal -->
+  <div class="modal-overlay" id="bulkEditModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Bulk Edit Properties</div>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Field to Update</label>
+          <select class="form-select" id="bulkFieldSelect">
+            <option value="city">City</option>
+            <option value="neighborhood">Neighborhood</option>
+            <option value="daily_budget">Daily Budget</option>
+            <option value="price_range">Price Range</option>
+            <option value="property_type">Property Type</option>
+            <option value="phone">Phone Number</option>
+            <option value="geo_targets">Geo Targets</option>
+            <option value="amenities">Top Amenities</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">New Value</label>
+          <input type="text" class="form-input" placeholder="Enter new value" id="bulkValueInput">
+          <div class="form-help">This value will be applied to all selected properties.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Selected Properties</label>
+          <div class="tag-list" id="selectedPropertiesList">
+            <span class="tag-chip">Juniper Apartments</span>
+            <span class="tag-chip">Riverside Commons</span>
+            <span class="tag-chip">Oak Terrace</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancelBulkBtn">Cancel</button>
+        <button class="btn btn-primary" id="applyBulkBtn">Apply Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Editable cells
+    document.querySelectorAll('.editable-cell').forEach(cell => {
+      cell.addEventListener('click', function() {
+        if (this.classList.contains('editing')) return;
+
+        const originalValue = this.textContent;
+        this.classList.add('editing');
+        this.innerHTML = `<input type="text" class="cell-input" value="${originalValue}">`;
+
+        const input = this.querySelector('.cell-input');
+        input.focus();
+        input.select();
+
+        const saveEdit = () => {
+          const newValue = input.value;
+          this.textContent = newValue;
+          this.classList.remove('editing');
+        };
+
+        input.addEventListener('blur', saveEdit);
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') saveEdit();
+          if (e.key === 'Escape') {
+            this.textContent = originalValue;
+            this.classList.remove('editing');
+          }
+        });
+      });
+    });
+
+    // Select all checkbox
+    document.getElementById('selectAll').addEventListener('change', function() {
+      const checkboxes = document.querySelectorAll('.property-checkbox');
+      checkboxes.forEach(cb => cb.checked = this.checked);
+      updateBulkActions();
+    });
+
+    // Property checkboxes
+    document.querySelectorAll('.property-checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', updateBulkActions);
+    });
+
+    function updateBulkActions() {
+      const selected = document.querySelectorAll('.property-checkbox:checked').length;
+      const bulkActions = document.getElementById('bulkActions');
+      const bulkText = document.getElementById('bulkText');
+
+      if (selected > 0) {
+        bulkActions.classList.add('active');
+        bulkText.textContent = `${selected} ${selected === 1 ? 'property' : 'properties'} selected`;
+      } else {
+        bulkActions.classList.remove('active');
+      }
+    }
+
+    // Add Tag Modal
+    document.getElementById('addTagBtn').addEventListener('click', () => {
+      document.getElementById('addTagModal').classList.add('active');
+    });
+
+    document.getElementById('cancelTagBtn').addEventListener('click', () => {
+      document.getElementById('addTagModal').classList.remove('active');
+    });
+
+    document.getElementById('createTagBtn').addEventListener('click', () => {
+      const tagName = document.getElementById('tagNameInput').value;
+      const displayName = document.getElementById('tagDisplayInput').value;
+      const type = document.getElementById('tagTypeSelect').value;
+      const required = document.getElementById('tagRequiredSelect').value;
+
+      if (tagName && displayName) {
+        alert(`Tag created: [${tagName}] (${displayName}, ${type})`);
+        document.getElementById('addTagModal').classList.remove('active');
+
+        // Reset form
+        document.getElementById('tagNameInput').value = '';
+        document.getElementById('tagDisplayInput').value = '';
+      } else {
+        alert('Please fill in tag name and display name');
+      }
+    });
+
+    // Bulk Edit Modal
+    document.getElementById('bulkEditBtn').addEventListener('click', () => {
+      document.getElementById('bulkEditModal').classList.add('active');
+    });
+
+    document.getElementById('cancelBulkBtn').addEventListener('click', () => {
+      document.getElementById('bulkEditModal').classList.remove('active');
+    });
+
+    document.getElementById('applyBulkBtn').addEventListener('click', () => {
+      const field = document.getElementById('bulkFieldSelect').value;
+      const value = document.getElementById('bulkValueInput').value;
+
+      if (value) {
+        alert(`Updated ${field} to "${value}" for selected properties`);
+        document.getElementById('bulkEditModal').classList.remove('active');
+      } else {
+        alert('Please enter a value');
+      }
+    });
+
+    // Bulk Clear
+    document.getElementById('bulkClearBtn').addEventListener('click', () => {
+      document.querySelectorAll('.property-checkbox').forEach(cb => cb.checked = false);
+      document.getElementById('selectAll').checked = false;
+      updateBulkActions();
+    });
+
+    // Bulk Validate
+    document.getElementById('bulkValidateBtn').addEventListener('click', () => {
+      alert('Validating selected properties...');
+    });
+
+    // Bulk Export
+    document.getElementById('bulkExportBtn').addEventListener('click', () => {
+      alert('Exporting selected properties...');
+    });
+
+    // Import/Export
+    document.getElementById('importBtn').addEventListener('click', () => {
+      alert('Import functionality - upload CSV or Excel file');
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      alert('Export all data to CSV');
+    });
+
+    // Save Changes
+    document.getElementById('saveChangesBtn').addEventListener('click', () => {
+      alert('All changes saved successfully!');
+    });
+
+    // Search
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+      const searchTerm = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll('#propertyTable tr');
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+      });
+    });
+
+    // Close modals on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.remove('active');
+        }
+      });
+    });
+
+    // Update edit button hrefs to match property
+    document.querySelectorAll('.edit-property-btn').forEach((btn, index) => {
+      const row = btn.closest('tr');
+      const propertyLink = row.querySelector('.property-name');
+      if (propertyLink) {
+        const href = propertyLink.getAttribute('href');
+        btn.setAttribute('href', href);
+      }
+    });
+  </script>
+</body>
+</html>
